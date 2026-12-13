@@ -8,10 +8,37 @@ version = "0.1.0"
 [tasks]
 
 [dependencies]
-gfortran = ">=16.2.0,<16.3"
 fpm = ">=0.13.0,<0.14"
 python = ">=3.15.2,<3.16"
 ford = ">=7.0.13,<8"
+cmake = ">=4.5.1,<5"
+make = ">=4.4.1,<5"
+lcov = ">=2.5,<3"
+graphviz = "*"
 
 [pypi-dependencies]
 fobis-py = ">=4.0.1, <5"
+
+[target.linux-64.dependencies]
+valgrind = ">=3.28.1,<4"
+
+# The compiler versions. The default environment uses the latest one;
+# the others are used by the CI matrix:
+
+[feature.gcc16.dependencies]
+gfortran = ">=16.2.0,<16.3"
+
+[feature.gcc12]
+platforms = ["linux-64"]
+[feature.gcc12.dependencies]
+gfortran = "12.*"
+
+[feature.gcc13]
+platforms = ["linux-64"]
+[feature.gcc13.dependencies]
+gfortran = "13.*"
+
+[environments]
+default = ["gcc16"]
+gcc12 = ["gcc12"]
+gcc13 = ["gcc13"]
