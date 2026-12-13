@@ -39,24 +39,42 @@
     !
     !### Example
     !
+    !  If the file `myfile.json` contains:
+    !
+    !```json
+    !    {
+    !      "var": {
+    !        "i": 1,
+    !        "r": [1.0, 2.0, 3.0],
+    !        "c": "hello"
+    !      }
+    !    }
+    !```
+    !
+    !  then the values can be read with:
+    !
     !```fortran
     !    program test
-    !    use json_module
+    !    use json_module, ik => json_ik, rk => json_rk
     !    implicit none
     !    type(json_file) :: json
-    !    integer :: ival
-    !    real(real64) :: rval
+    !    integer(ik) :: ival
+    !    real(rk) :: rval
     !    character(len=:),allocatable :: cval
     !    logical :: found
     !    call json%initialize(compact_reals=.true.)
     !    call json%load(filename='myfile.json')
     !    call json%print() !print to the console
-    !    call json%get('var.i',ival,found)
-    !    call json%get('var.r(3)',rval,found)
-    !    call json%get('var.c',cval,found)
+    !    call json%get('var.i',ival,found)    ! ival = 1
+    !    call json%get('var.r(3)',rval,found) ! rval = 3.0 (the 3rd element)
+    !    call json%get('var.c',cval,found)    ! cval = 'hello'
     !    call json%destroy()
     !    end program test
     !```
+    !
+    !  The type of the value returned by `get` is determined by the type of
+    !  the variable passed to it. To find out the type of a variable in the
+    !  file, use `info`.
     !
     !@note The `destroy()` method may be called to free the memory if necessary.
     !      [[json_file(type)]] includes a finalizer that also calls
