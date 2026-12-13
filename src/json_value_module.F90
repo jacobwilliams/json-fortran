@@ -11283,6 +11283,12 @@
             if (json%exception_thrown) then
                 call json%destroy(pair)
                 return
+            else if (.not. associated(pair)) then
+                ! parse_value deallocates the value when it finds a `]`
+                ! (the end of an empty array), which is not valid here
+                call json%throw_exception('Error in parse_object:'//&
+                                          ' Unexpected character: "'//end_array//'"')
+                return
             else
                 call json%add(parent, pair)
             end if
@@ -11487,16 +11493,26 @@
                 call json%to_array(current_value)
                 current_state = STATE_ARRAY_START
             case (end_array)
-                ! Empty array element - destroy the element and signal via null
-                call json%push_char(c)
-                if (associated(current_value)) then
-                    call json%destroy(current_value)
-                    nullify(current_value)
-                end if
-                ! Update the stack to know element is null
                 if (stack_top > 0) then
-                    nullify(stack(stack_top)%current_pair)
+                    if (stack(stack_top)%state == STATE_ARRAY_NEXT) then
+                        ! Empty array element (i.e., `[]` or a trailing comma) -
+                        ! destroy the element and signal via null
+                        call json%push_char(c)
+                        if (associated(current_value)) then
+                            call json%destroy(current_value)
+                            nullify(current_value)
+                        end if
+                        ! Update the stack to know element is null
+                        nullify(stack(stack_top)%current_pair)
+                        call pop_stack()
+                        cycle
+                    end if
                 end if
+                ! not in an array, so `]` is not valid here
+                ! [note: `current_value` must not be destroyed here,
+                !  since it may be the root `value`, which belongs to the caller]
+                call json%throw_exception('Error in parse_value_nonrecursive: '//&
+                                          'Unexpected character: "'//c//'"')
                 call pop_stack()
             case (quotation_mark)
                 call json%to_string(current_value)
@@ -11630,6 +11646,10 @@
                 ! current_pair is the element we just parsed, add to parent array
                 call json%add(current_value, current_pair)
                 nullify(current_pair)
+                ! an element was found after the comma, so it isn't a
+                ! trailing comma. [the value restored from the stack is
+                ! the one from before the element was parsed]
+                expecting_element = .false.
             end if
 
             call json%pop_char(unit, str=str, eof=eof, skip_ws=.true., &

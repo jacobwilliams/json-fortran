@@ -65,6 +65,9 @@ contains
         '[{"a\qb":1}]', &     ! invalid escape in nested key
         '[["a\qb"]]', &       ! invalid escape in nested string
         '{"a":[1,@]}', &      ! unexpected character in nested array
+        ']', &                ! stray end of array
+        '{"a":]}', &          ! end of array as an object value
+        '[{"a":]}]', &        ! end of array as an object value in an array
         '[1,2]]', &           ! extra characters at end
         '{"a":1}}' ]          ! extra characters at end
 
@@ -113,6 +116,16 @@ contains
                          parser_max_stack_size=10_IK)
     call check_exception('max stack size < initial stack size')
     call json%destroy()  ! reset to the defaults
+
+    ! valid arrays and objects when trailing commas are not allowed:
+    do i = 1, 2
+        call json%initialize(parser_mode=i, allow_trailing_comma=.false.)
+        call json%deserialize(p, CK_'{"a":[1,2],"b":[],"c":{},"d":[[1,2],[3]],"e":{"f":1,"g":2}}')
+        call check(.not. json%failed(), 'valid JSON with allow_trailing_comma=.false.')
+        if (json%failed()) call json%print_error_message(error_unit)
+        call json%clear_exceptions()
+        call json%destroy(p)
+    end do
 
     ! trailing commas are OK if allowed:
     do i = 1, 2
