@@ -18,7 +18,6 @@ option (JSONFORTRAN_STATIC_LIBRARY_ONLY "Generate only static library" OFF)
 # Use MSVS folders to organize projects on windows
 set_property(GLOBAL PROPERTY USE_FOLDERS ON)
 
-set(PROJECT_DESCRIPTION "A Modern Fortran JSON API")
 set(PROJECT_URL "https://github.com/jacobwilliams/json-fortran")
 
 # Set the type/configuration of build to perform
@@ -41,6 +40,7 @@ include ( "cmake/checkOutOfSource.cmake" )
 project (
     jsonfortran
     VERSION 10.0.0
+    DESCRIPTION "A Modern Fortran JSON API"
     LANGUAGES Fortran
 )
 
