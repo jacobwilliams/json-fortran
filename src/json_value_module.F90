@@ -11991,7 +11991,8 @@
         do
 
             !get the next character:
-            call json%pop_char(unit, str=str, eof=eof, skip_ws=.true., c=c)
+            ! [whitespace is returned as a space, which ends the number]
+            call json%pop_char(unit, str=str, eof=eof, skip_ws=.false., c=c, return_ws=.true.)
 
             select case (c)
 
@@ -12011,8 +12012,11 @@
 
             case default
 
-                !push back the last character read:
-                call json%push_char(c)
+                !push back the last character read, unless it is whitespace
+                ![whitespace isn't needed by the caller. Also, with
+                ! `use_unformatted_stream`, push_char moves the position back,
+                ! so a newline would be read again and counted twice]
+                if (eof .or. c/=space) call json%push_char(c)
 
                 !string to value:
                 if (is_integer) then
@@ -12080,7 +12084,7 @@
 !@note This routine ignores non-printing ASCII characters
 !      (`iachar<=31`) that are in strings.
 
-    subroutine pop_char(json,unit,str,skip_ws,skip_comments,eof,c)
+    subroutine pop_char(json,unit,str,skip_ws,skip_comments,eof,c,return_ws)
 
     implicit none
 
@@ -12094,10 +12098,16 @@
     logical(LK),intent(out)              :: eof           !! true if the end of the file has
                                                           !! been reached.
     character(kind=CK,len=1),intent(out) :: c             !! the popped character returned
+    logical(LK),intent(in),optional      :: return_ws     !! if true, then whitespace (space, tab,
+                                                          !! newline, carriage return, or end of
+                                                          !! record) is returned as a space, rather
+                                                          !! than being skipped. This is used to
+                                                          !! find the end of a number. [default False]
 
     integer(IK) :: ios             !! `iostat` flag
     logical(LK) :: ignore          !! if whitespace is to be ignored
     logical(LK) :: ignore_comments !! if comment lines are to be ignored
+    logical(LK) :: ws_returned     !! if whitespace is to be returned as a space
     logical(LK) :: parsing_comment !! if we are in the process
                                    !! of parsing a comment line
     integer(IK) :: tmp             !! local copy of `iachar(c)`
@@ -12109,6 +12119,11 @@
             ignore = .false.
         else
             ignore = skip_ws
+        end if
+        if (present(return_ws)) then
+            ws_returned = return_ws
+        else
+            ws_returned = .false.
         end if
         parsing_comment = .false.
         if (.not. present(skip_comments)) then
@@ -12197,6 +12212,10 @@
                     json%char_count = 0
                     json%line_count = json%line_count + 1
                     if (ignore_comments) parsing_comment = .false. ! done parsing this comment line
+                    if (ws_returned) then
+                        c = space
+                        exit
+                    end if
                     cycle
 
                 end if
@@ -12213,6 +12232,13 @@
                     ! start of comment, skipping it
                     parsing_comment = .true.
                     cycle
+                end if
+            end if
+
+            if (ws_returned) then
+                if (c==horizontal_tab .or. c==carriage_return) then
+                    c = space
+                    exit
                 end if
             end if
 

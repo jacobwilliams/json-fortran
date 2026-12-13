@@ -68,6 +68,13 @@ contains
         ']', &                ! stray end of array
         '{"a":]}', &          ! end of array as an object value
         '[{"a":]}]', &        ! end of array as an object value in an array
+        '[1 2]', &            ! space inside a number
+        '[1'//achar(9)//'2]', &  ! tab inside a number
+        '[1'//achar(10)//'2]', & ! newline inside a number
+        '[1'//achar(13)//'2]', & ! carriage return inside a number
+        '[1 .5]', &           ! space inside a real number
+        '[- 1]', &            ! space after a minus sign
+        '{"a":1 2}', &        ! space inside a number in an object
         '[1,2]]', &           ! extra characters at end
         '{"a":1}}' ]          ! extra characters at end
 
@@ -126,6 +133,34 @@ contains
         call json%clear_exceptions()
         call json%destroy(p)
     end do
+
+    ! numbers followed by whitespace:
+    do i = 1, 2
+        call json%initialize(parser_mode=i)
+        call json%deserialize(p, CK_'[1 ,2'//achar(9,kind=CK)//',3'//achar(10,kind=CK)//&
+                                 CK_',4'//achar(13,kind=CK)//achar(10,kind=CK)//CK_',-5.5e1 ]')
+        call check_numbers('numbers followed by whitespace')
+        call json%destroy(p)
+    end do
+
+    ! the same, in a file with CRLF line endings:
+    open(newunit=iunit, file=file, status='REPLACE', access='STREAM', form='UNFORMATTED', iostat=istat)
+    call check(istat==0, 'open test file [CRLF]')
+    write(iunit) '[1'//achar(13)//achar(10)//&
+                 ',2'//achar(9)//achar(13)//achar(10)//&
+                 ',3 '//achar(13)//achar(10)//&
+                 ',4'//achar(13)//achar(10)//&
+                 ',-5.5e1'//achar(13)//achar(10)//&
+                 ']'//achar(13)//achar(10)
+    close(iunit)
+    do i = 1, 2
+        call json%initialize(parser_mode=i)
+        call json%load(file, p)
+        call check_numbers('numbers followed by whitespace [CRLF file]')
+        call json%destroy(p)
+    end do
+    open(newunit=iunit, file=file, status='OLD', iostat=istat)
+    close(iunit, status='DELETE', iostat=istat)
 
     ! trailing commas are OK if allowed:
     do i = 1, 2
@@ -320,6 +355,29 @@ contains
         call check(json%failed(), msg//': exception expected')
         call json%clear_exceptions()
         end subroutine check_exception
+
+        subroutine check_numbers(msg)
+        !! check that `p` is the array `[1,2,3,4,-55.0]`
+        character(len=*),intent(in) :: msg
+        integer(IK),dimension(:),allocatable :: ivec
+        real(RK) :: r
+        if (json%failed()) then
+            call json%print_error_message(error_unit)
+            call check(.false., msg//' [parse]')
+            call json%clear_exceptions()
+            return
+        end if
+        call check(json%count(p)==5_IK, msg//' [count]')
+        call json%get(p, '(5)', r)
+        call check(r==-55.0_RK, msg//' [real value]')
+        call json%remove_if_present(p, '(5)')
+        call json%get(p, ivec)
+        call check(.not. json%failed(), msg//' [get integers]')
+        call json%clear_exceptions()
+        if (allocated(ivec)) then
+            call check(all(ivec==[1_IK,2_IK,3_IK,4_IK]), msg//' [integer values]')
+        end if
+        end subroutine check_numbers
 
         subroutine expect_parse_error(s, msg)
         character(len=*),intent(in) :: s
