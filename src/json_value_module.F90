@@ -7178,6 +7178,7 @@
                         ! don't want to throw exceptions in this case
                         call json%get_child(p, path(child_i:i-1), tmp, child_found)
                         if (.not. child_found) then
+                            if (.not. can_have_children(p)) exit
                             ! have to create this child
                             ! [make it an array]
                             call json_value_create(tmp)
@@ -7231,6 +7232,7 @@
                             p%var_type = json_array
                         end if
 
+                        if (.not. can_have_children(p)) exit
                         ! have to create this element
                         ! [make it a null]
                         ! (and any missing ones before it)
@@ -7277,6 +7279,7 @@
                             ! don't want to throw exceptions in this case
                             call json%get_child(p, path(child_i:i-1), tmp, child_found)
                             if (.not. child_found) then
+                                if (.not. can_have_children(p)) exit
                                 ! have to create this child
                                 ! [make it an object]
                                 call json_value_create(tmp)
@@ -7312,8 +7315,8 @@
 
         if (json%exception_thrown) then
 
+            nullify(p)
             if (present(found)) then
-                nullify(p) ! just in case
                 found = .false.
                 call json%clear_exceptions()
             end if
@@ -7332,12 +7335,14 @@
 
                     call json%get_child(p, path(child_i:i-1), tmp, child_found)
                     if (.not. child_found) then
-                        ! have to create this child
-                        ! (make it a null since it is the leaf)
-                        call json_value_create(tmp)
-                        call json%to_null(tmp,path(child_i:i-1))
-                        call json%add(p,tmp)
-                        created = .true.
+                        if (can_have_children(p)) then
+                            ! have to create this child
+                            ! (make it a null since it is the leaf)
+                            call json_value_create(tmp)
+                            call json%to_null(tmp,path(child_i:i-1))
+                            call json%add(p,tmp)
+                            created = .true.
+                        end if
                     else
                         created = .false.
                     end if
@@ -7359,8 +7364,9 @@
             if (associated(p)) then
                 if (present(found)) found = .true.    !everything seems to be ok
             else
-                call json%throw_exception('Error in json_get_by_path_default:'//&
-                                          ' variable not found: '//trim(path),found)
+                if (.not. json%exception_thrown) &
+                    call json%throw_exception('Error in json_get_by_path_default:'//&
+                                              ' variable not found: '//trim(path),found)
                 if (present(found)) then
                     found = .false.
                     call json%clear_exceptions()
@@ -7376,6 +7382,26 @@
         if (present(found)) found = .false.
         if (present(was_created)) was_created = .false.
     end if
+
+    contains
+
+        function can_have_children(parent) result(ok)
+
+        !! Check that a child can be created in `parent` (i.e., it is
+        !! an object or an array). If not, an exception is thrown.
+        !!
+        !! This is checked before creating the child, since otherwise
+        !! adding it would fail and it would be leaked.
+
+        type(json_value),pointer,intent(in) :: parent
+        logical(LK) :: ok
+
+        ok = parent%var_type==json_object .or. parent%var_type==json_array
+        if (.not. ok) call json%throw_exception('Error in json_get_by_path_default: '//&
+                                                'cannot create a child of a variable that '//&
+                                                'is not an object or array: '//trim(path),found)
+
+        end function can_have_children
 
     end subroutine json_get_by_path_default
 !*****************************************************************************************

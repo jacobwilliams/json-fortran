@@ -30,7 +30,7 @@ contains
     integer(IK) :: ival, max_str_len, var_type
     real(RK) :: rval
     integer(IK),dimension(:),allocatable :: ilen
-    character(kind=CK,len=:),allocatable :: str, path
+    character(kind=CK,len=:),allocatable :: str, path, str_before
     character(kind=CK,len=10),dimension(:),allocatable :: cvec
     character(kind=CK,len=:),dimension(:),allocatable :: avec
     integer :: i
@@ -206,6 +206,18 @@ contains
     call check(.not. found .and. .not. was_created, 'create in path_mode=1 [invalid]')
     call json%destroy(p)
 
+    ! can't create a child of a scalar in path_mode=1:
+    ! [nothing should be created, changed, or leaked]
+    call json%deserialize(p, json_str)
+    call json%print_to_string(p, str_before)
+    call check_create_in_scalar('a.x')       ! leaf
+    call check_create_in_scalar('a.x.y')     ! object member
+    call check_create_in_scalar('a.x(1)')    ! named array
+    call check_create_in_scalar('b(1)(3)')   ! array elements
+    call check_create_in_scalar('b(1).x')    ! leaf in an array element
+    call check_create_in_scalar('c.d(1)')    ! array elements in a string
+    call json%destroy(p)
+
     call json%initialize()
     call json%deserialize(p, json_str)
 
@@ -219,11 +231,11 @@ contains
 
     ! add by path with a member:
     call json%create_integer(c, 1_IK, CK_'')
-    call json%add_by_path(p, 'b(x)', c, found, was_created)
+    call json%add_by_path(p, 'b(1)(1)', c, found, was_created)
     call check(.not. found, 'add_by_path [invalid path]')
     call json%destroy(c)
     call json%create_integer(c, 1_IK, CK_'')
-    call json%add_by_path(p, 'b(x)', c)
+    call json%add_by_path(p, 'b(1)(1)', c)
     call check_exception('add_by_path [invalid path, no found argument]')
     call json%destroy(c)
     nullify(c)
@@ -383,6 +395,37 @@ contains
     end if
 
     n_errors = error_cnt
+
+    contains
+
+        subroutine check_create_in_scalar(path)
+        !! check that `create` and `add_by_path` fail for a path
+        !! that has a scalar in it, and that `p` is not changed.
+        character(len=*),intent(in) :: path
+        type(json_value),pointer :: tmp, new
+        character(kind=CK,len=:),allocatable :: str_after
+
+        write(error_unit,'(A)') '  create in scalar: '//path
+
+        call json%create(p, path, tmp, found, was_created)
+        call check(.not. found .and. .not. was_created .and. .not. associated(tmp), &
+                   'create in a scalar: '//path)
+        call check(.not. json%failed(), 'create in a scalar [exception cleared]: '//path)
+
+        call json%create(p, path, tmp)
+        call check(json%failed() .and. .not. associated(tmp), &
+                   'create in a scalar [no found argument]: '//path)
+        call json%clear_exceptions()
+
+        call json%create_integer(new, 1_IK, CK_'')
+        call json%add_by_path(p, path, new, found, was_created)
+        call check(.not. found .and. .not. was_created, 'add_by_path in a scalar: '//path)
+        call json%destroy(new)  ! it wasn't added
+
+        call json%print_to_string(p, str_after)
+        call check(str_after == str_before, 'create in a scalar [unchanged]: '//path)
+
+        end subroutine check_create_in_scalar
 
     end subroutine test_58
 
