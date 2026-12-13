@@ -291,8 +291,11 @@ contains
 !*****************************************************************************************
 !>
 !  Insert or update a key-value pair
+!
+!@note This is recursive, since it can call [[hash_table_resize]],
+!      which calls this routine to rehash the existing elements.
 
-    subroutine hash_table_insert(me, key, value)
+    recursive subroutine hash_table_insert(me, key, value)
 
     class(json_hash_table), intent(inout) :: me
     character(kind=CK,len=*), intent(in) :: key  !! key to insert. This will be preprocessed
