@@ -2821,7 +2821,8 @@
 !  Swap two elements in a JSON structure.
 !  All of the children are carried along as well.
 !
-!@note If both are not associated, then an error is thrown.
+!@note If either one is not associated, then an error is thrown.
+!      If they point to the same element, nothing is done.
 !
 !@note The assumption here is that both variables are part of a valid
 !      [[json_value]] linked list (so the normal `parent`, `previous`,
@@ -2944,11 +2945,11 @@
 
             end if
 
-        else
-            call json%throw_exception('Error in json_value_swap: '//&
-                                      'both pointers must be associated')
         end if
 
+    else
+        call json%throw_exception('Error in json_value_swap: '//&
+                                  'both pointers must be associated')
     end if
 
     contains

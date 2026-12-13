@@ -27,6 +27,7 @@ contains
 
     type(json_core) :: json
     type(json_value),pointer :: p,p1,p2
+    character(kind=CK,len=:),allocatable :: str_before, str_after
 
     write(error_unit,'(A)') ''
     write(error_unit,'(A)') '================================='
@@ -213,6 +214,78 @@ contains
     nullify(p1)
     nullify(p2)
     call json%destroy(p)
+
+    !error cases:
+    write(error_unit,'(A)') ''
+    write(error_unit,'(A)') '.....................................'
+    write(error_unit,'(A)') ''
+    write(error_unit,'(A)') 'Swap error cases'
+    call json%deserialize(p, '{"a":1,"b":{"c":2}}')
+    call json%print_to_string(p,str_before)
+
+    !one or both pointers unassociated (an exception is thrown):
+    call json%get(p,'a',p1)
+    nullify(p2)
+    call check_swap_exception(p1,p2,'second pointer not associated')
+    call check_swap_exception(p2,p1,'first pointer not associated')
+    nullify(p1)
+    call check_swap_exception(p1,p2,'neither pointer associated')
+
+    !swap with a descendant (an exception is thrown):
+    call json%get(p,'b',p1)
+    call json%get(p,'b.c',p2)
+    call check_swap_exception(p1,p2,'swap with a descendant')
+
+    !swap with itself (nothing is done):
+    call json%get(p,'a',p1)
+    call json%swap(p1,p1)
+    if (json%failed()) then
+        write(error_unit,'(A)') 'Error: swapping an element with itself should not throw an exception'
+        call json%print_error_message(error_unit)
+        error_cnt = error_cnt + 1
+    end if
+    call json%print_to_string(p,str_after)
+    if (str_after /= str_before) then
+        write(error_unit,'(A)') 'Error: swapping an element with itself should not change the structure'
+        error_cnt = error_cnt + 1
+    end if
+    nullify(p1)
+    nullify(p2)
+    call json%destroy(p)
+
+    if (error_cnt==0) write(error_unit,'(A)') 'Swap error cases: Success!'
+
+    contains
+
+        subroutine check_swap_exception(s1,s2,description)
+
+        !! call `swap` and check that an exception was thrown
+        !! and that the structure was not changed.
+
+        type(json_value),pointer    :: s1
+        type(json_value),pointer    :: s2
+        character(len=*),intent(in) :: description
+
+        character(kind=CK,len=:),allocatable :: error_msg
+        logical :: status_ok
+
+        call json%swap(s1,s2)
+        call json%check_for_errors(status_ok, error_msg)
+        if (status_ok) then
+            write(error_unit,'(A)') 'Error: an exception should have been thrown: '//description
+            error_cnt = error_cnt + 1
+        else
+            write(error_unit,'(A)') description//': '//error_msg
+            call json%clear_exceptions()
+        end if
+
+        call json%print_to_string(p,str_after)
+        if (str_after /= str_before) then
+            write(error_unit,'(A)') 'Error: the structure should not have changed: '//description
+            error_cnt = error_cnt + 1
+        end if
+
+        end subroutine check_swap_exception
 
     end subroutine test_16
 

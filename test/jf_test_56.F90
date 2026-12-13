@@ -197,9 +197,8 @@ contains
     call json%create_integer(c, 1_IK, CK_'a')
     call json%add(p, c)
     call check_exception('add')
-    call json%swap(c, c)
-    call check(json%failed(), 'swap an element with itself')
-    call json%clear_exceptions()
+    call json%swap(p, c)
+    call check_exception('swap')
     call json%destroy(c)
 
     !-------------------------------------
