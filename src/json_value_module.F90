@@ -12010,6 +12010,7 @@
     character(kind=CK,len=:),allocatable :: saved_err_message !! temp error message for
                                                               !! string to int conversion
     character(kind=CK,len=1) :: c           !! character returned by [[pop_char]]
+    character(kind=CK,len=1) :: last        !! the previous character in the number
     logical(LK)              :: eof         !! end of file flag
     real(RK)                 :: rval        !! real value
     integer(IK)              :: ival        !! integer value
@@ -12027,6 +12028,7 @@
         ltmp = max_numeric_str_len
         ip = 1
         first = .true.
+        last = space
         is_integer = .true.  !assume it may be an integer, unless otherwise determined
 
         !read one character at a time and accumulate the string:
@@ -12049,6 +12051,14 @@
 
             case(CK_'-',CK_'+')    !note: allowing a '+' as the first character here.
 
+                ! a sign is only valid at the start or right after an exponent marker
+                ! [otherwise, the Fortran read would accept `1+2` as `1E+2`]
+                if (.not. first .and. index(CK_'EeDd',last)==0) then
+                    call json%throw_exception('Error in parse_number: '//&
+                                              'Unexpected sign in number: "'//&
+                                              tmp(1:ip-1)//c//'"')
+                    exit
+                end if
                 if (is_integer .and. (.not. first)) is_integer = .false.
                 call add_to_tmp(c)  !add it to the string
 
@@ -12096,6 +12106,7 @@
             end select
 
             if (first) first = .false.
+            last = c
 
         end do
 

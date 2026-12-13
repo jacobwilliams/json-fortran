@@ -75,6 +75,10 @@ contains
         '[1 .5]', &           ! space inside a real number
         '[- 1]', &            ! space after a minus sign
         '{"a":1 2}', &        ! space inside a number in an object
+        '[1+2]', &            ! sign inside a number without an exponent
+        '[1-2]', &            ! sign inside a number without an exponent
+        '[1.5+2]', &          ! sign inside a real number without an exponent
+        '{"a":1-2}', &        ! sign inside a number in an object
         '[1,2]]', &           ! extra characters at end
         '{"a":1}}' ]          ! extra characters at end
 
