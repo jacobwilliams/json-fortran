@@ -6799,19 +6799,25 @@
 
     if (.not. json%exception_thrown) then
 
-        select case (json%path_mode)
-        case(1_IK)
-            call json%json_get_by_path_default(me, path, p, found)
-        case(2_IK)
-            call json%json_get_by_path_rfc6901(me, path, p, found)
-        case(3_IK)
-            call json%json_get_by_path_jsonpath_bracket(me, path, p, found)
-        case default
-            call integer_to_string(json%path_mode,int_fmt,path_mode_str)
-            call json%throw_exception('Error in json_get_by_path: Unsupported path_mode: '//&
-                                        trim(path_mode_str))
+        if (.not. associated(me)) then
+            call json%throw_exception('Error in json_get_by_path: '//&
+                                      'the input pointer is not associated.',found)
             if (present(found)) found = .false.
-        end select
+        else
+            select case (json%path_mode)
+            case(1_IK)
+                call json%json_get_by_path_default(me, path, p, found)
+            case(2_IK)
+                call json%json_get_by_path_rfc6901(me, path, p, found)
+            case(3_IK)
+                call json%json_get_by_path_jsonpath_bracket(me, path, p, found)
+            case default
+                call integer_to_string(json%path_mode,int_fmt,path_mode_str)
+                call json%throw_exception('Error in json_get_by_path: Unsupported path_mode: '//&
+                                            trim(path_mode_str))
+                if (present(found)) found = .false.
+            end select
+        end if
 
         if (present(found)) then
             if (.not. found) call json%clear_exceptions()
@@ -6858,7 +6864,17 @@
 
     if (present(p)) nullify(p)
 
-    if (.not. json%exception_thrown) then
+    if (.not. json%exception_thrown .and. .not. associated(me)) then
+
+        call json%throw_exception('Error in json_create_by_path: '//&
+                                  'the input pointer is not associated.',found)
+        if (present(found)) then
+            call json%clear_exceptions()
+            found = .false.
+        end if
+        if (present(was_created)) was_created = .false.
+
+    else if (.not. json%exception_thrown) then
 
         select case (json%path_mode)
         case(1_IK)

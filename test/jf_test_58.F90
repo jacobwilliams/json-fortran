@@ -306,6 +306,49 @@ contains
     call json%destroy(p)
 
     !-------------------------------------
+    ! path routines with an unassociated pointer
+    !-------------------------------------
+
+    write(error_unit,'(A)') 'unassociated pointer...'
+
+    do i = 1, 3
+        call json%initialize(path_mode=int(i,IK))
+        nullify(p)
+
+        call json%get(p, 'a', c, found)
+        call check(.not. found .and. .not. associated(c) .and. .not. json%failed(), &
+                   'get with an unassociated pointer')
+        call json%get(p, 'a', c)
+        call check_exception('get with an unassociated pointer [no found argument]')
+        call json%get(p, 'a', ival, found)
+        call check(.not. found .and. .not. json%failed(), 'get integer with an unassociated pointer')
+        call check(.not. json%valid_path(p, 'a'), 'valid_path with an unassociated pointer')
+        call json%info(p, 'a', found, var_type)
+        call check(.not. found .and. .not. json%failed(), 'info with an unassociated pointer')
+        call json%rename(p, 'a', CK_'b', found)
+        call check(.not. found .and. .not. json%failed(), 'rename with an unassociated pointer')
+
+        if (i /= 2) then  ! create isn't supported for path_mode=2
+            call json%create(p, 'a', c, found, was_created)
+            call check(.not. found .and. .not. was_created .and. .not. associated(c) &
+                       .and. .not. json%failed(), 'create with an unassociated pointer')
+            call json%create(p, 'a', c)
+            call check_exception('create with an unassociated pointer [no found argument]')
+        end if
+        call json%add_by_path(p, 'a', 1_IK, found, was_created)
+        call check(.not. found .and. .not. was_created .and. .not. json%failed(), &
+                   'add_by_path with an unassociated pointer')
+        call json%add_by_path(p, 'a', 1_IK)
+        call check_exception('add_by_path with an unassociated pointer [no found argument]')
+        call json%create_integer(child, 1_IK, CK_'')
+        call json%add_by_path(p, 'a', child, found, was_created)
+        call check(.not. found .and. .not. was_created .and. .not. json%failed(), &
+                   'add_by_path member with an unassociated pointer')
+        call json%destroy(child)  ! it wasn't added
+    end do
+    call json%destroy()  ! reset to the default settings (e.g., path_mode=1)
+
+    !-------------------------------------
     ! routines called when an exception is active
     !-------------------------------------
 
