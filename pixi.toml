@@ -1,0 +1,76 @@
+[workspace]
+authors = ["Jacob Williams <jacobwilliams@users.noreply.github.com>"]
+channels = ["conda-forge"]
+name = "json-fortran"
+platforms = ["osx-arm64", "linux-64", "osx-64", "win-64"]
+version = "0.1.0"
+
+[tasks]
+# Run these with `pixi run <task>` (`pixi task list` lists them).
+
+# fpm builds:
+test = { cmd = "fpm test --profile debug", description = "Build and run the tests with fpm" }
+test-unicode = { cmd = "fpm test --profile debug --flag -DUSE_UCS4", description = "Build and run the tests with fpm, with unicode (UCS4) support" }
+
+# CMake builds:
+cmake-test = { cmd = "cmake -S . -B build/cmake -D ENABLE_TESTS=ON && cmake --build build/cmake --target check --parallel 4", description = "Build and run the tests with CMake" }
+cmake-test-unicode = { cmd = "cmake -S . -B build/cmake-unicode -D ENABLE_TESTS=ON -D ENABLE_UNICODE=ON && cmake --build build/cmake-unicode --target check --parallel 4", description = "Build and run the tests with CMake, with unicode (UCS4) support" }
+
+# coverage (gfortran + lcov):
+[tasks.coverage]
+description = "Run the fpm tests with and without unicode, and write the merged coverage report for src/ to build/coverage/coverage.info"
+env = { LCOV_OPTS = "--gcov-tool gcov --quiet --ignore-errors inconsistent,inconsistent,unused,unused,mismatch,mismatch,empty,empty,gcov,gcov" }
+cmd = """mkdir -p build/coverage \
+&& find build -name '*.gcda' -delete \
+&& fpm test --profile debug --flag --coverage \
+&& fpm test --profile debug --flag '--coverage -DUSE_UCS4' \
+&& lcov $LCOV_OPTS --capture --base-directory . --directory build --rc geninfo_unexecuted_blocks=1 --output-file build/coverage/all.info \
+&& lcov $LCOV_OPTS --extract build/coverage/all.info '*/src/*' --output-file build/coverage/coverage.info \
+&& lcov --list build/coverage/coverage.info --ignore-errors inconsistent,inconsistent"""
+
+[tasks.coverage-html]
+description = "Generate an HTML report from the coverage data (run the coverage task first)"
+args = [{ arg = "output_dir", default = "build/coverage/html" }]
+cmd = "genhtml build/coverage/coverage.info --output-directory {{ output_dir }} --title json-fortran --quiet --ignore-errors inconsistent,inconsistent,corrupt,corrupt,category,category"
+
+# documentation:
+[tasks.docs]
+description = "Generate the documentation with FORD (in doc/)"
+args = [{ arg = "project_file", default = "ford.md" }]
+cmd = "ford --debug -m USE_UCS4 -p pages {{ project_file }}"
+
+# these need valgrind to be installed on the system (it is not in the pixi
+# environment, since it needs the debug info for the system's glibc):
+[target.linux-64.tasks]
+test-valgrind = { cmd = "fpm test --profile debug --runner 'valgrind --leak-check=full --show-leak-kinds=all --error-exitcode=1'", description = "Build and run the tests with fpm under valgrind" }
+test-unicode-valgrind = { cmd = "fpm test --profile debug --flag -DUSE_UCS4 --runner 'valgrind --leak-check=full --show-leak-kinds=all --error-exitcode=1'", description = "Build and run the tests with fpm, with unicode (UCS4) support, under valgrind" }
+
+[dependencies]
+fpm = ">=0.13.0,<0.14"
+python = ">=3.15.2,<3.16"
+ford = ">=7.0.13,<8"
+cmake = ">=4.5.1,<5"
+make = ">=4.4.1,<5"
+lcov = ">=2.5,<3"
+graphviz = "*"
+
+# The compiler versions. The default environment uses the latest one;
+# the others are used by the CI matrix:
+
+[feature.gcc16.dependencies]
+gfortran = ">=16.2.0,<16.3"
+
+[feature.gcc12]
+platforms = ["linux-64"]
+[feature.gcc12.dependencies]
+gfortran = "12.*"
+
+[feature.gcc13]
+platforms = ["linux-64"]
+[feature.gcc13.dependencies]
+gfortran = "13.*"
+
+[environments]
+default = ["gcc16"]
+gcc12 = ["gcc12"]
+gcc13 = ["gcc13"]
