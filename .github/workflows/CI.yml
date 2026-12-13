@@ -19,12 +19,12 @@ jobs:
       #
       # GCC version
       #
-      #  16 - build.sh with documentation, unit tests and coverage analysis. doc deployment
+      #  16 - build.sh with documentation, unit tests and coverage analysis. doc deployment.
+      #       Coverage report (unicode + non-unicode) uploaded to Codecov.
       #  13 - build.sh - no documentation, with and without unicode.
       #  11 - FPM
       #  12 - CMake build with unit tests, no documentation, with coverage analysis. no unicode
       #
-      # NOTE: coverage disabled for now
 
     steps:
 
@@ -116,11 +116,20 @@ jobs:
       run: |
         GFORTRAN=gfortran-${{matrix.gcc_v}}
         GCOV=gcov-${{matrix.gcc_v}}
+        # lcov is used to capture the coverage data of each build for Codecov:
+        sudo apt-get install -y lcov
+        lcov --version
+        mkdir -p build/coverage
+        LCOV_OPTS="--gcov-tool ${GCOV} --quiet --ignore-errors inconsistent,inconsistent,unused,unused,mismatch,mismatch,empty,empty,gcov,gcov"
         ./build.sh --coverage --skip-documentation
+        lcov ${LCOV_OPTS} --capture --base-directory . --directory lib --rc geninfo_unexecuted_blocks=1 \
+             --output-file build/coverage/no-unicode.info
         # delete old coverage files:
         find . -name '*.gcda' -delete
         find . -name '*.gcov' -delete
         ./build.sh --coverage --enable-unicode
+        lcov ${LCOV_OPTS} --capture --base-directory . --directory lib --rc geninfo_unexecuted_blocks=1 \
+             --output-file build/coverage/unicode.info
 
     - name: Deploy Documentation for master
       if: matrix.gcc_v == 16 && github.ref == 'refs/heads/master'
@@ -151,10 +160,24 @@ jobs:
         target-folder: prev/${{github.ref_name}} # deploy to a version-specific folder
         single-commit: true
 
-    - name: Upload coverage
+    - name: Generate coverage report
+      # Merge the coverage of the non-unicode and unicode builds from the
+      # build.sh step above (some routines, e.g., the *_ascii and wrap_* ones,
+      # are only compiled with USE_UCS4). Only the library (src/) is reported.
       if: matrix.gcc_v == 16
       run: |
-        rm json_*.F90-*unicode.gcov || true
-        mv json_*.F90.gcov src/
-        mv jf_test*.[fF]90.gcov test/
-        bash <(curl -s https://codecov.io/bash) -v -X $GCOV
+        LCOV_OPTS="--quiet --ignore-errors inconsistent,inconsistent,unused,unused,empty,empty"
+        lcov ${LCOV_OPTS} --add-tracefile build/coverage/no-unicode.info \
+             --add-tracefile build/coverage/unicode.info --output-file build/coverage/all.info
+        lcov ${LCOV_OPTS} --extract build/coverage/all.info '*/src/*' \
+             --output-file build/coverage/coverage.info
+        lcov --list build/coverage/coverage.info --ignore-errors inconsistent,inconsistent
+
+    - name: Upload coverage report
+      if: matrix.gcc_v == 16
+      uses: codecov/codecov-action@v5
+      with:
+        files: build/coverage/coverage.info
+        disable_search: true      # only that file: it covers src/ only
+        token: ${{ secrets.CODECOV_TOKEN }}
+        fail_ci_if_error: true
