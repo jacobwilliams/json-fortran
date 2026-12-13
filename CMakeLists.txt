@@ -189,6 +189,9 @@ endif()
 # of find_package or being directly compiled through add_subdirectory
 add_library ( ${PACKAGE_NAME}::${LIB_NAME}        ALIAS ${LIB_NAME} )
 add_library ( ${PACKAGE_NAME}::${LIB_NAME}-static ALIAS ${LIB_NAME}-static )
+# compiler-independent names, e.g., jsonfortran::jsonfortran
+add_library ( ${PROJECT_NAME}::${LIB_NAME}        ALIAS ${LIB_NAME} )
+add_library ( ${PROJECT_NAME}::${LIB_NAME}-static ALIAS ${LIB_NAME}-static )
 
 if(JSON_FORTRAN_USE_OpenCoarrays)
   target_link_libraries(${LIB_NAME}
