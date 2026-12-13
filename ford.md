@@ -340,6 +340,97 @@ children, and name of a node), `get_child` by name, `get_next`,
 `get_parent`, `remove`, `rename`, `clone`, and `traverse` (which calls a
 user routine for every node in the tree).
 
+### Checking the type of a value
+
+Since `get` is a generic interface, the type of the value returned is
+determined by the type of the variable passed to it. By default, a value
+is converted to that type if possible (for example, an integer can be
+retrieved as a real, or the string `"1"` as an integer); use
+`strict_type_checking=.true.` to prevent this. To find out what type a
+value actually is, use `info`, which returns one of the type parameters
+`json_null`, `json_object`, `json_array`, `json_logical`, `json_integer`,
+`json_real`, or `json_string`, along with the number of children (for an
+object or array):
+
+```fortran
+integer(ik) :: var_type, n_children
+logical :: found
+
+call json%info('data.values', found, var_type, n_children)
+if (found) then
+  select case (var_type)
+  case (json_array)
+    write(*,*) 'an array with ', n_children, ' elements'
+  case (json_object)
+    write(*,*) 'an object with ', n_children, ' members'
+  case (json_real, json_integer)
+    write(*,*) 'a number'
+  case default
+    write(*,*) 'something else'
+  end select
+end if
+```
+
+This uses a [[json_file]]; for a [[json_core]], call
+`json%info(p, var_type, n_children)` for a [[json_value]] pointer, or
+`json%info(p, path, found, var_type, n_children)` for a path relative to it.
+
+### Arrays of mixed types
+
+The vector versions of `get` (e.g., for `real(rk), dimension(:)`) require
+all the elements of the array to be of the same type. To read an array
+whose elements are of different types, loop over the elements and check
+the type of each one:
+
+```fortran
+program mixed_example
+
+  use json_module, rk => json_rk, ik => json_ik
+
+  implicit none
+
+  type(json_core) :: json
+  type(json_value), pointer :: root, item
+  integer(ik) :: i, var_type, n_children, ival
+  real(rk) :: rval
+  logical :: lval
+  character(len=:), allocatable :: cval
+
+  call json%deserialize(root, '[1, 2.5, "three", true, null, [4, 5], {"six": 6}]')
+
+  do i = 1, json%count(root)
+    call json%get_child(root, i, item)
+    call json%info(item, var_type, n_children)
+    select case (var_type)
+    case (json_integer)
+      call json%get(item, ival)
+      write(*,*) 'integer: ', ival
+    case (json_real)
+      call json%get(item, rval)
+      write(*,*) 'real:    ', rval
+    case (json_string)
+      call json%get(item, cval)
+      write(*,*) 'string:  ', cval
+    case (json_logical)
+      call json%get(item, lval)
+      write(*,*) 'logical: ', lval
+    case (json_null)
+      write(*,*) 'null'
+    case (json_array)
+      write(*,*) 'array with ', n_children, ' elements'
+    case (json_object)
+      write(*,*) 'object with ', n_children, ' members'
+    end select
+  end do
+
+  call json%destroy(root)
+
+end program mixed_example
+```
+
+An array can be built the same way, by adding elements of different
+types to it with `add` (see [Building a structure](#building-a-structure)).
+
 ### Moving between the two APIs
 
 A [[json_file]] can be created from an existing tree, and the root of a
@@ -353,8 +444,148 @@ type(json_value), pointer :: p
 f = json_file(root)    ! wrap an existing structure (f now owns it)
 
 call f%get(p)          ! pointer to the root of the file
+call f%get('a.b', p)   ! pointer to any value in the file
 call f%get_core(core)  ! the json_core used by the file
 ```
+
+### Reading and writing derived types
+
+A [[json_value]] pointer can refer to any part of the tree, which makes
+it easy to read and write nested derived types. A good pattern is to give
+each type its own `from_json` and `to_json` methods, which read it from
+(or write it to) a JSON object, and which call the methods of the
+type's components for the nested objects. For example, for this file:
+
+```json
+{
+  "line": {
+    "name": "diagonal",
+    "start": {"x": 0.0, "y": 0.0},
+    "end":   {"x": 1.0, "y": 1.0}
+  }
+}
+```
+
+the types could be:
+
+```fortran
+module geometry
+
+  use json_module, rk => json_rk
+
+  implicit none
+
+  private
+
+  type, public :: point_t
+    real(rk) :: x = 0.0_rk
+    real(rk) :: y = 0.0_rk
+  contains
+    procedure :: from_json => point_from_json
+    procedure :: to_json   => point_to_json
+  end type point_t
+
+  type, public :: line_t
+    character(len=:), allocatable :: name
+    type(point_t) :: start
+    type(point_t) :: finish
+  contains
+    procedure :: from_json => line_from_json
+    procedure :: to_json   => line_to_json
+  end type line_t
+
+contains
+
+  subroutine point_from_json(me, json, p)
+    !! read a point from the JSON object `p`
+    class(point_t), intent(out) :: me
+    type(json_core), intent(inout) :: json
+    type(json_value), pointer, intent(in) :: p
+    call json%get(p, 'x', me%x)
+    call json%get(p, 'y', me%y)
+  end subroutine point_from_json
+
+  subroutine point_to_json(me, json, name, p)
+    !! create a JSON object `p` for the point
+    class(point_t), intent(in) :: me
+    type(json_core), intent(inout) :: json
+    character(len=*), intent(in) :: name
+    type(json_value), pointer :: p
+    call json%create_object(p, name)
+    call json%add(p, 'x', me%x)
+    call json%add(p, 'y', me%y)
+  end subroutine point_to_json
+
+  subroutine line_from_json(me, json, p)
+    !! read a line from the JSON object `p`
+    class(line_t), intent(out) :: me
+    type(json_core), intent(inout) :: json
+    type(json_value), pointer, intent(in) :: p
+    type(json_value), pointer :: child
+    call json%get(p, 'name', me%name)
+    call json%get(p, 'start', child)      ! a pointer to the "start" object
+    call me%start%from_json(json, child)  ! the point reads itself
+    call json%get(p, 'end', child)
+    call me%finish%from_json(json, child)
+  end subroutine line_from_json
+
+  subroutine line_to_json(me, json, name, p)
+    !! create a JSON object `p` for the line
+    class(line_t), intent(in) :: me
+    type(json_core), intent(inout) :: json
+    character(len=*), intent(in) :: name
+    type(json_value), pointer :: p
+    type(json_value), pointer :: child
+    call json%create_object(p, name)
+    call json%add(p, 'name', me%name)
+    call me%start%to_json(json, 'start', child)  ! the point writes itself...
+    call json%add(p, child)                      ! ...and is added to the line
+    call me%finish%to_json(json, 'end', child)
+    call json%add(p, child)
+  end subroutine line_to_json
+
+end module geometry
+```
+
+and they can be read and written like this:
+
+```fortran
+program derived_type_example
+
+  use json_module
+  use geometry
+
+  implicit none
+
+  type(json_file) :: f
+  type(json_core) :: json
+  type(json_value), pointer :: p, root
+  type(line_t) :: line
+  logical :: found
+
+  ! read:
+  call f%load(filename='line.json')
+  call f%get('line', p, found)    ! pointer to the "line" object
+  if (.not. found) error stop 'line not found'
+  call f%get_core(json)           ! the json_core used by the file
+  call line%from_json(json, p)
+  if (json%failed()) error stop 'error reading the line'
+
+  ! write:
+  call json%create_object(root, '')
+  call line%to_json(json, 'line', p)
+  call json%add(root, p)
+  call json%print(root, 'line_out.json')
+  call json%destroy(root)
+
+  call f%destroy()
+
+end program derived_type_example
+```
+
+The same methods can be used for a component that is an array of
+derived types, by looping over the elements of a JSON array (as in
+[Reading and looping over elements](#reading-and-looping-over-elements)).
 
 Error handling
 --------------
