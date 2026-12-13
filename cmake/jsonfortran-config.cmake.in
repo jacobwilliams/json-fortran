@@ -13,3 +13,11 @@ include ( "@PROJECT_BINARY_DIR@/@PACKAGE_NAME@-targets.cmake" )
 
 # Tell the compiler where to find the mod files
 set ( @PROJECT_NAME@_INCLUDE_DIRS "@MODULE_DIR@" )
+
+# Provide the compiler-independent target names, e.g., jsonfortran::jsonfortran
+# (guarded so that find_package can be called more than once)
+foreach ( _jf_tgt jsonfortran jsonfortran-static )
+  if ( NOT TARGET @PROJECT_NAME@::${_jf_tgt} )
+    add_library ( @PROJECT_NAME@::${_jf_tgt} ALIAS @PACKAGE_NAME@::${_jf_tgt} )
+  endif ()
+endforeach ()
