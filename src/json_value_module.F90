@@ -2821,7 +2821,8 @@
 !  Swap two elements in a JSON structure.
 !  All of the children are carried along as well.
 !
-!@note If both are not associated, then an error is thrown.
+!@note If either one is not associated, then an error is thrown.
+!      If they point to the same element, nothing is done.
 !
 !@note The assumption here is that both variables are part of a valid
 !      [[json_value]] linked list (so the normal `parent`, `previous`,
@@ -2944,11 +2945,11 @@
 
             end if
 
-        else
-            call json%throw_exception('Error in json_value_swap: '//&
-                                      'both pointers must be associated')
         end if
 
+    else
+        call json%throw_exception('Error in json_value_swap: '//&
+                                  'both pointers must be associated')
     end if
 
     contains
@@ -6798,19 +6799,25 @@
 
     if (.not. json%exception_thrown) then
 
-        select case (json%path_mode)
-        case(1_IK)
-            call json%json_get_by_path_default(me, path, p, found)
-        case(2_IK)
-            call json%json_get_by_path_rfc6901(me, path, p, found)
-        case(3_IK)
-            call json%json_get_by_path_jsonpath_bracket(me, path, p, found)
-        case default
-            call integer_to_string(json%path_mode,int_fmt,path_mode_str)
-            call json%throw_exception('Error in json_get_by_path: Unsupported path_mode: '//&
-                                        trim(path_mode_str))
+        if (.not. associated(me)) then
+            call json%throw_exception('Error in json_get_by_path: '//&
+                                      'the input pointer is not associated.',found)
             if (present(found)) found = .false.
-        end select
+        else
+            select case (json%path_mode)
+            case(1_IK)
+                call json%json_get_by_path_default(me, path, p, found)
+            case(2_IK)
+                call json%json_get_by_path_rfc6901(me, path, p, found)
+            case(3_IK)
+                call json%json_get_by_path_jsonpath_bracket(me, path, p, found)
+            case default
+                call integer_to_string(json%path_mode,int_fmt,path_mode_str)
+                call json%throw_exception('Error in json_get_by_path: Unsupported path_mode: '//&
+                                            trim(path_mode_str))
+                if (present(found)) found = .false.
+            end select
+        end if
 
         if (present(found)) then
             if (.not. found) call json%clear_exceptions()
@@ -6857,7 +6864,17 @@
 
     if (present(p)) nullify(p)
 
-    if (.not. json%exception_thrown) then
+    if (.not. json%exception_thrown .and. .not. associated(me)) then
+
+        call json%throw_exception('Error in json_create_by_path: '//&
+                                  'the input pointer is not associated.',found)
+        if (present(found)) then
+            call json%clear_exceptions()
+            found = .false.
+        end if
+        if (present(was_created)) was_created = .false.
+
+    else if (.not. json%exception_thrown) then
 
         select case (json%path_mode)
         case(1_IK)
@@ -7095,6 +7112,7 @@
     integer(IK)              :: i           !! counter of characters in `path`
     integer(IK)              :: length      !! significant length of `path`
     integer(IK)              :: child_i     !! index for getting children
+    integer(IK)              :: ichild      !! array index of a child (from `path`)
     character(kind=CK,len=1) :: c           !! a character in the `path`
     logical(LK)              :: array       !! flag when searching for array index in `path`
     type(json_value),pointer :: tmp         !! temp variables for getting child objects
@@ -7176,6 +7194,7 @@
                         ! don't want to throw exceptions in this case
                         call json%get_child(p, path(child_i:i-1), tmp, child_found)
                         if (.not. child_found) then
+                            if (.not. can_have_children(p)) exit
                             ! have to create this child
                             ! [make it an array]
                             call json_value_create(tmp)
@@ -7209,7 +7228,7 @@
                     exit
                 end if
                 array = .false.
-                call string_to_integer(path(child_i:i-1),child_i,status_ok)
+                call string_to_integer(path(child_i:i-1),ichild,status_ok)
                 if (.not. status_ok) then
                     call json%throw_exception('Error in json_get_by_path_default:'//&
                                               ' Could not convert array index to integer: '//&
@@ -7220,7 +7239,7 @@
                 nullify(tmp)
                 if (create) then
                     ! don't want to throw exceptions in this case
-                    call json%get_child(p, child_i, tmp, child_found)
+                    call json%get_child(p, ichild, tmp, child_found)
                     if (.not. child_found) then
 
                         if (p%var_type==json_null) then            ! (**)
@@ -7229,19 +7248,20 @@
                             p%var_type = json_array
                         end if
 
+                        if (.not. can_have_children(p)) exit
                         ! have to create this element
                         ! [make it a null]
                         ! (and any missing ones before it)
-                        do j = 1, child_i
+                        do j = 1, ichild
                             nullify(tmp)
                             call json%get_child(p, j, tmp, child_found)
                             if (.not. child_found) then
                                 call json_value_create(tmp)
                                 call json%to_null(tmp)  ! array element doesn't need a name
                                 call json%add(p,tmp)
-                                if (j==child_i) created = .true.
+                                if (j==ichild) created = .true.
                             else
-                                if (j==child_i) created = .false.
+                                if (j==ichild) created = .false.
                             end if
                         end do
 
@@ -7251,7 +7271,7 @@
 
                 else
                     ! call the normal way:
-                    call json%get_child(p, child_i, tmp)
+                    call json%get_child(p, ichild, tmp)
                 end if
 
                 p => tmp
@@ -7275,6 +7295,7 @@
                             ! don't want to throw exceptions in this case
                             call json%get_child(p, path(child_i:i-1), tmp, child_found)
                             if (.not. child_found) then
+                                if (.not. can_have_children(p)) exit
                                 ! have to create this child
                                 ! [make it an object]
                                 call json_value_create(tmp)
@@ -7310,8 +7331,8 @@
 
         if (json%exception_thrown) then
 
+            nullify(p)
             if (present(found)) then
-                nullify(p) ! just in case
                 found = .false.
                 call json%clear_exceptions()
             end if
@@ -7330,12 +7351,14 @@
 
                     call json%get_child(p, path(child_i:i-1), tmp, child_found)
                     if (.not. child_found) then
-                        ! have to create this child
-                        ! (make it a null since it is the leaf)
-                        call json_value_create(tmp)
-                        call json%to_null(tmp,path(child_i:i-1))
-                        call json%add(p,tmp)
-                        created = .true.
+                        if (can_have_children(p)) then
+                            ! have to create this child
+                            ! (make it a null since it is the leaf)
+                            call json_value_create(tmp)
+                            call json%to_null(tmp,path(child_i:i-1))
+                            call json%add(p,tmp)
+                            created = .true.
+                        end if
                     else
                         created = .false.
                     end if
@@ -7357,8 +7380,9 @@
             if (associated(p)) then
                 if (present(found)) found = .true.    !everything seems to be ok
             else
-                call json%throw_exception('Error in json_get_by_path_default:'//&
-                                          ' variable not found: '//trim(path),found)
+                if (.not. json%exception_thrown) &
+                    call json%throw_exception('Error in json_get_by_path_default:'//&
+                                              ' variable not found: '//trim(path),found)
                 if (present(found)) then
                     found = .false.
                     call json%clear_exceptions()
@@ -7374,6 +7398,26 @@
         if (present(found)) found = .false.
         if (present(was_created)) was_created = .false.
     end if
+
+    contains
+
+        function can_have_children(parent) result(ok)
+
+        !! Check that a child can be created in `parent` (i.e., it is
+        !! an object or an array). If not, an exception is thrown.
+        !!
+        !! This is checked before creating the child, since otherwise
+        !! adding it would fail and it would be leaked.
+
+        type(json_value),pointer,intent(in) :: parent
+        logical(LK) :: ok
+
+        ok = parent%var_type==json_object .or. parent%var_type==json_array
+        if (.not. ok) call json%throw_exception('Error in json_get_by_path_default: '//&
+                                                'cannot create a child of a variable that '//&
+                                                'is not an object or array: '//trim(path),found)
+
+        end function can_have_children
 
     end subroutine json_get_by_path_default
 !*****************************************************************************************
@@ -11281,6 +11325,12 @@
             if (json%exception_thrown) then
                 call json%destroy(pair)
                 return
+            else if (.not. associated(pair)) then
+                ! parse_value deallocates the value when it finds a `]`
+                ! (the end of an empty array), which is not valid here
+                call json%throw_exception('Error in parse_object:'//&
+                                          ' Unexpected character: "'//end_array//'"')
+                return
             else
                 call json%add(parent, pair)
             end if
@@ -11468,6 +11518,11 @@
             call json%pop_char(unit, str=str, eof=eof, skip_ws=.true., &
                                skip_comments=json%allow_comments, c=c)
             if (eof) then
+                if (stack_top > 0) then
+                    ! still inside an object or array, so a value is missing
+                    call json%throw_exception('Error in parse_value_nonrecursive: '//&
+                                              'Unexpected end of file while parsing value.')
+                end if
                 done = .true.
                 exit
             end if
@@ -11480,16 +11535,26 @@
                 call json%to_array(current_value)
                 current_state = STATE_ARRAY_START
             case (end_array)
-                ! Empty array element - destroy the element and signal via null
-                call json%push_char(c)
-                if (associated(current_value)) then
-                    call json%destroy(current_value)
-                    nullify(current_value)
-                end if
-                ! Update the stack to know element is null
                 if (stack_top > 0) then
-                    nullify(stack(stack_top)%current_pair)
+                    if (stack(stack_top)%state == STATE_ARRAY_NEXT) then
+                        ! Empty array element (i.e., `[]` or a trailing comma) -
+                        ! destroy the element and signal via null
+                        call json%push_char(c)
+                        if (associated(current_value)) then
+                            call json%destroy(current_value)
+                            nullify(current_value)
+                        end if
+                        ! Update the stack to know element is null
+                        nullify(stack(stack_top)%current_pair)
+                        call pop_stack()
+                        cycle
+                    end if
                 end if
+                ! not in an array, so `]` is not valid here
+                ! [note: `current_value` must not be destroyed here,
+                !  since it may be the root `value`, which belongs to the caller]
+                call json%throw_exception('Error in parse_value_nonrecursive: '//&
+                                          'Unexpected character: "'//c//'"')
                 call pop_stack()
             case (quotation_mark)
                 call json%to_string(current_value)
@@ -11623,6 +11688,10 @@
                 ! current_pair is the element we just parsed, add to parent array
                 call json%add(current_value, current_pair)
                 nullify(current_pair)
+                ! an element was found after the comma, so it isn't a
+                ! trailing comma. [the value restored from the stack is
+                ! the one from before the element was parsed]
+                expecting_element = .false.
             end if
 
             call json%pop_char(unit, str=str, eof=eof, skip_ws=.true., &
@@ -11653,6 +11722,10 @@
 
     end do
 
+    ! If there was an error, destroy any values that were
+    ! created but not yet added to the structure:
+    if (json%exception_thrown) call destroy_orphans()
+
     ! Cleanup
     if (allocated(stack)) deallocate(stack)
 
@@ -11667,13 +11740,15 @@
 
             type(parse_stack_entry),dimension(:),allocatable :: new_stack
 
-            stack_top = stack_top + 1
-
             ! Check stack depth limit
-            if (stack_top > json%parser_max_stack_size) then
+            ! [note: `stack_top` is not incremented in this case,
+            !  so that all the entries up to `stack_top` are valid]
+            if (stack_top >= json%parser_max_stack_size) then
                 call json%throw_exception('Error: Maximum parse depth exceeded')
                 return
             end if
+
+            stack_top = stack_top + 1
 
             ! Grow stack if needed
             if (stack_top > stack_capacity) then
@@ -11706,6 +11781,68 @@
                 stack_top = stack_top - 1
             end if
         end subroutine pop_stack
+
+        subroutine destroy_orphans()
+            !! Destroy the values that were created while parsing, but
+            !! not yet added to their parent when an error occurred.
+            !!
+            !! These are the pairs (object members or array elements) on the
+            !! stack, as well as `current_value` and `current_pair`. A value
+            !! that has been added to the structure has a parent, and is
+            !! destroyed along with the root `value` by the caller.
+            !! Each orphan is only destroyed once, and since they have no
+            !! parent, none of them is a descendant of another one.
+
+            type :: json_value_ptr
+                type(json_value),pointer :: p => null()
+            end type json_value_ptr
+
+            type(json_value_ptr),dimension(:),allocatable :: candidates
+            type(json_value_ptr),dimension(:),allocatable :: orphans
+            integer(IK) :: i, j  !! counters
+            integer(IK) :: n     !! number of orphans found
+            logical :: is_orphan
+
+            allocate(candidates(stack_top + 2_IK))
+            allocate(orphans(stack_top + 2_IK))
+            candidates(1)%p => current_value
+            candidates(2)%p => current_pair
+            do i = 1_IK, stack_top
+                candidates(i+2_IK)%p => stack(i)%current_pair
+            end do
+
+            ! first find them all (before destroying anything):
+            n = 0_IK
+            do i = 1_IK, size(candidates, kind=IK)
+                is_orphan = associated(candidates(i)%p)
+                if (is_orphan) is_orphan = .not. associated(candidates(i)%p, value) ! root is destroyed by the caller
+                if (is_orphan) is_orphan = .not. associated(candidates(i)%p%parent) ! part of the structure
+                if (is_orphan) then
+                    do j = 1_IK, n
+                        if (associated(candidates(i)%p, orphans(j)%p)) then ! already in the list
+                            is_orphan = .false.
+                            exit
+                        end if
+                    end do
+                end if
+                if (is_orphan) then
+                    n = n + 1_IK
+                    orphans(n)%p => candidates(i)%p
+                end if
+            end do
+
+            ! now destroy them:
+            do i = 1_IK, n
+                call json%destroy(orphans(i)%p, destroy_next=.false.)
+            end do
+
+            nullify(current_value)
+            nullify(current_pair)
+            do i = 1_IK, stack_top
+                nullify(stack(i)%current_pair)
+            end do
+
+        end subroutine destroy_orphans
 
     end subroutine parse_value_nonrecursive
 !*****************************************************************************************
@@ -11896,7 +12033,8 @@
         do
 
             !get the next character:
-            call json%pop_char(unit, str=str, eof=eof, skip_ws=.true., c=c)
+            ! [whitespace is returned as a space, which ends the number]
+            call json%pop_char(unit, str=str, eof=eof, skip_ws=.false., c=c, return_ws=.true.)
 
             select case (c)
 
@@ -11916,8 +12054,11 @@
 
             case default
 
-                !push back the last character read:
-                call json%push_char(c)
+                !push back the last character read, unless it is whitespace
+                ![whitespace isn't needed by the caller. Also, with
+                ! `use_unformatted_stream`, push_char moves the position back,
+                ! so a newline would be read again and counted twice]
+                if (eof .or. c/=space) call json%push_char(c)
 
                 !string to value:
                 if (is_integer) then
@@ -11982,10 +12123,17 @@
 !### See also
 !  * [[push_char]]
 !
-!@note This routine ignores non-printing ASCII characters
-!      (`iachar<=31`) that are in strings.
+!@note This routine always skips the non-printing ASCII control
+!      characters (`iachar` 1-31, which includes tab, newline, and
+!      carriage return) and DEL (`iachar` 127), as well as end of record
+!      when reading from a file. They are never returned to the caller
+!      (unless `return_ws` is true, in which case tab, newline, carriage
+!      return, and end of record are returned as a space). This applies
+!      both between tokens and inside strings, so raw control characters
+!      in a string are silently dropped from the value rather than being
+!      reported as an error (see [[parse_string]]).
 
-    subroutine pop_char(json,unit,str,skip_ws,skip_comments,eof,c)
+    subroutine pop_char(json,unit,str,skip_ws,skip_comments,eof,c,return_ws)
 
     implicit none
 
@@ -11999,10 +12147,16 @@
     logical(LK),intent(out)              :: eof           !! true if the end of the file has
                                                           !! been reached.
     character(kind=CK,len=1),intent(out) :: c             !! the popped character returned
+    logical(LK),intent(in),optional      :: return_ws     !! if true, then whitespace (space, tab,
+                                                          !! newline, carriage return, or end of
+                                                          !! record) is returned as a space, rather
+                                                          !! than being skipped. This is used to
+                                                          !! find the end of a number. [default False]
 
     integer(IK) :: ios             !! `iostat` flag
     logical(LK) :: ignore          !! if whitespace is to be ignored
     logical(LK) :: ignore_comments !! if comment lines are to be ignored
+    logical(LK) :: ws_returned     !! if whitespace is to be returned as a space
     logical(LK) :: parsing_comment !! if we are in the process
                                    !! of parsing a comment line
     integer(IK) :: tmp             !! local copy of `iachar(c)`
@@ -12014,6 +12168,11 @@
             ignore = .false.
         else
             ignore = skip_ws
+        end if
+        if (present(return_ws)) then
+            ws_returned = return_ws
+        else
+            ws_returned = .false.
         end if
         parsing_comment = .false.
         if (.not. present(skip_comments)) then
@@ -12102,6 +12261,10 @@
                     json%char_count = 0
                     json%line_count = json%line_count + 1
                     if (ignore_comments) parsing_comment = .false. ! done parsing this comment line
+                    if (ws_returned) then
+                        c = space
+                        exit
+                    end if
                     cycle
 
                 end if
@@ -12118,6 +12281,13 @@
                     ! start of comment, skipping it
                     parsing_comment = .true.
                     cycle
+                end if
+            end if
+
+            if (ws_returned) then
+                if (c==horizontal_tab .or. c==carriage_return) then
+                    c = space
+                    exit
                 end if
             end if
 

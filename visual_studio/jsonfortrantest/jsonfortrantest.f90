@@ -62,6 +62,10 @@
     use jf_test_53_mod , only: test_53
     use jf_test_54_mod , only: test_54
     use jf_test_55_mod , only: test_55
+    use jf_test_56_mod , only: test_56
+    use jf_test_57_mod , only: test_57
+    use jf_test_58_mod , only: test_58
+    use jf_test_59_mod , only: test_59
 
     implicit none
 
@@ -124,6 +128,10 @@
     call test_53(n_errors); if (n_errors /= 0) stop 1
     call test_54(n_errors); if (n_errors /= 0) stop 1
     call test_55(n_errors); if (n_errors /= 0) stop 1
+    call test_56(n_errors); if (n_errors /= 0) stop 1
+    call test_57(n_errors); if (n_errors /= 0) stop 1
+    call test_58(n_errors); if (n_errors /= 0) stop 1
+    call test_59(n_errors); if (n_errors /= 0) stop 1
 
     end program jsonfortrantest
 !*****************************************************************************************
