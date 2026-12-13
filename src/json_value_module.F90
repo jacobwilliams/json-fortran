@@ -12123,8 +12123,15 @@
 !### See also
 !  * [[push_char]]
 !
-!@note This routine ignores non-printing ASCII characters
-!      (`iachar<=31`) that are in strings.
+!@note This routine always skips the non-printing ASCII control
+!      characters (`iachar` 1-31, which includes tab, newline, and
+!      carriage return) and DEL (`iachar` 127), as well as end of record
+!      when reading from a file. They are never returned to the caller
+!      (unless `return_ws` is true, in which case tab, newline, carriage
+!      return, and end of record are returned as a space). This applies
+!      both between tokens and inside strings, so raw control characters
+!      in a string are silently dropped from the value rather than being
+!      reported as an error (see [[parse_string]]).
 
     subroutine pop_char(json,unit,str,skip_ws,skip_comments,eof,c,return_ws)
 
