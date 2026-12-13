@@ -7096,6 +7096,7 @@
     integer(IK)              :: i           !! counter of characters in `path`
     integer(IK)              :: length      !! significant length of `path`
     integer(IK)              :: child_i     !! index for getting children
+    integer(IK)              :: ichild      !! array index of a child (from `path`)
     character(kind=CK,len=1) :: c           !! a character in the `path`
     logical(LK)              :: array       !! flag when searching for array index in `path`
     type(json_value),pointer :: tmp         !! temp variables for getting child objects
@@ -7210,7 +7211,7 @@
                     exit
                 end if
                 array = .false.
-                call string_to_integer(path(child_i:i-1),child_i,status_ok)
+                call string_to_integer(path(child_i:i-1),ichild,status_ok)
                 if (.not. status_ok) then
                     call json%throw_exception('Error in json_get_by_path_default:'//&
                                               ' Could not convert array index to integer: '//&
@@ -7221,7 +7222,7 @@
                 nullify(tmp)
                 if (create) then
                     ! don't want to throw exceptions in this case
-                    call json%get_child(p, child_i, tmp, child_found)
+                    call json%get_child(p, ichild, tmp, child_found)
                     if (.not. child_found) then
 
                         if (p%var_type==json_null) then            ! (**)
@@ -7233,16 +7234,16 @@
                         ! have to create this element
                         ! [make it a null]
                         ! (and any missing ones before it)
-                        do j = 1, child_i
+                        do j = 1, ichild
                             nullify(tmp)
                             call json%get_child(p, j, tmp, child_found)
                             if (.not. child_found) then
                                 call json_value_create(tmp)
                                 call json%to_null(tmp)  ! array element doesn't need a name
                                 call json%add(p,tmp)
-                                if (j==child_i) created = .true.
+                                if (j==ichild) created = .true.
                             else
-                                if (j==child_i) created = .false.
+                                if (j==ichild) created = .false.
                             end if
                         end do
 
@@ -7252,7 +7253,7 @@
 
                 else
                     ! call the normal way:
-                    call json%get_child(p, child_i, tmp)
+                    call json%get_child(p, ichild, tmp)
                 end if
 
                 p => tmp
