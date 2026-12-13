@@ -75,6 +75,10 @@ contains
         '[1 .5]', &           ! space inside a real number
         '[- 1]', &            ! space after a minus sign
         '{"a":1 2}', &        ! space inside a number in an object
+        '[1+2]', &            ! sign inside a number without an exponent
+        '[1-2]', &            ! sign inside a number without an exponent
+        '[1.5+2]', &          ! sign inside a real number without an exponent
+        '{"a":1-2}', &        ! sign inside a number in an object
         '[1,2]]', &           ! extra characters at end
         '{"a":1}}' ]          ! extra characters at end
 
@@ -327,7 +331,7 @@ contains
     call json%print(p, iunit)
     call check_exception('print to a read-only unit')
     call json%throw_exception(CK_'test error message')
-    call json%print_error_message(iunit)
+    call json%print_error_message(int(iunit))
     call json%clear_exceptions()
     close(iunit, status='DELETE', iostat=istat)
     call json%destroy(p)
