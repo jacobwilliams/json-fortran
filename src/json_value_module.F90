@@ -922,6 +922,8 @@
         procedure,public :: equals              => json_value_equals       !! Check if two json_value structures
                                                                             !! are equal
 
+        procedure,public :: get_name_settings => json_get_name_settings !! Get the settings for how JSON variable names are compared.
+
         !other private routines:
         procedure        :: name_equal
         procedure        :: name_strings_equal
@@ -1324,6 +1326,24 @@
 !*****************************************************************************************
 
 !*****************************************************************************************
+!>
+!  Get the settings for case sensitivity and trailing spaces for name strings.
+
+    subroutine json_get_name_settings(json,case_sensitive_keys,trailing_spaces_significant)
+
+    implicit none
+
+    class(json_core),intent(in) :: json
+    logical(LK),intent(out),optional :: case_sensitive_keys
+    logical(LK),intent(out),optional :: trailing_spaces_significant
+
+    if (present(case_sensitive_keys)) case_sensitive_keys = json%case_sensitive_keys
+    if (present(trailing_spaces_significant)) trailing_spaces_significant = json%trailing_spaces_significant
+
+    end subroutine json_get_name_settings
+!*****************************************************************************************
+
+!*****************************************************************************************
 !> author: Jacob Williams
 !
 !  Returns true if `name` is equal to `p%name`, using the specified
@@ -1370,6 +1390,11 @@
     logical(LK)                         :: is_equal  !! true if the string are
                                                      !! lexically equal
 
+    integer :: i     !! counter
+    integer :: nmin  !! length of the shorter string
+    integer :: c1    !! character code in `name1`, folded to lowercase
+    integer :: c2    !! character code in `name2`, folded to lowercase
+
     !must be the same length if we are treating
     !trailing spaces as significant, so do a
     !quick test of this first:
@@ -1381,7 +1406,23 @@
     if (json%case_sensitive_keys) then
         is_equal = name1 == name2
     else
-        is_equal = lowercase_string(name1) == lowercase_string(name2)
+        is_equal = .false.
+        nmin = min(len(name1),len(name2))
+        do i = 1, nmin
+            if (name1(i:i) == name2(i:i)) cycle
+            c1 = iachar(name1(i:i))
+            c2 = iachar(name2(i:i))
+            if (c1 >= iachar('A') .and. c1 <= iachar('Z')) c1 = c1 + (iachar('a') - iachar('A'))
+            if (c2 >= iachar('A') .and. c2 <= iachar('Z')) c2 = c2 + (iachar('a') - iachar('A'))
+            if (c1 /= c2) return
+        end do
+        ! the rest of the longer string must be blank:
+        if (len(name1) > nmin) then
+            if (len_trim(name1(nmin+1:)) /= 0) return
+        else if (len(name2) > nmin) then
+            if (len_trim(name2(nmin+1:)) /= 0) return
+        end if
+        is_equal = .true.
     end if
 
     end function name_strings_equal
@@ -6265,7 +6306,7 @@
     type(json_value),pointer :: element !! for getting children
     integer(IK) :: tab           !! number of `tabs` for indenting
     integer(IK) :: spaces        !! number of spaces for indenting
-    integer(IK) :: i,j           !! counter
+    integer(IK) :: i             !! counter
     integer(IK) :: count         !! number of children
     logical(LK) :: print_comma   !! if the comma will be printed after the value
     logical(LK) :: write_file    !! if we are writing to a file
