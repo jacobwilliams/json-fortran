@@ -53,6 +53,20 @@ if ( ENABLE_BUILD_TREE_EXPORT )
 endif ()
 
 # pkg-config stuff
+# The full paths of the library and module directories. Note that the
+# .pc file doesn't define a `prefix` variable: with `--define-prefix` (the
+# default for some builds of pkg-config, e.g., conda-forge's), pkg-config
+# replaces the prefix with a value guessed from the location of the .pc file,
+# which is only correct if it is installed in <prefix>/lib/pkgconfig
+# (this isn't the case for the default layout, or for an absolute
+# CMAKE_INSTALL_LIBDIR with USE_GNU_INSTALL_CONVENTION).
+foreach ( dir IN ITEMS LIB MOD )
+  if ( IS_ABSOLUTE "${INSTALL_${dir}_DIR}" )
+    set ( PKGCONFIG_${dir}_DIR "${INSTALL_${dir}_DIR}" )
+  else ()
+    set ( PKGCONFIG_${dir}_DIR "${CMAKE_INSTALL_PREFIX}/${INSTALL_${dir}_DIR}" )
+  endif ()
+endforeach ()
 configure_file(
    "${PROJECT_SOURCE_DIR}/json-fortran.pc.cmake.in"
    "${CMAKE_CURRENT_BINARY_DIR}/json-fortran.pc"
