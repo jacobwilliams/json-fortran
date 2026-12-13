@@ -31,6 +31,7 @@ contains
     real(RK) :: rval
     integer(IK),dimension(:),allocatable :: ilen
     character(kind=CK,len=:),allocatable :: str, path, str_before
+    character(kind=CK,len=32) :: buf
     character(kind=CK,len=10),dimension(:),allocatable :: cvec
     character(kind=CK,len=:),dimension(:),allocatable :: avec
     integer :: i
@@ -426,6 +427,30 @@ contains
     call check(var_type == json_real, 'parse a large integer [real]')
     call json%destroy(p)
 
+    ! the integer limits (huge is 2147483647 or 9223372036854775807,
+    ! so the last digit is 7 for both 32 and 64-bit integers):
+    write(buf,'(I0)') huge(1_IK)
+    str = trim(buf)
+    call check_integer(CK_'['//str//CK_']', huge(1_IK), 'largest integer')
+    call check_integer(CK_'[-'//str(1:len(str)-1)//CK_'8]', -huge(1_IK)-1_IK, 'most negative integer')
+    call check_real(CK_'['//str(1:len(str)-1)//CK_'8]', 'one more than the largest integer')
+    call check_real(CK_'[-'//str(1:len(str)-1)//CK_'9]', 'one less than the most negative integer')
+
+    ! string to integer conversions:
+    call json%initialize(strict_type_checking=.false.)
+    call json%deserialize(p, CK_'{"a":" 42 ","b":"-007","c":"1 2","d":"-","e":"4a"}')
+    call json%get(p, 'a', ival)
+    call check(.not. json%failed() .and. ival==42_IK, 'string to integer [blanks]')
+    call json%get(p, 'b', ival)
+    call check(.not. json%failed() .and. ival==-7_IK, 'string to integer [sign and leading zeros]')
+    call json%get(p, 'c', ival)
+    call check_exception('string to integer [embedded blank]')
+    call json%get(p, 'd', ival)
+    call check_exception('string to integer [sign only]')
+    call json%get(p, 'e', ival)
+    call check_exception('string to integer [not a digit]')
+    call json%destroy(p)
+
     ! print an error message to the console:
     call json%throw_exception(CK_'test error message [console]')
     call json%print_error_message()
@@ -504,6 +529,34 @@ contains
     call check_exception('get integer with an invalid path: '//path)
     call check(.not. json%valid_path(p, path), 'valid_path with an invalid path: '//path)
     end subroutine check_invalid_path
+
+    subroutine check_integer(str, expected, msg)
+    !! check that the first element of the array `str` is parsed as an integer
+    character(kind=CK,len=*),intent(in) :: str
+    integer(IK),intent(in) :: expected
+    character(len=*),intent(in) :: msg
+    type(json_value),pointer :: p
+    integer(IK) :: ival, var_type
+    logical(LK) :: found
+    call json%deserialize(p, str)
+    call json%info(p, '(1)', found, var_type)
+    call json%get(p, '(1)', ival)
+    call check(.not. json%failed() .and. var_type==json_integer .and. ival==expected, msg)
+    call json%destroy(p)
+    end subroutine check_integer
+
+    subroutine check_real(str, msg)
+    !! check that the first element of the array `str` is parsed as a real
+    character(kind=CK,len=*),intent(in) :: str
+    character(len=*),intent(in) :: msg
+    type(json_value),pointer :: p
+    integer(IK) :: var_type
+    logical(LK) :: found
+    call json%deserialize(p, str)
+    call json%info(p, '(1)', found, var_type)
+    call check(.not. json%failed() .and. var_type==json_real, msg)
+    call json%destroy(p)
+    end subroutine check_real
 
     subroutine callback(json, element, i, count)
     !! array callback function (doesn't do anything)

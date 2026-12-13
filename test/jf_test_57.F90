@@ -331,7 +331,7 @@ contains
     call json%print(p, iunit)
     call check_exception('print to a read-only unit')
     call json%throw_exception(CK_'test error message')
-    call json%print_error_message(iunit)
+    call json%print_error_message(int(iunit))
     call json%clear_exceptions()
     close(iunit, status='DELETE', iostat=istat)
     call json%destroy(p)
