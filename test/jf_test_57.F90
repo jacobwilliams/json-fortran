@@ -54,6 +54,17 @@ contains
         '1.2.3', &            ! invalid number
         '-', &                ! invalid number
         '@', &                ! unexpected character
+        '{"a":', &            ! end of file before value
+        '[', &                ! end of file at start of array
+        '[1,', &              ! end of file after comma in array
+        '{"a":1,', &          ! end of file after comma in object
+        '[[[', &              ! end of file in nested arrays
+        '{"a":[{"b":', &      ! end of file in nested objects and arrays
+        '[[1.2.3]]', &        ! invalid number in nested array
+        '{"a":{"b":tru}}', &  ! invalid true in nested object
+        '[{"a\qb":1}]', &     ! invalid escape in nested key
+        '[["a\qb"]]', &       ! invalid escape in nested string
+        '{"a":[1,@]}', &      ! unexpected character in nested array
         '[1,2]]', &           ! extra characters at end
         '{"a":1}}' ]          ! extra characters at end
 
@@ -78,13 +89,16 @@ contains
         call expect_parse_error(trim(invalid(i)), 'non-recursive parser')
     end do
 
-    ! these are only detected by the recursive parser:
-    call json%initialize(parser_mode=1_IK)
-    call expect_parse_error('{"a":', 'recursive parser')
-    call expect_parse_error('[',     'recursive parser')
-
-    ! note: a test for exceeding parser_max_stack_size is not included
-    !       since the non-recursive parser currently leaks memory in that case.
+    ! maximum parse depth:
+    call json%initialize(parser_mode=2_IK, &
+                         parser_initial_stack_size=2_IK, &
+                         parser_max_stack_size=4_IK)
+    call expect_parse_error('[[[[[[[[1]]]]]]]]', 'maximum parse depth')
+    call expect_parse_error('{"a":{"b":{"c":{"d":{"e":{}}}}}}', 'maximum parse depth')
+    call expect_parse_error('[[[[[1]]]]]', 'maximum parse depth')  ! one more than the limit
+    call json%deserialize(p, CK_'[[[[1]]]]')                      ! at the limit
+    call check(.not. json%failed(), 'parse at the maximum depth')
+    call json%destroy(p)
 
     ! stack growth:
     call json%initialize(parser_mode=2_IK, &

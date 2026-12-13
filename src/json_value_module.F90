@@ -11469,6 +11469,11 @@
             call json%pop_char(unit, str=str, eof=eof, skip_ws=.true., &
                                skip_comments=json%allow_comments, c=c)
             if (eof) then
+                if (stack_top > 0) then
+                    ! still inside an object or array, so a value is missing
+                    call json%throw_exception('Error in parse_value_nonrecursive: '//&
+                                              'Unexpected end of file while parsing value.')
+                end if
                 done = .true.
                 exit
             end if
@@ -11654,6 +11659,10 @@
 
     end do
 
+    ! If there was an error, destroy any values that were
+    ! created but not yet added to the structure:
+    if (json%exception_thrown) call destroy_orphans()
+
     ! Cleanup
     if (allocated(stack)) deallocate(stack)
 
@@ -11668,13 +11677,15 @@
 
             type(parse_stack_entry),dimension(:),allocatable :: new_stack
 
-            stack_top = stack_top + 1
-
             ! Check stack depth limit
-            if (stack_top > json%parser_max_stack_size) then
+            ! [note: `stack_top` is not incremented in this case,
+            !  so that all the entries up to `stack_top` are valid]
+            if (stack_top >= json%parser_max_stack_size) then
                 call json%throw_exception('Error: Maximum parse depth exceeded')
                 return
             end if
+
+            stack_top = stack_top + 1
 
             ! Grow stack if needed
             if (stack_top > stack_capacity) then
@@ -11707,6 +11718,68 @@
                 stack_top = stack_top - 1
             end if
         end subroutine pop_stack
+
+        subroutine destroy_orphans()
+            !! Destroy the values that were created while parsing, but
+            !! not yet added to their parent when an error occurred.
+            !!
+            !! These are the pairs (object members or array elements) on the
+            !! stack, as well as `current_value` and `current_pair`. A value
+            !! that has been added to the structure has a parent, and is
+            !! destroyed along with the root `value` by the caller.
+            !! Each orphan is only destroyed once, and since they have no
+            !! parent, none of them is a descendant of another one.
+
+            type :: json_value_ptr
+                type(json_value),pointer :: p => null()
+            end type json_value_ptr
+
+            type(json_value_ptr),dimension(:),allocatable :: candidates
+            type(json_value_ptr),dimension(:),allocatable :: orphans
+            integer(IK) :: i, j  !! counters
+            integer(IK) :: n     !! number of orphans found
+            logical :: is_orphan
+
+            allocate(candidates(stack_top + 2_IK))
+            allocate(orphans(stack_top + 2_IK))
+            candidates(1)%p => current_value
+            candidates(2)%p => current_pair
+            do i = 1_IK, stack_top
+                candidates(i+2_IK)%p => stack(i)%current_pair
+            end do
+
+            ! first find them all (before destroying anything):
+            n = 0_IK
+            do i = 1_IK, size(candidates, kind=IK)
+                is_orphan = associated(candidates(i)%p)
+                if (is_orphan) is_orphan = .not. associated(candidates(i)%p, value) ! root is destroyed by the caller
+                if (is_orphan) is_orphan = .not. associated(candidates(i)%p%parent) ! part of the structure
+                if (is_orphan) then
+                    do j = 1_IK, n
+                        if (associated(candidates(i)%p, orphans(j)%p)) then ! already in the list
+                            is_orphan = .false.
+                            exit
+                        end if
+                    end do
+                end if
+                if (is_orphan) then
+                    n = n + 1_IK
+                    orphans(n)%p => candidates(i)%p
+                end if
+            end do
+
+            ! now destroy them:
+            do i = 1_IK, n
+                call json%destroy(orphans(i)%p, destroy_next=.false.)
+            end do
+
+            nullify(current_value)
+            nullify(current_pair)
+            do i = 1_IK, stack_top
+                nullify(stack(i)%current_pair)
+            end do
+
+        end subroutine destroy_orphans
 
     end subroutine parse_value_nonrecursive
 !*****************************************************************************************
