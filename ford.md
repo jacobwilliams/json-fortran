@@ -58,7 +58,7 @@ Features
 * Errors are reported via status flags rather than stopping the program.
 * Many options for parsing and printing (see [Settings](#settings)).
 * Optional Unicode (UCS-4) support, and selectable real and integer kinds.
-* Builds with fpm, CMake, FoBiS, and Visual Studio; also available from
+* Builds with fpm, CMake, and Visual Studio; also available from
   conda-forge and Homebrew.
 
 Installation
@@ -97,7 +97,7 @@ conda install --channel conda-forge json-fortran   # conda (macOS and Linux)
 brew install json-fortran                          # Homebrew (macOS)
 ```
 
-Other build options (FoBiS, Visual Studio) are described in the
+Other build options (Visual Studio, pixi) are described in the
 [README](page/README.html).
 
 ### Compiler requirements

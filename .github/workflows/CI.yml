@@ -13,17 +13,17 @@ jobs:
         gcc_v: [12,13,16] # Version of GFortran we want to use.
     env:
       # the pixi environment with this version of gfortran (see pixi.toml).
-      # All the other tools (fpm, cmake, FoBiS, FORD, graphviz, lcov, valgrind)
-      # are also from the pixi environment.
+      # All the tools (fpm, cmake, FORD, graphviz, lcov) are from the pixi
+      # environment, and the builds are done with its tasks (see `pixi task list`).
       PIXI_ENV: ${{ matrix.gcc_v == 16 && 'default' || format('gcc{0}', matrix.gcc_v) }}
 
       #
       # GCC version
       #
-      #  16 - build.sh with documentation, unit tests and coverage analysis. doc deployment.
-      #       Coverage report (unicode + non-unicode) uploaded to Codecov.
-      #  13 - build.sh - no documentation, with and without unicode. FPM with valgrind.
-      #  12 - CMake build with unit tests, no documentation. no unicode
+      #  16 - FPM unit tests with coverage analysis (unicode + non-unicode), uploaded to Codecov.
+      #       Documentation and doc deployment.
+      #  13 - FPM unit tests with valgrind, with and without unicode.
+      #  12 - CMake build with unit tests, with and without unicode.
       #
 
     steps:
@@ -47,51 +47,35 @@ jobs:
       run: |
         gfortran --version
         fpm --version
-        FoBiS.py --version
-        ford --version
         cmake --version
+        ford --version
+        lcov --version
 
-    - name: Compile_with_build
+    - name: Test with FPM
       if: matrix.gcc_v == 13
       run: |
-        # build with build.sh, run unit tests
-        ./build.sh --skip-documentation
-        ./build.sh --skip-documentation --enable-unicode
+        # valgrind is from the system, rather than the pixi environment, since it
+        # needs the debug info for the system's glibc (libc6-dbg) to run.
+        sudo apt-get update
+        sudo apt-get install -y valgrind
+        pixi run -e ${PIXI_ENV} test-valgrind
+        pixi run -e ${PIXI_ENV} test-unicode-valgrind
 
-    - name: Compile_with_FPM
-      if: matrix.gcc_v == 13
-      run: |
-        fpm test "*" --runner "valgrind --leak-check=full --show-leak-kinds=all --error-exitcode=1"
-
-    - name: Compile_with_cmake
-      # CMake build with unit tests, no documentation, with coverage analysis
-      # No unicode so that coverage combined with the build script will cover unicode
-      # and non-unicode code paths
+    - name: Test with CMake
       if: matrix.gcc_v == 12
       run: |
-        mkdir cmake-build
-        cd cmake-build
-        cmake -D ENABLE_TESTS=ON ..
-        make -j 4 check
+        pixi run -e ${PIXI_ENV} cmake-test
+        pixi run -e ${PIXI_ENV} cmake-test-unicode
 
-    - name: Compile_with_build_mkdocs
-      # build with build.sh, make documentation, run unit tests
-      # and perform coverage analysis - used for doc deployment
+    - name: Coverage and documentation
+      # Coverage of the non-unicode and unicode builds is merged, since some
+      # routines (e.g., the *_ascii and wrap_* ones) are only compiled with USE_UCS4.
+      # The HTML coverage report is included with the documentation.
       if: matrix.gcc_v == 16
       run: |
-        # lcov is used to capture the coverage data of each build for Codecov:
-        lcov --version
-        mkdir -p build/coverage
-        LCOV_OPTS="--gcov-tool gcov --quiet --ignore-errors inconsistent,inconsistent,unused,unused,mismatch,mismatch,empty,empty,gcov,gcov"
-        ./build.sh --coverage --skip-documentation
-        lcov ${LCOV_OPTS} --capture --base-directory . --directory lib --rc geninfo_unexecuted_blocks=1 \
-             --output-file build/coverage/no-unicode.info
-        # delete old coverage files:
-        find . -name '*.gcda' -delete
-        find . -name '*.gcov' -delete
-        ./build.sh --coverage --enable-unicode
-        lcov ${LCOV_OPTS} --capture --base-directory . --directory lib --rc geninfo_unexecuted_blocks=1 \
-             --output-file build/coverage/unicode.info
+        pixi run -e ${PIXI_ENV} coverage
+        pixi run -e ${PIXI_ENV} docs
+        pixi run -e ${PIXI_ENV} coverage-html doc/coverage
 
     - name: Deploy Documentation for master
       if: matrix.gcc_v == 16 && github.ref == 'refs/heads/master'
@@ -111,7 +95,8 @@ jobs:
         echo ${TAGNAME}
         rm -rf doc
         sed "2 s/^/version: ${TAGNAME}\n/" ford.md > json-fortran.tagged.md
-        ford --debug json-fortran.tagged.md
+        pixi run -e ${PIXI_ENV} docs json-fortran.tagged.md
+        pixi run -e ${PIXI_ENV} coverage-html doc/coverage
 
     - name: Deploy documentation for tagged release
       if: matrix.gcc_v == 16 && startsWith(github.ref, 'refs/tags/')
@@ -121,19 +106,6 @@ jobs:
         folder: doc  # The folder the action should deploy.
         target-folder: prev/${{github.ref_name}} # deploy to a version-specific folder
         single-commit: true
-
-    - name: Generate coverage report
-      # Merge the coverage of the non-unicode and unicode builds from the
-      # build.sh step above (some routines, e.g., the *_ascii and wrap_* ones,
-      # are only compiled with USE_UCS4). Only the library (src/) is reported.
-      if: matrix.gcc_v == 16
-      run: |
-        LCOV_OPTS="--quiet --ignore-errors inconsistent,inconsistent,unused,unused,empty,empty"
-        lcov ${LCOV_OPTS} --add-tracefile build/coverage/no-unicode.info \
-             --add-tracefile build/coverage/unicode.info --output-file build/coverage/all.info
-        lcov ${LCOV_OPTS} --extract build/coverage/all.info '*/src/*' \
-             --output-file build/coverage/coverage.info
-        lcov --list build/coverage/coverage.info --ignore-errors inconsistent,inconsistent
 
     - name: Upload coverage report
       if: matrix.gcc_v == 16
