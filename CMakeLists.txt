@@ -40,7 +40,7 @@ include ( "cmake/checkOutOfSource.cmake" )
 #---------------------
 project (
     jsonfortran
-    VERSION 9.3.1
+    VERSION 10.0.0
     LANGUAGES Fortran
 )
 

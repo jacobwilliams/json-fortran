@@ -4,6 +4,7 @@
 
 - [Change Log](#change-log)
     - [Unreleased](#unreleased)
+    - [10.0.0 (2026-12-13)](#1000-2026-12-13)
     - [9.3.1 (2026-04-09)](#931-2026-04-09)
     - [9.3.0 (2026-04-07)](#930-2026-04-07)
     - [9.2.1 (2026-02-22)](#921-2026-02-22)
@@ -60,7 +61,48 @@
 
 ### [Unreleased](https://github.com/jacobwilliams/json-fortran/tree/HEAD)
 
-[Complete Changeset](https://github.com/jacobwilliams/json-fortran/compare/9.3.1...HEAD)
+[Complete Changeset](https://github.com/jacobwilliams/json-fortran/compare/10.0.0...HEAD)
+
+### [10.0.0](https://github.com/jacobwilliams/json-fortran/tree/10.0.0) (2026-12-13)
+
+[Complete Changeset](https://github.com/jacobwilliams/json-fortran/compare/9.3.1...10.0.0)
+or [Download v10.0.0](https://github.com/jacobwilliams/json-fortran/releases/tag/10.0.0)
+
+**Breaking change:**
+
+* The parsers are now stricter, and report errors for some invalid JSON that was previously accepted: whitespace inside a number (e.g., `[1 2]` was parsed as `[12]`) in both parsers, and truncated input (e.g., `{"a":` was parsed as `{}`) in the non-recursive parser. [#649](https://github.com/jacobwilliams/json-fortran/issues/649) [#650](https://github.com/jacobwilliams/json-fortran/pull/650) ([jacobwilliams](https://github.com/jacobwilliams))
+
+**Enhancements:**
+
+* Added an optional hash table for faster key/value lookups (see `json_hash_module`). It can also be used by `json_file` (see `initialize_hash`, `destroy_hash`, and `is_hash_enabled`). [#631](https://github.com/jacobwilliams/json-fortran/issues/631) [#632](https://github.com/jacobwilliams/json-fortran/pull/632) ([jacobwilliams](https://github.com/jacobwilliams))
+* Improved the performance of the case-insensitive name comparison. [#641](https://github.com/jacobwilliams/json-fortran/pull/641) ([robertrueger](https://github.com/robertrueger))
+* Updated the FORD documentation landing page. [#643](https://github.com/jacobwilliams/json-fortran/issues/643) [#644](https://github.com/jacobwilliams/json-fortran/pull/644) ([jacobwilliams](https://github.com/jacobwilliams))
+
+**Bug fixes:**
+
+* Fixed several bugs found by new unit tests, which increase the test coverage: [#649](https://github.com/jacobwilliams/json-fortran/issues/649) [#650](https://github.com/jacobwilliams/json-fortran/pull/650) ([jacobwilliams](https://github.com/jacobwilliams))
+    * `json_value_swap` now throws an exception if either pointer is unassociated (it silently did nothing), and swapping an element with itself is now a no-op (it threw a misleading exception).
+    * The non-recursive parser no longer leaks memory when a parsing error occurs.
+    * Fixed crashes in both parsers for a stray `]` (e.g., `]` or `{"a":]}`).
+    * With `allow_trailing_comma` false, the non-recursive parser rejected any array with two or more elements.
+    * Fixed a memory leak when creating a path through a scalar value (e.g., `a.x` when `a` is an integer), which is an error.
+    * Fixed an out-of-bounds read for an invalid array index in a path.
+    * Fixed a segfault in the path routines when called with an unassociated pointer.
+    * `hash_table_insert` is now declared `recursive` (it is called recursively when the table is resized).
+* Fixed some portability warnings, and the compile with `-DINT64`. [#620](https://github.com/jacobwilliams/json-fortran/issues/620) [#633](https://github.com/jacobwilliams/json-fortran/pull/633) ([jacobwilliams](https://github.com/jacobwilliams))
+* Fixed invalid format statements in some tests. [#638](https://github.com/jacobwilliams/json-fortran/issues/638) [#639](https://github.com/jacobwilliams/json-fortran/pull/639) ([bp-codes](https://github.com/bp-codes))
+
+**CMake updates:**
+
+* The installed package now provides the documented `jsonfortran::` target names (the old names are kept for compatibility). [#579](https://github.com/jacobwilliams/json-fortran/issues/579) [#580](https://github.com/jacobwilliams/json-fortran/pull/580) ([EmilyBourne](https://github.com/EmilyBourne)) [#645](https://github.com/jacobwilliams/json-fortran/pull/645) ([jacobwilliams](https://github.com/jacobwilliams))
+* Fixed importing JSON-Fortran from the CMake build tree. [#628](https://github.com/jacobwilliams/json-fortran/issues/628) [#646](https://github.com/jacobwilliams/json-fortran/pull/646) ([jacobwilliams](https://github.com/jacobwilliams))
+* The installed and build-tree package config files are now generated from one template, the `jsonfortran::` aliases are also available when JSON-Fortran is built with `add_subdirectory`, and `jsonfortran_VERSION` is now set. [#474](https://github.com/jacobwilliams/json-fortran/issues/474) [#647](https://github.com/jacobwilliams/json-fortran/pull/647) ([jacobwilliams](https://github.com/jacobwilliams))
+
+**CI and development:**
+
+* The `build.sh` script and the FoBiS build file (`json-fortran.fobis`) have been removed. fpm and CMake are now the supported build systems (along with the Visual Studio project). [#648](https://github.com/jacobwilliams/json-fortran/issues/648) [#651](https://github.com/jacobwilliams/json-fortran/pull/651) ([jacobwilliams](https://github.com/jacobwilliams))
+* Added a [pixi](https://pixi.sh) environment (`pixi.toml`) with the compilers and tools, and tasks for building, testing, coverage, and documentation. The CI now uses it. [#648](https://github.com/jacobwilliams/json-fortran/issues/648) [#651](https://github.com/jacobwilliams/json-fortran/pull/651) ([jacobwilliams](https://github.com/jacobwilliams))
+* Fixed the coverage upload to Codecov. The coverage report now merges the builds with and without Unicode support, and an HTML coverage report is included with the documentation. [#649](https://github.com/jacobwilliams/json-fortran/issues/649) [#650](https://github.com/jacobwilliams/json-fortran/pull/650) [#651](https://github.com/jacobwilliams/json-fortran/pull/651) ([jacobwilliams](https://github.com/jacobwilliams))
 
 ### [9.3.1](https://github.com/jacobwilliams/json-fortran/tree/9.3.1) (2026-04-07)
 
