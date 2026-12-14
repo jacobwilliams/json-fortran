@@ -6,24 +6,20 @@ title: Coverage Analysis
 
 [![Codecov](https://codecov.io/gh/jacobwilliams/json-fortran/branch/master/graph/badge.svg)](https://codecov.io/gh/jacobwilliams/json-fortran)
 
-The following report was automatically generated from
-[gcov](https://gcc.gnu.org/onlinedocs/gcc/Gcov.html) output by the
-[FoBiS.py](https://github.com/szaghi/FoBiS) Fortran build
-tool. [gccr.pl](gccr.pl.html) was used to
-merge [gcov](https://gcc.gnu.org/onlinedocs/gcc/Gcov.html) coverage
-reports, and can be obtained at <https://github.com/eel3/gccr>. Any
-procedures surrounded by double square brackets below are internal
-procedures and do not have their own documentation page--documentation
-for these procedures is included in the documentation of the scope in
-which they are defined.
+The test coverage of the library is measured by running the unit tests
+with [gcov](https://gcc.gnu.org/onlinedocs/gcc/Gcov.html) and
+[lcov](https://github.com/linux-test-project/lcov). The results of the
+builds with and without Unicode (UCS4) support are merged, since some
+procedures are only compiled with Unicode support. The results are
+uploaded to [Codecov](https://codecov.io/gh/jacobwilliams/json-fortran),
+and an HTML report is generated along with this documentation:
 
-If procedure coverage is at 100%, also have a look at the
-[Codecov.io coverage suggestions](https://codecov.io/github/jacobwilliams/json-fortran/features/suggestions).
+* [Line and function coverage report](|url|/coverage/index.html)
 
-![Codecov.io](https://codecov.io/github/jacobwilliams/json-fortran/branch.svg?branch=master)
+If all procedures are covered, then please take a look at the
+[Codecov.io coverage info](https://codecov.io/gh/jacobwilliams/json-fortran/branch/master)
+for the lines and branches that are not.
 
-{!json_string_utilities.F90.gcov.md!}
-
-{!json_value_module.F90.gcov.md!}
-
-{!json_file_module.F90.gcov.md!}
+To generate the coverage report locally, run `pixi run coverage`
+followed by `pixi run coverage-html` (the HTML report is written to
+`build/coverage/html`). See [`pixi.toml`](pixi.html).

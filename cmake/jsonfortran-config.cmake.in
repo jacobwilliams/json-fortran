@@ -1,15 +1,27 @@
-# config file for the build tree
-# Allow other CMake projects to find this one without installing jsonfortran
-# (e.g. only configuring and building it)
-# No need to use CMakePackageConfigHelpers since we know all the paths with
-# certainty in the build tree.
+# Package config file for JSON-Fortran.
+# Allows other CMake projects to find JSON-Fortran with find_package.
+#
+# This template is configured twice (see packaging/CMakeLists.txt):
+# once for the installed package, and once for the build tree
+# (so it can be used without being installed).
 
-set ( @PROJECT_NAME@_VERSION @VERSION@ )
+set ( @PROJECT_NAME@_VERSION @PROJECT_VERSION@ )
 
 @COMPILER_CONSISTENCY_CHECK@
 
-# Make targets available to be built
-include ( "@PROJECT_BINARY_DIR@/@PACKAGE_NAME@-targets.cmake" )
+@PACKAGE_INIT@
 
-# Tell the compiler where to find the mod files
-set ( @PROJECT_NAME@_INCLUDE_DIRS "@MODULE_DIR@" )
+# Provide the targets, e.g., @PACKAGE_NAME@::jsonfortran
+set_and_check ( @PACKAGE_NAME@_CONFIG_INSTALL_DIR "@PACKAGE_CONFIG_TARGETS_DIR@" )
+include ( "${@PACKAGE_NAME@_CONFIG_INSTALL_DIR}/@PACKAGE_NAME@-targets.cmake" )
+
+# Directory containing the module files
+set ( @PROJECT_NAME@_INCLUDE_DIRS "@PACKAGE_CONFIG_MOD_DIR@" )
+
+# Provide the compiler-independent target names, e.g., jsonfortran::jsonfortran
+# (guarded so that find_package can be called more than once)
+foreach ( _jf_tgt jsonfortran jsonfortran-static )
+  if ( NOT TARGET @PROJECT_NAME@::${_jf_tgt} )
+    add_library ( @PROJECT_NAME@::${_jf_tgt} ALIAS @PACKAGE_NAME@::${_jf_tgt} )
+  endif ()
+endforeach ()

@@ -25,6 +25,12 @@ documentation from the documentation for official releases other than
 using the browser's back button. Feel free to bookmark this page, or
 the [main project page](|url|/index.html) for convenient navigation.
 
+* [10.1.0](https://jacobwilliams.github.io/json-fortran/prev/10.1.0/index.html)
+   ([FORD](https://github.com/Fortran-FOSS-Programmers/ford) generated documentation)
+    - [Download](https://github.com/jacobwilliams/json-fortran/releases/tag/10.1.0)
+* [10.0.0](https://jacobwilliams.github.io/json-fortran/prev/10.0.0/index.html)
+   ([FORD](https://github.com/Fortran-FOSS-Programmers/ford) generated documentation)
+    - [Download](https://github.com/jacobwilliams/json-fortran/releases/tag/10.0.0)
 * [9.3.1](https://jacobwilliams.github.io/json-fortran/prev/9.3.1/index.html)
    ([FORD](https://github.com/Fortran-FOSS-Programmers/ford) generated documentation)
     - [Download](https://github.com/jacobwilliams/json-fortran/releases/tag/9.3.1)
@@ -189,9 +195,8 @@ the [main project page](|url|/index.html) for convenient navigation.
 
 Documentation for the latest development version may be found at
 <https://jacobwilliams.github.io/json-fortran/prev/{!.VERSION!}/index.html>
-or generated locally using the
-[build.sh](|url|/page/development-resources/build.sh.html) build
-script.
+or generated locally using [FORD](https://github.com/Fortran-FOSS-Programmers/ford)
+(e.g., with `pixi run docs`).
 
 # Changes Between Releases
 

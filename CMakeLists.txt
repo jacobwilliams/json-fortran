@@ -18,7 +18,6 @@ option (JSONFORTRAN_STATIC_LIBRARY_ONLY "Generate only static library" OFF)
 # Use MSVS folders to organize projects on windows
 set_property(GLOBAL PROPERTY USE_FOLDERS ON)
 
-set(PROJECT_DESCRIPTION "A Modern Fortran JSON API")
 set(PROJECT_URL "https://github.com/jacobwilliams/json-fortran")
 
 # Set the type/configuration of build to perform
@@ -40,7 +39,8 @@ include ( "cmake/checkOutOfSource.cmake" )
 #---------------------
 project (
     jsonfortran
-    VERSION 9.3.1
+    VERSION 10.1.0
+    DESCRIPTION "A Modern Fortran JSON API"
     LANGUAGES Fortran
 )
 
@@ -189,6 +189,9 @@ endif()
 # of find_package or being directly compiled through add_subdirectory
 add_library ( ${PACKAGE_NAME}::${LIB_NAME}        ALIAS ${LIB_NAME} )
 add_library ( ${PACKAGE_NAME}::${LIB_NAME}-static ALIAS ${LIB_NAME}-static )
+# compiler-independent names, e.g., jsonfortran::jsonfortran
+add_library ( ${PROJECT_NAME}::${LIB_NAME}        ALIAS ${LIB_NAME} )
+add_library ( ${PROJECT_NAME}::${LIB_NAME}-static ALIAS ${LIB_NAME}-static )
 
 if(JSON_FORTRAN_USE_OpenCoarrays)
   target_link_libraries(${LIB_NAME}
