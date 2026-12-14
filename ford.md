@@ -75,6 +75,10 @@ The easiest way to use JSON-Fortran in your own project is with
 json-fortran = { git = "https://github.com/jacobwilliams/json-fortran.git", tag = "{!.VERSION!}" }
 ```
 
+To use different integer or real kinds (see [Kinds and Unicode](#kinds-and-unicode)),
+add the corresponding features, for example `features = ["int64", "real128"]`.
+Features require fpm 0.14 or later.
+
 ### CMake
 
 ```bash
@@ -642,6 +646,19 @@ The library uses its own kind parameters, which are exported from
 The defaults are `real64` and `int32`. These can be changed when the
 library is compiled, using the preprocessor flags `-DREAL32`, `-DREAL128`,
 `-DINT8`, `-DINT16`, or `-DINT64`.
+
+When JSON-Fortran is an fpm dependency, the same kinds can be selected with
+the features `int16`, `int32`, `int64`, `real32`, `real64`, and
+`real128`. Choose at most one integer and one real feature:
+
+```toml
+[dependencies]
+json-fortran = { git = "https://github.com/jacobwilliams/json-fortran.git", tag = "{!.VERSION!}", features = ["int64"] }
+```
+
+To make sure the kind you need was selected, check it at compile
+time, e.g., `storage_size(0_json_IK)`, since another package in the
+build may also list JSON-Fortran with different features.
 
 To compile the library with Unicode (UCS-4) string support, use
 `-DUSE_UCS4` (gfortran only). In that case `json_CK` is the `ISO_10646`

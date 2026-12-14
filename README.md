@@ -112,7 +112,7 @@ script) with the [NAG Fortran compiler 6.0](http://www.nag.com/nagware/NP/NP_des
 Currently, several ways are provided to build the JSON-fortran library
 (libjsonfortran).
 
-* A [Fortran Package Manager](https://github.com/fortran-lang/fpm) (fpm) manifest is included, so that JSON-Fortran can be built with `fpm build`, and the unit tests run with `fpm test`. To enable Unicode (UCS4) support, add `--flag "-DUSE_UCS4"`.
+* A [Fortran Package Manager](https://github.com/fortran-lang/fpm) (fpm) manifest is included, so that JSON-Fortran can be built with `fpm build`, and the unit tests run with `fpm test`. To enable Unicode (UCS4) support, add `--flag "-DUSE_UCS4"`. When JSON-Fortran is used as an fpm dependency, its integer and real kinds can be selected with the features `int16`, `int32`, `int64`, `real32`, `real64`, and `real128` (e.g., `json-fortran = { git = "https://github.com/jacobwilliams/json-fortran.git", features = ["int64"] }`). Features require fpm 0.14 or later.
 
 * A [Visual Studio](https://www.visualstudio.com) project is included for building the library (and unit tests) on Windows with the Intel Fortran Compiler.  The project has been tested with Visual Studio 2010 and 2013.
 
