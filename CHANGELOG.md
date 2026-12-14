@@ -4,6 +4,7 @@
 
 - [Change Log](#change-log)
     - [Unreleased](#unreleased)
+    - [10.1.0 (2026-12-13)](#1010-2026-12-13)
     - [10.0.0 (2026-12-13)](#1000-2026-12-13)
     - [9.3.1 (2026-04-09)](#931-2026-04-09)
     - [9.3.0 (2026-04-07)](#930-2026-04-07)
@@ -61,7 +62,26 @@
 
 ### [Unreleased](https://github.com/jacobwilliams/json-fortran/tree/HEAD)
 
-[Complete Changeset](https://github.com/jacobwilliams/json-fortran/compare/10.0.0...HEAD)
+[Complete Changeset](https://github.com/jacobwilliams/json-fortran/compare/10.1.0...HEAD)
+
+### [10.1.0](https://github.com/jacobwilliams/json-fortran/tree/10.1.0) (2026-12-13)
+
+[Complete Changeset](https://github.com/jacobwilliams/json-fortran/compare/10.0.0...10.1.0)
+or [Download v10.1.0](https://github.com/jacobwilliams/json-fortran/releases/tag/10.1.0)
+
+**Enhancements:**
+
+* Faster conversion of strings to integers (about 70x), which no longer uses an internal read. Integer overflow is now detected with all compilers. [#652](https://github.com/jacobwilliams/json-fortran/issues/652) [#653](https://github.com/jacobwilliams/json-fortran/pull/653) ([jacobwilliams](https://github.com/jacobwilliams))
+* Added more examples to the documentation: checking the type of a value, arrays of mixed types, and reading and writing derived types. [#497](https://github.com/jacobwilliams/json-fortran/issues/497) [#654](https://github.com/jacobwilliams/json-fortran/pull/654) ([jacobwilliams](https://github.com/jacobwilliams))
+
+**Bug fixes:**
+
+* A sign in the middle of a number is now an error. Previously, both parsers read `[1+2]` as `[100.0]` and `[1-2]` as `[0.01]`. [#652](https://github.com/jacobwilliams/json-fortran/issues/652) [#653](https://github.com/jacobwilliams/json-fortran/pull/653) ([jacobwilliams](https://github.com/jacobwilliams))
+* A string with an embedded blank (e.g., `"1 2"`) is no longer converted to an integer. [#652](https://github.com/jacobwilliams/json-fortran/issues/652) [#653](https://github.com/jacobwilliams/json-fortran/pull/653) ([jacobwilliams](https://github.com/jacobwilliams))
+
+**CMake updates:**
+
+* Fixed the empty `libdir`, `includedir`, and `Description` in the installed pkg-config file (`json-fortran.pc`). [#538](https://github.com/jacobwilliams/json-fortran/issues/538) [#655](https://github.com/jacobwilliams/json-fortran/pull/655) ([jacobwilliams](https://github.com/jacobwilliams))
 
 ### [10.0.0](https://github.com/jacobwilliams/json-fortran/tree/10.0.0) (2026-12-13)
 
