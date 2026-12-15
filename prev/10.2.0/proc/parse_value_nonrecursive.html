@@ -1,0 +1,1490 @@
+<!-- -*- mode: jinja2 -*- -->
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+      <meta name="description" content="JSON-Fortran – A Modern Fortran JSON API">
+    <meta name="author" content="Jacob Williams" >
+    <link rel="icon" href="../favicon.png">
+
+    <title>parse_value_nonrecursive &ndash; JSON-Fortran</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+          integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+            integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    <!-- Font Awesome -->
+    <link href="../css/fontawesome.min.css" rel="stylesheet">
+    <link href="../css/brands.min.css" rel="stylesheet">
+    <link href="../css/regular.min.css" rel="stylesheet">
+    <link href="../css/solid.min.css" rel="stylesheet">
+    <link href="../css/v4-font-face.min.css" rel="stylesheet">
+    <link href="../css/v4-shims.min.css" rel="stylesheet">
+    <!-- MathJax -->
+    <script type="text/x-mathjax-config">
+      MathJax.Hub.Config({
+        TeX: { equationNumbers: { autoNumber: "AMS" } }
+      });
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@2.7.9/MathJax.js?config=TeX-AMS-MML_HTMLorMML" async
+            integrity="sha256-DViIOMYdwlM/axqoGDPeUyf0urLoHMN4QACBKyB58Uw=" crossorigin="anonymous"></script>
+    <!-- Other scripts and stylesheets -->
+    <link href="../css/local.css" rel="stylesheet">
+    <link href="../css/pygments.css" rel="stylesheet">
+    <script src="../js/svg-pan-zoom.min.js"></script>
+  </head>
+
+  <body>
+
+    <!-- Fixed navbar -->
+    <div class="container-fluid mb-sm-4 mb-xl-2">
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+        <div class="container">
+          <a class="navbar-brand" href="../index.html">JSON-Fortran <small>10.2.0</small></a>
+          <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbar"
+                  aria-expanded="false" aria-controls="navbar" aria-label="Toggle navigation">
+                  <span class="navbar-toggler-icon">
+          </button>
+
+          <div id="navbar" class="navbar-collapse collapse">
+            <ul class="navbar-nav">
+                <li class="nav-item"><a class="nav-link" href="../page/index.html">Other Docs</a></li>
+                  <li class="nav-item">
+                    <a class="nav-link" href="../lists/files.html">Source Files</a>
+                  </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/modules.html">Modules</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/procedures.html">Procedures</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/absint.html">Abstract Interfaces</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/types.html">Derived Types</a>
+                </li>
+            </ul>
+              <div class="d-flex align-items-end flex-grow-1">
+                <form action="../search.html" role="search" class="ms-auto">
+                  <input type="text" class="form-control" aria-label="Search" placeholder="Search" name="q" id="tipue_search_input" autocomplete="off" required>
+                </form>
+              </div>
+          </div><!--/.nav-collapse -->
+        </div>
+      </nav>
+    </div>
+
+    <div class="container">
+  <div class="row">
+    <h1>parse_value_nonrecursive
+      <small>Subroutine</small>
+      
+    </h1>
+      <div class="container p-2 mb-4 bg-light border rounded-3">
+    <div class="row align-items-center justify-content-between" id="info-bar">
+      <div class="col">
+        <ul class="list-inline" style="margin-bottom:0px;display:inline">
+
+            <li class="list-inline-item" id="statements"><i class="fa fa-list-ol"></i>
+              <a data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-html="true"
+                 title=" 3.3% of total for procedures.">274 statements</a>
+            </li>
+
+            <li class="list-inline-item" id="source-file">
+              <i class="fa fa-code"></i>
+              <a href="../src/json_value_module.F90"> Source File</a>
+            </li>
+        </ul>
+      </div>
+      <div class="col">
+        <nav aria-label="breadcrumb">
+          <ol class="breadcrumb justify-content-end mb-0">
+                <li class="breadcrumb-item"><a href='../sourcefile/json_value_module.f90.html'>json_value_module.F90</a></li>
+                <li class="breadcrumb-item"><a href='../module/json_value_module.html'>json_value_module</a></li>
+            <li class="breadcrumb-item active" aria-current="page">parse_value_nonrecursive</li>
+          </ol>
+        </nav>
+      </div>
+    </div>
+  </div>
+  <script>
+    // Enable Bootstrap tooltips
+    (function () {
+      const tooltipTriggerList = document.querySelectorAll('[data-bs-toggle="tooltip"]')
+      const tooltipList = [...tooltipTriggerList].map(tooltipTriggerEl => new bootstrap.Tooltip(tooltipTriggerEl))
+    })();
+  </script>
+
+  </div>
+  
+  <div class="row">
+    <div class="col-md-3 hidden-xs hidden-sm visible-md visible-lg">
+      <div id="sidebar">
+      <h3>Contents</h3>
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+    <div class="card card-primary">
+      <div class="card-header text-left"><h3 class="card-title">Source Code</h3></div>
+      <div class="list-group">
+        <a class="list-group-item" href="../proc/parse_value_nonrecursive.html#src">parse_value_nonrecursive</a>
+      </div>
+    </div>
+
+
+  </div>
+
+    </div>
+    
+    <div class="col-md-9" id='text'>
+    <h2>private  subroutine parse_value_nonrecursive(json, unit, str, value)  
+</h2>
+    
+
+    <p>Non-recursive, state-machine based <abbr title="JavaScript Object Notation: A human friendly syntax for storing and exchanging data">JSON</abbr> parser.</p>
+<p>This is an alternative to the original recursive <a href="../proc/parse_value_recursive.html">parse_value_recursive</a> routine.
+  This one uses an explicit stack and state machine to parse <abbr title="JavaScript Object Notation: A human friendly syntax for storing and exchanging data">JSON</abbr> without
+  recursion.</p>
+<div class="alert alert-info">
+<p class="alert-title h4">Note</p>
+<p>This routine is currently experimental and disabled by default.
+      The recursive version remains the default parser.</p>
+</div>
+
+
+    <h3>Arguments</h3>
+        <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-json~215"></span>
+              class(<a href='../type/json_core.html'>json_core</a>),
+            </td>
+<td>intent(inout)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>json</strong></td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-unit~8"></span>
+              integer(kind=IK),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>unit</strong></td>
+            <td>
+                <p>file unit number</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-str~42"></span>
+              character(kind=CK, len=*),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>str</strong></td>
+            <td>
+                <p>string containing <abbr title="JavaScript Object Notation: A human friendly syntax for storing and exchanging data">JSON</abbr> data</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-value~43"></span>
+              type(<a href='../type/json_value.html'>json_value</a>),
+            </td>
+<td></td>
+              <td></td>            <td>
+              pointer
+            </td>
+            <td>::</td>
+            <td><strong>value</strong></td>
+            <td>
+                <p><abbr title="JavaScript Object Notation: A human friendly syntax for storing and exchanging data">JSON</abbr> data that is extracted</p>
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+    <br>
+    <div class="card">
+      <div class="card-header">
+  <h3 class="card-title">Calls</h3>
+      </div>
+      <div class="card-body">
+  <div class="depgraph"><?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 14.1.2 (20260126.1125)
+ -->
+<!-- Title: proc~~parse_value_nonrecursive~~CallsGraph Pages: 1 -->
+<svg id="procparse_value_nonrecursiveCallsGraph" width="641pt" height="393pt"
+ viewBox="0.00 0.00 641.00 393.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="proc~~parse_value_nonrecursive~~CallsGraph" class="graph" transform="scale(0.496268 0.496268) rotate(0) translate(4 788.62)">
+<title>proc~~parse_value_nonrecursive~~CallsGraph</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-788.62 1287.64,-788.62 1287.64,4 -4,4"/>
+<!-- proc~parse_value_nonrecursive -->
+<g id="proc~~parse_value_nonrecursive~~CallsGraph_node1" class="node">
+<title>proc~parse_value_nonrecursive</title>
+<polygon fill="none" stroke="black" points="150.27,-386.62 0,-386.62 0,-362.35 150.27,-362.35 150.27,-386.62"/>
+<text xml:space="preserve" text-anchor="middle" x="75.13" y="-370.89" font-family="Helvetica,sans-Serif" font-size="10.50">parse_value_nonrecursive</text>
+</g>
+<!-- none~add~4 -->
+<g id="proc~~parse_value_nonrecursive~~CallsGraph_node2" class="node">
+<title>none~add~4</title>
+<g id="a_proc~~parse_value_nonrecursive~~CallsGraph_node2"><a xlink:href="../type/json_core.html#boundprocedure-add~4" xlink:title="json_core%add">
+<polygon fill="#a7506f" stroke="#a7506f" points="727.08,-337.62 635.31,-337.62 635.31,-313.35 727.08,-313.35 727.08,-337.62"/>
+<text xml:space="preserve" text-anchor="middle" x="681.19" y="-321.89" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">json_core%add</text>
+</a>
+</g>
+</g>
+<!-- proc~parse_value_nonrecursive&#45;&gt;none~add~4 -->
+<g id="proc~~parse_value_nonrecursive~~CallsGraph_edge1" class="edge">
+<title>proc~parse_value_nonrecursive&#45;&gt;none~add~4</title>
+<path fill="none" stroke="#ff0000" d="M117.7,-361.88C175.52,-345.06 283.82,-316.16 378.54,-305.49 461.47,-296.15 483.17,-298.24 566.31,-305.49 585.19,-307.13 605.63,-310.28 623.92,-313.61"/>
+<polygon fill="#ff0000" stroke="#ff0000" points="623.03,-317 633.5,-315.41 624.32,-310.12 623.03,-317"/>
+</g>
+<!-- none~destroy~3 -->
+<g id="proc~~parse_value_nonrecursive~~CallsGraph_node3" class="node">
+<title>none~destroy~3</title>
+<g id="a_proc~~parse_value_nonrecursive~~CallsGraph_node3"><a xlink:href="../type/json_core.html#boundprocedure-destroy~3" xlink:title="json_core%destroy">
+<polygon fill="#a7506f" stroke="#a7506f" points="319.66,-92.62 209.14,-92.62 209.14,-68.35 319.66,-68.35 319.66,-92.62"/>
+<text xml:space="preserve" text-anchor="middle" x="264.4" y="-76.89" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">json_core%destroy</text>
+</a>
+</g>
+</g>
+<!-- proc~parse_value_nonrecursive&#45;&gt;none~destroy~3 -->
+<g id="proc~~parse_value_nonrecursive~~CallsGraph_edge2" class="edge">
+<title>proc~parse_value_nonrecursive&#45;&gt;none~destroy~3</title>
+<path fill="none" stroke="#ff0000" d="M77.78,-362C83.91,-320.24 109.24,-183.92 186.27,-109.49 190.95,-104.97 196.4,-101.13 202.2,-97.89"/>
+<polygon fill="#ff0000" stroke="#ff0000" points="203.43,-101.19 210.86,-93.64 200.34,-94.91 203.43,-101.19"/>
+</g>
+<!-- none~throw_exception~2 -->
+<g id="proc~~parse_value_nonrecursive~~CallsGraph_node4" class="node">
+<title>none~throw_exception~2</title>
+<g id="a_proc~~parse_value_nonrecursive~~CallsGraph_node4"><a xlink:href="../type/json_core.html#boundprocedure-throw_exception~2" xlink:title="json_core%throw_exception">
+<polygon fill="#a7506f" stroke="#a7506f" points="760.08,-544.62 602.31,-544.62 602.31,-520.35 760.08,-520.35 760.08,-544.62"/>
+<text xml:space="preserve" text-anchor="middle" x="681.19" y="-528.89" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">json_core%throw_exception</text>
+</a>
+</g>
+</g>
+<!-- proc~parse_value_nonrecursive&#45;&gt;none~throw_exception~2 -->
+<g id="proc~~parse_value_nonrecursive~~CallsGraph_edge3" class="edge">
+<title>proc~parse_value_nonrecursive&#45;&gt;none~throw_exception~2</title>
+<path fill="none" stroke="#ff0000" d="M82.34,-386.99C96.8,-414.93 135.4,-483.01 186.27,-521.49 259.3,-576.72 288.52,-578.76 378.54,-595.49 460.59,-610.73 490.49,-630.36 566.31,-595.49 588.65,-585.21 581.52,-566.6 602.31,-553.49 604.43,-552.15 606.63,-550.9 608.89,-549.73"/>
+<polygon fill="#ff0000" stroke="#ff0000" points="610.11,-553.02 617.77,-545.7 607.21,-546.65 610.11,-553.02"/>
+</g>
+<!-- proc~json_value_create -->
+<g id="proc~~parse_value_nonrecursive~~CallsGraph_node5" class="node">
+<title>proc~json_value_create</title>
+<g id="a_proc~~parse_value_nonrecursive~~CallsGraph_node5"><a xlink:href="../proc/json_value_create.html" xlink:title="json_value_create">
+<polygon fill="#d9534f" stroke="#d9534f" points="317.79,-622.62 211.02,-622.62 211.02,-598.35 317.79,-598.35 317.79,-622.62"/>
+<text xml:space="preserve" text-anchor="middle" x="264.4" y="-606.89" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">json_value_create</text>
+</a>
+</g>
+</g>
+<!-- proc~parse_value_nonrecursive&#45;&gt;proc~json_value_create -->
+<g id="proc~~parse_value_nonrecursive~~CallsGraph_edge4" class="edge">
+<title>proc~parse_value_nonrecursive&#45;&gt;proc~json_value_create</title>
+<path fill="none" stroke="#ff0000" d="M79.16,-386.96C88.53,-423.01 120.51,-528.37 186.27,-584.49 190.59,-588.18 195.46,-591.35 200.6,-594.07"/>
+<polygon fill="#ff0000" stroke="#ff0000" points="198.82,-597.11 209.36,-598.15 201.77,-590.76 198.82,-597.11"/>
+</g>
+<!-- proc~parse_for_chars -->
+<g id="proc~~parse_value_nonrecursive~~CallsGraph_node6" class="node">
+<title>proc~parse_for_chars</title>
+<g id="a_proc~~parse_value_nonrecursive~~CallsGraph_node6"><a xlink:href="../proc/parse_for_chars.html" xlink:title="json_core%parse_for_chars">
+<polygon fill="#d9534f" stroke="#d9534f" points="342.54,-664.62 186.27,-664.62 186.27,-640.35 342.54,-640.35 342.54,-664.62"/>
+<text xml:space="preserve" text-anchor="middle" x="264.4" y="-648.89" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">json_core%parse_for_chars</text>
+</a>
+</g>
+</g>
+<!-- proc~parse_value_nonrecursive&#45;&gt;proc~parse_for_chars -->
+<g id="proc~~parse_value_nonrecursive~~CallsGraph_edge5" class="edge">
+<title>proc~parse_value_nonrecursive&#45;&gt;proc~parse_for_chars</title>
+<path fill="none" stroke="#ff0000" d="M77.65,-386.88C83.36,-428.28 107.52,-562.99 186.27,-631.49 187.21,-632.31 188.18,-633.09 189.18,-633.85"/>
+<polygon fill="#ff0000" stroke="#ff0000" points="187.16,-636.72 197.49,-639.08 190.89,-630.79 187.16,-636.72"/>
+</g>
+<!-- proc~parse_number -->
+<g id="proc~~parse_value_nonrecursive~~CallsGraph_node7" class="node">
+<title>proc~parse_number</title>
+<g id="a_proc~~parse_value_nonrecursive~~CallsGraph_node7"><a xlink:href="../proc/parse_number.html" xlink:title="json_core%parse_number">
+<polygon fill="#d9534f" stroke="#d9534f" points="338.79,-464.62 190.02,-464.62 190.02,-440.35 338.79,-440.35 338.79,-464.62"/>
+<text xml:space="preserve" text-anchor="middle" x="264.4" y="-448.89" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">json_core%parse_number</text>
+</a>
+</g>
+</g>
+<!-- proc~parse_value_nonrecursive&#45;&gt;proc~parse_number -->
+<g id="proc~~parse_value_nonrecursive~~CallsGraph_edge6" class="edge">
+<title>proc~parse_value_nonrecursive&#45;&gt;proc~parse_number</title>
+<path fill="none" stroke="#ff0000" d="M106.22,-387.02C137.8,-400.17 187.63,-420.93 222.71,-435.54"/>
+<polygon fill="#ff0000" stroke="#ff0000" points="221.11,-438.66 231.68,-439.27 223.8,-432.2 221.11,-438.66"/>
+</g>
+<!-- proc~parse_string -->
+<g id="proc~~parse_value_nonrecursive~~CallsGraph_node8" class="node">
+<title>proc~parse_string</title>
+<g id="a_proc~~parse_value_nonrecursive~~CallsGraph_node8"><a xlink:href="../proc/parse_string.html" xlink:title="json_core%parse_string">
+<polygon fill="#d9534f" stroke="#d9534f" points="332.79,-744.62 196.02,-744.62 196.02,-720.35 332.79,-720.35 332.79,-744.62"/>
+<text xml:space="preserve" text-anchor="middle" x="264.4" y="-728.89" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">json_core%parse_string</text>
+</a>
+</g>
+</g>
+<!-- proc~parse_value_nonrecursive&#45;&gt;proc~parse_string -->
+<g id="proc~~parse_value_nonrecursive~~CallsGraph_edge7" class="edge">
+<title>proc~parse_value_nonrecursive&#45;&gt;proc~parse_string</title>
+<path fill="none" stroke="#ff0000" d="M76.48,-387.05C78.49,-435.47 92.24,-612.01 186.27,-706.49 189.24,-709.47 192.55,-712.11 196.1,-714.44"/>
+<polygon fill="#ff0000" stroke="#ff0000" points="194.19,-717.38 204.63,-719.21 197.61,-711.27 194.19,-717.38"/>
+</g>
+<!-- proc~pop_char -->
+<g id="proc~~parse_value_nonrecursive~~CallsGraph_node9" class="node">
+<title>proc~pop_char</title>
+<g id="a_proc~~parse_value_nonrecursive~~CallsGraph_node9"><a xlink:href="../proc/pop_char.html" xlink:title="json_core%pop_char">
+<polygon fill="#d9534f" stroke="#d9534f" points="532.93,-704.62 411.91,-704.62 411.91,-680.35 532.93,-680.35 532.93,-704.62"/>
+<text xml:space="preserve" text-anchor="middle" x="472.42" y="-688.89" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">json_core%pop_char</text>
+</a>
+</g>
+</g>
+<!-- proc~parse_value_nonrecursive&#45;&gt;proc~pop_char -->
+<g id="proc~~parse_value_nonrecursive~~CallsGraph_edge8" class="edge">
+<title>proc~parse_value_nonrecursive&#45;&gt;proc~pop_char</title>
+<path fill="none" stroke="#ff0000" d="M76.29,-386.87C77.63,-433.7 89.26,-600.92 186.27,-673.49 218.85,-697.85 326.68,-698.8 400,-696.33"/>
+<polygon fill="#ff0000" stroke="#ff0000" points="400.08,-699.83 409.95,-695.97 399.82,-692.84 400.08,-699.83"/>
+</g>
+<!-- proc~push_char -->
+<g id="proc~~parse_value_nonrecursive~~CallsGraph_node10" class="node">
+<title>proc~push_char</title>
+<g id="a_proc~~parse_value_nonrecursive~~CallsGraph_node10"><a xlink:href="../proc/push_char.html" xlink:title="json_core%push_char">
+<polygon fill="#d9534f" stroke="#d9534f" points="535.56,-586.62 409.29,-586.62 409.29,-562.35 535.56,-562.35 535.56,-586.62"/>
+<text xml:space="preserve" text-anchor="middle" x="472.42" y="-570.89" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">json_core%push_char</text>
+</a>
+</g>
+</g>
+<!-- proc~parse_value_nonrecursive&#45;&gt;proc~push_char -->
+<g id="proc~~parse_value_nonrecursive~~CallsGraph_edge9" class="edge">
+<title>proc~parse_value_nonrecursive&#45;&gt;proc~push_char</title>
+<path fill="none" stroke="#ff0000" d="M87.27,-386.92C106.02,-407.26 145.84,-447.95 186.27,-473.49 264.53,-522.91 290.35,-525.4 378.54,-553.49 384.8,-555.48 391.35,-557.36 397.95,-559.11"/>
+<polygon fill="#ff0000" stroke="#ff0000" points="397.05,-562.5 407.61,-561.57 398.78,-555.71 397.05,-562.5"/>
+</g>
+<!-- proc~to_array -->
+<g id="proc~~parse_value_nonrecursive~~CallsGraph_node11" class="node">
+<title>proc~to_array</title>
+<g id="a_proc~~parse_value_nonrecursive~~CallsGraph_node11"><a xlink:href="../proc/to_array.html" xlink:title="json_core%to_array">
+<polygon fill="#d9534f" stroke="#d9534f" points="322.29,-33.62 206.52,-33.62 206.52,-9.35 322.29,-9.35 322.29,-33.62"/>
+<text xml:space="preserve" text-anchor="middle" x="264.4" y="-17.89" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">json_core%to_array</text>
+</a>
+</g>
+</g>
+<!-- proc~parse_value_nonrecursive&#45;&gt;proc~to_array -->
+<g id="proc~~parse_value_nonrecursive~~CallsGraph_edge10" class="edge">
+<title>proc~parse_value_nonrecursive&#45;&gt;proc~to_array</title>
+<path fill="none" stroke="#ff0000" d="M77.16,-361.98C81.55,-315.98 102.55,-154.04 186.27,-59.49 193.77,-51.02 203.58,-44.24 213.68,-38.88"/>
+<polygon fill="#ff0000" stroke="#ff0000" points="214.96,-42.15 222.44,-34.65 211.92,-35.85 214.96,-42.15"/>
+</g>
+<!-- proc~to_logical -->
+<g id="proc~~parse_value_nonrecursive~~CallsGraph_node12" class="node">
+<title>proc~to_logical</title>
+<g id="a_proc~~parse_value_nonrecursive~~CallsGraph_node12"><a xlink:href="../proc/to_logical.html" xlink:title="json_core%to_logical">
+<polygon fill="#d9534f" stroke="#d9534f" points="325.66,-268.62 203.14,-268.62 203.14,-244.35 325.66,-244.35 325.66,-268.62"/>
+<text xml:space="preserve" text-anchor="middle" x="264.4" y="-252.89" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">json_core%to_logical</text>
+</a>
+</g>
+</g>
+<!-- proc~parse_value_nonrecursive&#45;&gt;proc~to_logical -->
+<g id="proc~~parse_value_nonrecursive~~CallsGraph_edge11" class="edge">
+<title>proc~parse_value_nonrecursive&#45;&gt;proc~to_logical</title>
+<path fill="none" stroke="#ff0000" d="M87.88,-362.06C106.88,-342.61 146.27,-304.89 186.27,-282.49 192.65,-278.91 199.6,-275.72 206.63,-272.91"/>
+<polygon fill="#ff0000" stroke="#ff0000" points="207.38,-276.36 215.51,-269.58 204.92,-269.81 207.38,-276.36"/>
+</g>
+<!-- proc~to_null -->
+<g id="proc~~parse_value_nonrecursive~~CallsGraph_node13" class="node">
+<title>proc~to_null</title>
+<g id="a_proc~~parse_value_nonrecursive~~CallsGraph_node13"><a xlink:href="../proc/to_null.html" xlink:title="json_core%to_null">
+<polygon fill="#d9534f" stroke="#d9534f" points="317.79,-226.62 211.02,-226.62 211.02,-202.35 317.79,-202.35 317.79,-226.62"/>
+<text xml:space="preserve" text-anchor="middle" x="264.4" y="-210.89" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">json_core%to_null</text>
+</a>
+</g>
+</g>
+<!-- proc~parse_value_nonrecursive&#45;&gt;proc~to_null -->
+<g id="proc~~parse_value_nonrecursive~~CallsGraph_edge12" class="edge">
+<title>proc~parse_value_nonrecursive&#45;&gt;proc~to_null</title>
+<path fill="none" stroke="#ff0000" d="M82.48,-361.9C96.95,-334.51 135.13,-269.23 186.27,-235.49 190.67,-232.58 195.47,-230.08 200.44,-227.92"/>
+<polygon fill="#ff0000" stroke="#ff0000" points="201.32,-231.33 209.42,-224.49 198.83,-224.79 201.32,-231.33"/>
+</g>
+<!-- proc~to_object -->
+<g id="proc~~parse_value_nonrecursive~~CallsGraph_node14" class="node">
+<title>proc~to_object</title>
+<g id="a_proc~~parse_value_nonrecursive~~CallsGraph_node14"><a xlink:href="../proc/to_object.html" xlink:title="json_core%to_object">
+<polygon fill="#d9534f" stroke="#d9534f" points="324.54,-184.62 204.27,-184.62 204.27,-160.35 324.54,-160.35 324.54,-184.62"/>
+<text xml:space="preserve" text-anchor="middle" x="264.4" y="-168.89" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">json_core%to_object</text>
+</a>
+</g>
+</g>
+<!-- proc~parse_value_nonrecursive&#45;&gt;proc~to_object -->
+<g id="proc~~parse_value_nonrecursive~~CallsGraph_edge13" class="edge">
+<title>proc~parse_value_nonrecursive&#45;&gt;proc~to_object</title>
+<path fill="none" stroke="#ff0000" d="M80.01,-362.16C90.97,-329.35 125.42,-239.26 186.27,-193.49 188.6,-191.73 191.07,-190.13 193.63,-188.66"/>
+<polygon fill="#ff0000" stroke="#ff0000" points="195.13,-191.82 202.57,-184.28 192.05,-185.53 195.13,-191.82"/>
+</g>
+<!-- proc~to_string -->
+<g id="proc~~parse_value_nonrecursive~~CallsGraph_node15" class="node">
+<title>proc~to_string</title>
+<g id="a_proc~~parse_value_nonrecursive~~CallsGraph_node15"><a xlink:href="../proc/to_string.html" xlink:title="json_core%to_string">
+<polygon fill="#d9534f" stroke="#d9534f" points="323.04,-142.62 205.77,-142.62 205.77,-118.35 323.04,-118.35 323.04,-142.62"/>
+<text xml:space="preserve" text-anchor="middle" x="264.4" y="-126.89" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">json_core%to_string</text>
+</a>
+</g>
+</g>
+<!-- proc~parse_value_nonrecursive&#45;&gt;proc~to_string -->
+<g id="proc~~parse_value_nonrecursive~~CallsGraph_edge14" class="edge">
+<title>proc~parse_value_nonrecursive&#45;&gt;proc~to_string</title>
+<path fill="none" stroke="#ff0000" d="M78.57,-361.88C86.59,-323.88 115.77,-209.54 186.27,-151.49 189.11,-149.15 192.19,-147.07 195.42,-145.22"/>
+<polygon fill="#ff0000" stroke="#ff0000" points="196.69,-148.5 204.17,-141 193.64,-142.2 196.69,-148.5"/>
+</g>
+<!-- proc~json_value_add_string_name_ascii -->
+<g id="proc~~parse_value_nonrecursive~~CallsGraph_node21" class="node">
+<title>proc~json_value_add_string_name_ascii</title>
+<g id="a_proc~~parse_value_nonrecursive~~CallsGraph_node21"><a xlink:href="../proc/json_value_add_string_name_ascii.html" xlink:title="json_core%json_value_add_string_name_ascii">
+<polygon fill="#d9534f" stroke="#d9534f" points="1061.85,-295.62 808.08,-295.62 808.08,-271.35 1061.85,-271.35 1061.85,-295.62"/>
+<text xml:space="preserve" text-anchor="middle" x="934.96" y="-279.89" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">json_core%json_value_add_string_name_ascii</text>
+</a>
+</g>
+</g>
+<!-- none~add~4&#45;&gt;proc~json_value_add_string_name_ascii -->
+<g id="proc~~parse_value_nonrecursive~~CallsGraph_edge15" class="edge">
+<title>none~add~4&#45;&gt;proc~json_value_add_string_name_ascii</title>
+<path fill="none" stroke="#ff0000" stroke-dasharray="5,2" d="M709.77,-312.93C732.81,-306.76 766.54,-300.46 796.08,-295.49 796.2,-295.47 796.32,-295.45 796.44,-295.43"/>
+<polygon fill="#ff0000" stroke="#ff0000" points="796.92,-298.9 806.21,-293.81 795.77,-291.99 796.92,-298.9"/>
+</g>
+<!-- proc~json_value_add_string_val_ascii -->
+<g id="proc~~parse_value_nonrecursive~~CallsGraph_node22" class="node">
+<title>proc~json_value_add_string_val_ascii</title>
+<g id="a_proc~~parse_value_nonrecursive~~CallsGraph_node22"><a xlink:href="../proc/json_value_add_string_val_ascii.html" xlink:title="json_core%json_value_add_string_val_ascii">
+<polygon fill="#d9534f" stroke="#d9534f" points="1054.35,-421.62 815.58,-421.62 815.58,-397.35 1054.35,-397.35 1054.35,-421.62"/>
+<text xml:space="preserve" text-anchor="middle" x="934.96" y="-405.89" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">json_core%json_value_add_string_val_ascii</text>
+</a>
+</g>
+</g>
+<!-- none~add~4&#45;&gt;proc~json_value_add_string_val_ascii -->
+<g id="proc~~parse_value_nonrecursive~~CallsGraph_edge16" class="edge">
+<title>none~add~4&#45;&gt;proc~json_value_add_string_val_ascii</title>
+<path fill="none" stroke="#ff0000" stroke-dasharray="5,2" d="M711.3,-337.96C733.54,-350.63 765.49,-369.07 796.08,-379.49 817.55,-386.8 841.77,-391.57 863.85,-395.12"/>
+<polygon fill="#ff0000" stroke="#ff0000" points="863.27,-398.58 873.68,-396.65 864.34,-391.66 863.27,-398.58"/>
+</g>
+<!-- proc~json_value_add_string_vec_name_ascii -->
+<g id="proc~~parse_value_nonrecursive~~CallsGraph_node23" class="node">
+<title>proc~json_value_add_string_vec_name_ascii</title>
+<g id="a_proc~~parse_value_nonrecursive~~CallsGraph_node23"><a xlink:href="../proc/json_value_add_string_vec_name_ascii.html" xlink:title="json_core%json_value_add_string_vec_name_ascii">
+<polygon fill="#d9534f" stroke="#d9534f" points="1073.85,-379.62 796.08,-379.62 796.08,-355.35 1073.85,-355.35 1073.85,-379.62"/>
+<text xml:space="preserve" text-anchor="middle" x="934.96" y="-363.89" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">json_core%json_value_add_string_vec_name_ascii</text>
+</a>
+</g>
+</g>
+<!-- none~add~4&#45;&gt;proc~json_value_add_string_vec_name_ascii -->
+<g id="proc~~parse_value_nonrecursive~~CallsGraph_edge17" class="edge">
+<title>none~add~4&#45;&gt;proc~json_value_add_string_vec_name_ascii</title>
+<path fill="none" stroke="#ff0000" stroke-dasharray="5,2" d="M727.31,-325.95C748.2,-329.06 773.38,-333.67 796.08,-337.49 826.17,-342.55 860.04,-347.72 886.68,-352.73"/>
+<polygon fill="#ff0000" stroke="#ff0000" points="885.66,-356.1 896.14,-354.58 887,-349.23 885.66,-356.1"/>
+</g>
+<!-- proc~json_value_add_string_vec_val_ascii -->
+<g id="proc~~parse_value_nonrecursive~~CallsGraph_node24" class="node">
+<title>proc~json_value_add_string_vec_val_ascii</title>
+<g id="a_proc~~parse_value_nonrecursive~~CallsGraph_node24"><a xlink:href="../proc/json_value_add_string_vec_val_ascii.html" xlink:title="json_core%json_value_add_string_vec_val_ascii">
+<polygon fill="#d9534f" stroke="#d9534f" points="1066.35,-337.62 803.58,-337.62 803.58,-313.35 1066.35,-313.35 1066.35,-337.62"/>
+<text xml:space="preserve" text-anchor="middle" x="934.96" y="-321.89" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">json_core%json_value_add_string_vec_val_ascii</text>
+</a>
+</g>
+</g>
+<!-- none~add~4&#45;&gt;proc~json_value_add_string_vec_val_ascii -->
+<g id="proc~~parse_value_nonrecursive~~CallsGraph_edge18" class="edge">
+<title>none~add~4&#45;&gt;proc~json_value_add_string_vec_val_ascii</title>
+<path fill="none" stroke="#ff0000" stroke-dasharray="5,2" d="M727.5,-320.16C745.99,-319.39 768.49,-318.93 791.74,-318.79"/>
+<polygon fill="#ff0000" stroke="#ff0000" points="791.7,-322.29 801.69,-318.75 791.67,-315.29 791.7,-322.29"/>
+</g>
+<!-- proc~destroy_json_core -->
+<g id="proc~~parse_value_nonrecursive~~CallsGraph_node16" class="node">
+<title>proc~destroy_json_core</title>
+<g id="a_proc~~parse_value_nonrecursive~~CallsGraph_node16"><a xlink:href="../proc/destroy_json_core.html" xlink:title="json_core%destroy_json_core">
+<polygon fill="#d9534f" stroke="#d9534f" points="555.43,-106.62 389.41,-106.62 389.41,-82.35 555.43,-82.35 555.43,-106.62"/>
+<text xml:space="preserve" text-anchor="middle" x="472.42" y="-90.89" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">json_core%destroy_json_core</text>
+</a>
+</g>
+</g>
+<!-- none~destroy~3&#45;&gt;proc~destroy_json_core -->
+<g id="proc~~parse_value_nonrecursive~~CallsGraph_edge19" class="edge">
+<title>none~destroy~3&#45;&gt;proc~destroy_json_core</title>
+<path fill="none" stroke="#ff6d00" stroke-dasharray="5,2" d="M320.07,-84.2C337.79,-85.41 357.98,-86.78 377.71,-88.12"/>
+<polygon fill="#ff6d00" stroke="#ff6d00" points="377.21,-91.59 387.42,-88.78 377.68,-84.61 377.21,-91.59"/>
+</g>
+<!-- proc~json_value_destroy -->
+<g id="proc~~parse_value_nonrecursive~~CallsGraph_node25" class="node">
+<title>proc~json_value_destroy</title>
+<g id="a_proc~~parse_value_nonrecursive~~CallsGraph_node25"><a xlink:href="../proc/json_value_destroy.html" xlink:title="json_core%json_value_destroy">
+<polygon fill="#d9534f" stroke="#d9534f" points="558.43,-64.62 386.41,-64.62 386.41,-40.35 558.43,-40.35 558.43,-64.62"/>
+<text xml:space="preserve" text-anchor="middle" x="472.42" y="-48.89" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">json_core%json_value_destroy</text>
+</a>
+</g>
+</g>
+<!-- none~destroy~3&#45;&gt;proc~json_value_destroy -->
+<g id="proc~~parse_value_nonrecursive~~CallsGraph_edge20" class="edge">
+<title>none~destroy~3&#45;&gt;proc~json_value_destroy</title>
+<path fill="none" stroke="#ff6d00" stroke-dasharray="5,2" d="M315.01,-67.88C333,-64.78 353.98,-61.64 374.63,-58.9"/>
+<polygon fill="#ff6d00" stroke="#ff6d00" points="375.08,-62.37 384.54,-57.62 374.18,-55.43 375.08,-62.37"/>
+</g>
+<!-- proc~json_throw_exception -->
+<g id="proc~~parse_value_nonrecursive~~CallsGraph_node20" class="node">
+<title>proc~json_throw_exception</title>
+<g id="a_proc~~parse_value_nonrecursive~~CallsGraph_node20"><a xlink:href="../proc/json_throw_exception.html" xlink:title="json_core%json_throw_exception">
+<polygon fill="#d9534f" stroke="#d9534f" points="1027.35,-565.62 842.58,-565.62 842.58,-541.35 1027.35,-541.35 1027.35,-565.62"/>
+<text xml:space="preserve" text-anchor="middle" x="934.96" y="-549.89" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">json_core%json_throw_exception</text>
+</a>
+</g>
+</g>
+<!-- none~throw_exception~2&#45;&gt;proc~json_throw_exception -->
+<g id="proc~~parse_value_nonrecursive~~CallsGraph_edge21" class="edge">
+<title>none~throw_exception~2&#45;&gt;proc~json_throw_exception</title>
+<path fill="none" stroke="#ffda00" stroke-dasharray="5,2" d="M760.48,-539.02C782.81,-540.88 807.48,-542.94 831.04,-544.9"/>
+<polygon fill="#ffda00" stroke="#ffda00" points="830.74,-548.39 840.99,-545.73 831.32,-541.41 830.74,-548.39"/>
+</g>
+<!-- proc~wrap_json_throw_exception -->
+<g id="proc~~parse_value_nonrecursive~~CallsGraph_node31" class="node">
+<title>proc~wrap_json_throw_exception</title>
+<g id="a_proc~~parse_value_nonrecursive~~CallsGraph_node31"><a xlink:href="../proc/wrap_json_throw_exception.html" xlink:title="json_core%wrap_json_throw_exception">
+<polygon fill="#d9534f" stroke="#d9534f" points="1043.1,-523.62 826.83,-523.62 826.83,-499.35 1043.1,-499.35 1043.1,-523.62"/>
+<text xml:space="preserve" text-anchor="middle" x="934.96" y="-507.89" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">json_core%wrap_json_throw_exception</text>
+</a>
+</g>
+</g>
+<!-- none~throw_exception~2&#45;&gt;proc~wrap_json_throw_exception -->
+<g id="proc~~parse_value_nonrecursive~~CallsGraph_edge22" class="edge">
+<title>none~throw_exception~2&#45;&gt;proc~wrap_json_throw_exception</title>
+<path fill="none" stroke="#ffda00" stroke-dasharray="5,2" d="M758.42,-519.87C776.32,-518 795.83,-516.22 815.11,-514.66"/>
+<polygon fill="#ffda00" stroke="#ffda00" points="815.22,-518.16 824.91,-513.89 814.67,-511.18 815.22,-518.16"/>
+</g>
+<!-- proc~parse_for_chars&#45;&gt;none~throw_exception~2 -->
+<g id="proc~~parse_value_nonrecursive~~CallsGraph_edge23" class="edge">
+<title>proc~parse_for_chars&#45;&gt;none~throw_exception~2</title>
+<path fill="none" stroke="#48ff00" d="M332.99,-665.11C398.48,-673.48 497.71,-675.56 566.31,-628.49 596.8,-607.57 573.87,-577.12 602.31,-553.49 603.43,-552.56 604.59,-551.67 605.78,-550.81"/>
+<polygon fill="#48ff00" stroke="#48ff00" points="607.38,-553.94 614.17,-545.8 603.79,-547.93 607.38,-553.94"/>
+</g>
+<!-- proc~parse_for_chars&#45;&gt;proc~pop_char -->
+<g id="proc~~parse_value_nonrecursive~~CallsGraph_edge24" class="edge">
+<title>proc~parse_for_chars&#45;&gt;proc~pop_char</title>
+<path fill="none" stroke="#48ff00" d="M330.31,-665.09C352.71,-669.44 377.91,-674.33 400.75,-678.76"/>
+<polygon fill="#48ff00" stroke="#48ff00" points="399.78,-682.14 410.26,-680.61 401.11,-675.27 399.78,-682.14"/>
+</g>
+<!-- proc~parse_number&#45;&gt;none~throw_exception~2 -->
+<g id="proc~~parse_value_nonrecursive~~CallsGraph_edge25" class="edge">
+<title>proc~parse_number&#45;&gt;none~throw_exception~2</title>
+<path fill="none" stroke="#00ff24" d="M330.67,-465.07C404.71,-479.36 525.32,-502.62 603.72,-517.74"/>
+<polygon fill="#00ff24" stroke="#00ff24" points="603,-521.16 613.48,-519.62 604.32,-514.29 603,-521.16"/>
+</g>
+<!-- proc~parse_number&#45;&gt;proc~pop_char -->
+<g id="proc~~parse_value_nonrecursive~~CallsGraph_edge27" class="edge">
+<title>proc~parse_number&#45;&gt;proc~pop_char</title>
+<path fill="none" stroke="#00ff24" d="M274.71,-465.05C293.58,-490.33 338,-548.94 378.54,-595.49 402.31,-622.78 431.4,-652.64 450.63,-671.92"/>
+<polygon fill="#00ff24" stroke="#00ff24" points="448.09,-674.33 457.64,-678.91 453.03,-669.37 448.09,-674.33"/>
+</g>
+<!-- proc~parse_number&#45;&gt;proc~push_char -->
+<g id="proc~~parse_value_nonrecursive~~CallsGraph_edge28" class="edge">
+<title>proc~parse_number&#45;&gt;proc~push_char</title>
+<path fill="none" stroke="#00ff24" d="M292.8,-464.94C308.55,-472.99 328.02,-484.57 342.54,-498.49 363.63,-518.71 354.54,-536.83 378.54,-553.49 384.65,-557.73 391.49,-561.13 398.6,-563.85"/>
+<polygon fill="#00ff24" stroke="#00ff24" points="397.15,-567.06 407.74,-566.9 399.36,-560.42 397.15,-567.06"/>
+</g>
+<!-- proc~json_clear_exceptions -->
+<g id="proc~~parse_value_nonrecursive~~CallsGraph_node19" class="node">
+<title>proc~json_clear_exceptions</title>
+<g id="a_proc~~parse_value_nonrecursive~~CallsGraph_node19"><a xlink:href="../proc/json_clear_exceptions.html" xlink:title="json_core%json_clear_exceptions">
+<polygon fill="#d9534f" stroke="#d9534f" points="566.31,-338.62 378.54,-338.62 378.54,-314.35 566.31,-314.35 566.31,-338.62"/>
+<text xml:space="preserve" text-anchor="middle" x="472.42" y="-322.89" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">json_core%json_clear_exceptions</text>
+</a>
+</g>
+</g>
+<!-- proc~parse_number&#45;&gt;proc~json_clear_exceptions -->
+<g id="proc~~parse_value_nonrecursive~~CallsGraph_edge26" class="edge">
+<title>proc~parse_number&#45;&gt;proc~json_clear_exceptions</title>
+<path fill="none" stroke="#00ff24" d="M275.11,-439.88C293,-417.57 333.5,-371.23 378.54,-347.49 381.59,-345.88 384.75,-344.4 388,-343.03"/>
+<polygon fill="#00ff24" stroke="#00ff24" points="389.05,-346.37 397.17,-339.56 386.57,-339.82 389.05,-346.37"/>
+</g>
+<!-- proc~string_to_dble -->
+<g id="proc~~parse_value_nonrecursive~~CallsGraph_node26" class="node">
+<title>proc~string_to_dble</title>
+<g id="a_proc~~parse_value_nonrecursive~~CallsGraph_node26"><a xlink:href="../proc/string_to_dble.html" xlink:title="json_core%string_to_dble">
+<polygon fill="#d94e8f" stroke="#d94e8f" points="545.31,-544.62 399.54,-544.62 399.54,-520.35 545.31,-520.35 545.31,-544.62"/>
+<text xml:space="preserve" text-anchor="middle" x="472.42" y="-528.89" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">json_core%string_to_dble</text>
+</a>
+</g>
+</g>
+<!-- proc~parse_number&#45;&gt;proc~string_to_dble -->
+<g id="proc~~parse_value_nonrecursive~~CallsGraph_edge29" class="edge">
+<title>proc~parse_number&#45;&gt;proc~string_to_dble</title>
+<path fill="none" stroke="#00ff24" d="M288.72,-465.08C311.25,-476.89 346.55,-494.48 378.54,-506.49 388.43,-510.2 399.09,-513.66 409.53,-516.77"/>
+<polygon fill="#00ff24" stroke="#00ff24" points="408.26,-520.05 418.84,-519.46 410.21,-513.32 408.26,-520.05"/>
+</g>
+<!-- proc~string_to_int -->
+<g id="proc~~parse_value_nonrecursive~~CallsGraph_node27" class="node">
+<title>proc~string_to_int</title>
+<g id="a_proc~~parse_value_nonrecursive~~CallsGraph_node27"><a xlink:href="../proc/string_to_int.html" xlink:title="json_core%string_to_int">
+<polygon fill="#d94e8f" stroke="#d94e8f" points="540.43,-464.62 404.41,-464.62 404.41,-440.35 540.43,-440.35 540.43,-464.62"/>
+<text xml:space="preserve" text-anchor="middle" x="472.42" y="-448.89" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">json_core%string_to_int</text>
+</a>
+</g>
+</g>
+<!-- proc~parse_number&#45;&gt;proc~string_to_int -->
+<g id="proc~~parse_value_nonrecursive~~CallsGraph_edge30" class="edge">
+<title>proc~parse_number&#45;&gt;proc~string_to_int</title>
+<path fill="none" stroke="#00ff24" d="M339.2,-452.49C356.53,-452.49 375.07,-452.49 392.61,-452.49"/>
+<polygon fill="#00ff24" stroke="#00ff24" points="392.46,-455.99 402.46,-452.49 392.46,-448.99 392.46,-455.99"/>
+</g>
+<!-- proc~to_integer -->
+<g id="proc~~parse_value_nonrecursive~~CallsGraph_node28" class="node">
+<title>proc~to_integer</title>
+<g id="a_proc~~parse_value_nonrecursive~~CallsGraph_node28"><a xlink:href="../proc/to_integer.html" xlink:title="json_core%to_integer">
+<polygon fill="#d9534f" stroke="#d9534f" points="535.18,-422.62 409.66,-422.62 409.66,-398.35 535.18,-398.35 535.18,-422.62"/>
+<text xml:space="preserve" text-anchor="middle" x="472.42" y="-406.89" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">json_core%to_integer</text>
+</a>
+</g>
+</g>
+<!-- proc~parse_number&#45;&gt;proc~to_integer -->
+<g id="proc~~parse_value_nonrecursive~~CallsGraph_edge31" class="edge">
+<title>proc~parse_number&#45;&gt;proc~to_integer</title>
+<path fill="none" stroke="#00ff24" d="M327.22,-439.89C349.63,-435.32 375.15,-430.11 398.43,-425.37"/>
+<polygon fill="#00ff24" stroke="#00ff24" points="399.07,-428.81 408.17,-423.38 397.68,-421.95 399.07,-428.81"/>
+</g>
+<!-- proc~to_real -->
+<g id="proc~~parse_value_nonrecursive~~CallsGraph_node29" class="node">
+<title>proc~to_real</title>
+<g id="a_proc~~parse_value_nonrecursive~~CallsGraph_node29"><a xlink:href="../proc/to_real.html" xlink:title="json_core%to_real">
+<polygon fill="#d9534f" stroke="#d9534f" points="526.18,-380.62 418.66,-380.62 418.66,-356.35 526.18,-356.35 526.18,-380.62"/>
+<text xml:space="preserve" text-anchor="middle" x="472.42" y="-364.89" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">json_core%to_real</text>
+</a>
+</g>
+</g>
+<!-- proc~parse_number&#45;&gt;proc~to_real -->
+<g id="proc~~parse_value_nonrecursive~~CallsGraph_edge32" class="edge">
+<title>proc~parse_number&#45;&gt;proc~to_real</title>
+<path fill="none" stroke="#00ff24" d="M283.81,-440.05C305.56,-425.89 343.26,-402.98 378.54,-389.49 387.74,-385.97 397.69,-382.95 407.54,-380.39"/>
+<polygon fill="#00ff24" stroke="#00ff24" points="408.22,-383.83 417.1,-378.05 406.56,-377.03 408.22,-383.83"/>
+</g>
+<!-- proc~parse_string&#45;&gt;none~throw_exception~2 -->
+<g id="proc~~parse_value_nonrecursive~~CallsGraph_edge33" class="edge">
+<title>proc~parse_string&#45;&gt;none~throw_exception~2</title>
+<path fill="none" stroke="#00ff91" d="M333,-737.27C410.87,-741.27 532.46,-742.36 566.31,-713.49 621.76,-666.18 551.86,-606.1 602.31,-553.49 602.91,-552.86 603.53,-552.25 604.16,-551.66"/>
+<polygon fill="#00ff91" stroke="#00ff91" points="606.02,-554.64 611.93,-545.84 601.83,-549.04 606.02,-554.64"/>
+</g>
+<!-- proc~parse_string&#45;&gt;proc~pop_char -->
+<g id="proc~~parse_value_nonrecursive~~CallsGraph_edge34" class="edge">
+<title>proc~parse_string&#45;&gt;proc~pop_char</title>
+<path fill="none" stroke="#00ff91" d="M330.31,-719.89C352.71,-715.54 377.91,-710.64 400.75,-706.21"/>
+<polygon fill="#00ff91" stroke="#00ff91" points="401.11,-709.7 410.26,-704.36 399.78,-702.83 401.11,-709.7"/>
+</g>
+<!-- proc~unescape_string -->
+<g id="proc~~parse_value_nonrecursive~~CallsGraph_node30" class="node">
+<title>proc~unescape_string</title>
+<g id="a_proc~~parse_value_nonrecursive~~CallsGraph_node30"><a xlink:href="../proc/unescape_string.html" xlink:title="unescape_string">
+<polygon fill="#d9534f" stroke="#d9534f" points="521.68,-784.62 423.16,-784.62 423.16,-760.35 521.68,-760.35 521.68,-784.62"/>
+<text xml:space="preserve" text-anchor="middle" x="472.42" y="-768.89" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">unescape_string</text>
+</a>
+</g>
+</g>
+<!-- proc~parse_string&#45;&gt;proc~unescape_string -->
+<g id="proc~~parse_value_nonrecursive~~CallsGraph_edge35" class="edge">
+<title>proc~parse_string&#45;&gt;proc~unescape_string</title>
+<path fill="none" stroke="#00ff91" d="M330.31,-745.09C356.4,-750.16 386.3,-755.96 411.84,-760.92"/>
+<polygon fill="#00ff91" stroke="#00ff91" points="410.89,-764.3 421.38,-762.77 412.23,-757.43 410.89,-764.3"/>
+</g>
+<!-- proc~push_char&#45;&gt;none~throw_exception~2 -->
+<g id="proc~~parse_value_nonrecursive~~CallsGraph_edge36" class="edge">
+<title>proc~push_char&#45;&gt;none~throw_exception~2</title>
+<path fill="none" stroke="#0091ff" d="M535.46,-561.89C557.95,-557.32 583.57,-552.11 606.93,-547.37"/>
+<polygon fill="#0091ff" stroke="#0091ff" points="607.61,-550.8 616.72,-545.38 606.22,-543.94 607.61,-550.8"/>
+</g>
+<!-- proc~integer_to_string -->
+<g id="proc~~parse_value_nonrecursive~~CallsGraph_node18" class="node">
+<title>proc~integer_to_string</title>
+<g id="a_proc~~parse_value_nonrecursive~~CallsGraph_node18"><a xlink:href="../proc/integer_to_string.html" xlink:title="integer_to_string">
+<polygon fill="#d9534f" stroke="#d9534f" points="731.58,-586.62 630.81,-586.62 630.81,-562.35 731.58,-562.35 731.58,-586.62"/>
+<text xml:space="preserve" text-anchor="middle" x="681.19" y="-570.89" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">integer_to_string</text>
+</a>
+</g>
+</g>
+<!-- proc~push_char&#45;&gt;proc~integer_to_string -->
+<g id="proc~~parse_value_nonrecursive~~CallsGraph_edge37" class="edge">
+<title>proc~push_char&#45;&gt;proc~integer_to_string</title>
+<path fill="none" stroke="#0091ff" d="M536.02,-574.49C562.43,-574.49 593.06,-574.49 619.28,-574.49"/>
+<polygon fill="#0091ff" stroke="#0091ff" points="619.08,-577.99 629.08,-574.49 619.08,-570.99 619.08,-577.99"/>
+</g>
+<!-- proc~destroy_json_data -->
+<g id="proc~~parse_value_nonrecursive~~CallsGraph_node17" class="node">
+<title>proc~destroy_json_data</title>
+<g id="a_proc~~parse_value_nonrecursive~~CallsGraph_node17"><a xlink:href="../proc/destroy_json_data.html" xlink:title="destroy_json_data">
+<polygon fill="#d9534f" stroke="#d9534f" points="734.58,-203.62 627.81,-203.62 627.81,-179.35 734.58,-179.35 734.58,-203.62"/>
+<text xml:space="preserve" text-anchor="middle" x="681.19" y="-187.89" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">destroy_json_data</text>
+</a>
+</g>
+</g>
+<!-- proc~to_array&#45;&gt;proc~destroy_json_data -->
+<g id="proc~~parse_value_nonrecursive~~CallsGraph_edge38" class="edge">
+<title>proc~to_array&#45;&gt;proc~destroy_json_data</title>
+<path fill="none" stroke="#0024ff" d="M322.77,-9.06C386.35,1.6 489.98,9.49 566.31,-31.49 621.88,-61.32 656.6,-131.58 671.59,-168.27"/>
+<polygon fill="#0024ff" stroke="#0024ff" points="668.3,-169.46 675.22,-177.49 674.82,-166.91 668.3,-169.46"/>
+</g>
+<!-- proc~to_logical&#45;&gt;proc~destroy_json_data -->
+<g id="proc~~parse_value_nonrecursive~~CallsGraph_edge39" class="edge">
+<title>proc~to_logical&#45;&gt;proc~destroy_json_data</title>
+<path fill="none" stroke="#4800ff" d="M326.15,-249.93C387.09,-242.99 483.52,-231.05 566.31,-216.49 582.59,-213.62 600.07,-210.04 616.33,-206.49"/>
+<polygon fill="#4800ff" stroke="#4800ff" points="616.88,-209.96 625.88,-204.38 615.36,-203.12 616.88,-209.96"/>
+</g>
+<!-- proc~to_null&#45;&gt;proc~destroy_json_data -->
+<g id="proc~~parse_value_nonrecursive~~CallsGraph_edge40" class="edge">
+<title>proc~to_null&#45;&gt;proc~destroy_json_data</title>
+<path fill="none" stroke="#b600ff" d="M317.94,-211.57C393.86,-207.36 534.09,-199.59 616.03,-195.05"/>
+<polygon fill="#b600ff" stroke="#b600ff" points="616.13,-198.54 625.92,-194.5 615.74,-191.56 616.13,-198.54"/>
+</g>
+<!-- proc~to_object&#45;&gt;proc~destroy_json_data -->
+<g id="proc~~parse_value_nonrecursive~~CallsGraph_edge41" class="edge">
+<title>proc~to_object&#45;&gt;proc~destroy_json_data</title>
+<path fill="none" stroke="#ff00da" d="M324.83,-175.21C402.12,-178.75 536.62,-184.91 616.13,-188.55"/>
+<polygon fill="#ff00da" stroke="#ff00da" points="615.78,-192.04 625.93,-189 616.1,-185.05 615.78,-192.04"/>
+</g>
+<!-- proc~to_string&#45;&gt;proc~destroy_json_data -->
+<g id="proc~~parse_value_nonrecursive~~CallsGraph_edge42" class="edge">
+<title>proc~to_string&#45;&gt;proc~destroy_json_data</title>
+<path fill="none" stroke="#ff006d" d="M323.38,-138.91C383.98,-147.73 481.83,-162.01 566.31,-174.49 582.54,-176.88 600.07,-179.49 616.39,-181.93"/>
+<polygon fill="#ff006d" stroke="#ff006d" points="615.57,-185.34 625.97,-183.36 616.6,-178.42 615.57,-185.34"/>
+</g>
+<!-- proc~json_value_add_string_name_ascii&#45;&gt;none~add~4 -->
+<g id="proc~~parse_value_nonrecursive~~CallsGraph_edge44" class="edge">
+<title>proc~json_value_add_string_name_ascii&#45;&gt;none~add~4</title>
+<path fill="none" stroke="#1fff00" d="M897.63,-296.1C869.79,-301.78 830.47,-307.7 796.08,-313.49 777.28,-316.65 756.78,-320.35 738.43,-323.3"/>
+<polygon fill="#1fff00" stroke="#1fff00" points="738.15,-319.8 728.8,-324.8 739.22,-326.72 738.15,-319.8"/>
+</g>
+<!-- interface~to_unicode -->
+<g id="proc~~parse_value_nonrecursive~~CallsGraph_node32" class="node">
+<title>interface~to_unicode</title>
+<g id="a_proc~~parse_value_nonrecursive~~CallsGraph_node32"><a xlink:href="../interface/to_unicode.html" xlink:title="to_unicode">
+<polygon fill="#a7506f" stroke="#a7506f" points="1179.87,-379.62 1109.85,-379.62 1109.85,-355.35 1179.87,-355.35 1179.87,-379.62"/>
+<text xml:space="preserve" text-anchor="middle" x="1144.86" y="-363.89" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">to_unicode</text>
+</a>
+</g>
+</g>
+<!-- proc~json_value_add_string_name_ascii&#45;&gt;interface~to_unicode -->
+<g id="proc~~parse_value_nonrecursive~~CallsGraph_edge43" class="edge">
+<title>proc~json_value_add_string_name_ascii&#45;&gt;interface~to_unicode</title>
+<path fill="none" stroke="#1fff00" d="M1052.19,-296.08C1059.67,-298.45 1066.96,-301.22 1073.85,-304.49 1094.66,-314.33 1113.75,-332.4 1126.73,-346.67"/>
+<polygon fill="#1fff00" stroke="#1fff00" points="1123.76,-348.6 1132.98,-353.82 1129.03,-343.99 1123.76,-348.6"/>
+</g>
+<!-- proc~json_value_add_string_val_ascii&#45;&gt;none~add~4 -->
+<g id="proc~~parse_value_nonrecursive~~CallsGraph_edge46" class="edge">
+<title>proc~json_value_add_string_val_ascii&#45;&gt;none~add~4</title>
+<path fill="none" stroke="#00ff3f" d="M815.21,-403.19C808.69,-401.49 802.27,-399.59 796.08,-397.49 760.31,-385.31 722.67,-362.15 700.87,-345.05"/>
+<polygon fill="#00ff3f" stroke="#00ff3f" points="703.38,-342.59 693.45,-338.88 698.9,-347.97 703.38,-342.59"/>
+</g>
+<!-- proc~json_value_add_string_val_ascii&#45;&gt;interface~to_unicode -->
+<g id="proc~~parse_value_nonrecursive~~CallsGraph_edge45" class="edge">
+<title>proc~json_value_add_string_val_ascii&#45;&gt;interface~to_unicode</title>
+<path fill="none" stroke="#00ff3f" d="M1030.49,-396.89C1045.07,-394.43 1059.91,-391.62 1073.85,-388.49 1081.94,-386.67 1090.45,-384.41 1098.65,-382.06"/>
+<polygon fill="#00ff3f" stroke="#00ff3f" points="1099.53,-385.45 1108.12,-379.25 1097.54,-378.74 1099.53,-385.45"/>
+</g>
+<!-- proc~json_value_add_string_vec_name_ascii&#45;&gt;none~add~4 -->
+<g id="proc~~parse_value_nonrecursive~~CallsGraph_edge48" class="edge">
+<title>proc~json_value_add_string_vec_name_ascii&#45;&gt;none~add~4</title>
+<path fill="none" stroke="#00ff9f" d="M795.73,-355.43C770.65,-351.2 742.59,-346.03 720.64,-340.79"/>
+<polygon fill="#00ff9f" stroke="#00ff9f" points="721.79,-337.47 711.24,-338.42 720.08,-344.25 721.79,-337.47"/>
+</g>
+<!-- proc~json_value_add_string_vec_name_ascii&#45;&gt;interface~to_unicode -->
+<g id="proc~~parse_value_nonrecursive~~CallsGraph_edge47" class="edge">
+<title>proc~json_value_add_string_vec_name_ascii&#45;&gt;interface~to_unicode</title>
+<path fill="none" stroke="#00ff9f" d="M1074.34,-367.49C1082.68,-367.49 1090.68,-367.49 1098.1,-367.49"/>
+<polygon fill="#00ff9f" stroke="#00ff9f" points="1098.1,-370.99 1108.1,-367.49 1098.1,-363.99 1098.1,-370.99"/>
+</g>
+<!-- proc~json_value_add_string_vec_val_ascii&#45;&gt;none~add~4 -->
+<g id="proc~~parse_value_nonrecursive~~CallsGraph_edge50" class="edge">
+<title>proc~json_value_add_string_vec_val_ascii&#45;&gt;none~add~4</title>
+<path fill="none" stroke="#00ffff" d="M803.2,-332.23C780.53,-332.19 758.08,-331.86 738.78,-331.23"/>
+<polygon fill="#00ffff" stroke="#00ffff" points="739.13,-327.74 729.01,-330.87 738.87,-334.74 739.13,-327.74"/>
+</g>
+<!-- proc~json_value_add_string_vec_val_ascii&#45;&gt;interface~to_unicode -->
+<g id="proc~~parse_value_nonrecursive~~CallsGraph_edge49" class="edge">
+<title>proc~json_value_add_string_vec_val_ascii&#45;&gt;interface~to_unicode</title>
+<path fill="none" stroke="#00ffff" d="M1030.49,-338.08C1045.07,-340.55 1059.91,-343.35 1073.85,-346.49 1081.94,-348.31 1090.45,-350.56 1098.65,-352.92"/>
+<polygon fill="#00ffff" stroke="#00ffff" points="1097.54,-356.24 1108.12,-355.73 1099.53,-349.53 1097.54,-356.24"/>
+</g>
+<!-- proc~json_value_destroy&#45;&gt;none~destroy~3 -->
+<g id="proc~~parse_value_nonrecursive~~CallsGraph_edge51" class="edge">
+<title>proc~json_value_destroy&#45;&gt;none~destroy~3</title>
+<path fill="none" stroke="#009fff" d="M421.79,-65.1C394.7,-69.77 360.79,-74.54 331.48,-77.86"/>
+<polygon fill="#009fff" stroke="#009fff" points="331.14,-74.37 321.58,-78.93 331.9,-81.33 331.14,-74.37"/>
+</g>
+<!-- proc~json_value_destroy&#45;&gt;proc~destroy_json_data -->
+<g id="proc~~parse_value_nonrecursive~~CallsGraph_edge52" class="edge">
+<title>proc~json_value_destroy&#45;&gt;proc~destroy_json_data</title>
+<path fill="none" stroke="#009fff" d="M547.43,-65.01C554.01,-67.36 560.4,-70.16 566.31,-73.49 609.21,-97.64 646.11,-143 665.55,-169.9"/>
+<polygon fill="#009fff" stroke="#009fff" points="662.63,-171.82 671.25,-177.98 668.35,-167.79 662.63,-171.82"/>
+</g>
+<!-- proc~string_to_dble&#45;&gt;none~throw_exception~2 -->
+<g id="proc~~parse_value_nonrecursive~~CallsGraph_edge53" class="edge">
+<title>proc~string_to_dble&#45;&gt;none~throw_exception~2</title>
+<path fill="none" stroke="#003fff" d="M545.74,-532.49C560.22,-532.49 575.59,-532.49 590.57,-532.49"/>
+<polygon fill="#003fff" stroke="#003fff" points="590.42,-535.99 600.42,-532.49 590.42,-528.99 590.42,-535.99"/>
+</g>
+<!-- proc~string_to_int&#45;&gt;none~throw_exception~2 -->
+<g id="proc~~parse_value_nonrecursive~~CallsGraph_edge54" class="edge">
+<title>proc~string_to_int&#45;&gt;none~throw_exception~2</title>
+<path fill="none" stroke="#1f00ff" d="M524.54,-465.12C538.26,-468.96 552.98,-473.5 566.31,-478.49 594.09,-488.87 624.38,-503.4 646.73,-514.77"/>
+<polygon fill="#1f00ff" stroke="#1f00ff" points="644.87,-517.75 655.36,-519.21 648.07,-511.52 644.87,-517.75"/>
+</g>
+<!-- proc~string_to_integer -->
+<g id="proc~~parse_value_nonrecursive~~CallsGraph_node33" class="node">
+<title>proc~string_to_integer</title>
+<g id="a_proc~~parse_value_nonrecursive~~CallsGraph_node33"><a xlink:href="../proc/string_to_integer.html" xlink:title="string_to_integer">
+<polygon fill="#d9534f" stroke="#d9534f" points="731.58,-464.62 630.81,-464.62 630.81,-440.35 731.58,-440.35 731.58,-464.62"/>
+<text xml:space="preserve" text-anchor="middle" x="681.19" y="-448.89" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">string_to_integer</text>
+</a>
+</g>
+</g>
+<!-- proc~string_to_int&#45;&gt;proc~string_to_integer -->
+<g id="proc~~parse_value_nonrecursive~~CallsGraph_edge55" class="edge">
+<title>proc~string_to_int&#45;&gt;proc~string_to_integer</title>
+<path fill="none" stroke="#1f00ff" d="M540.84,-452.49C566.07,-452.49 594.57,-452.49 619.19,-452.49"/>
+<polygon fill="#1f00ff" stroke="#1f00ff" points="619.05,-455.99 629.05,-452.49 619.05,-448.99 619.05,-455.99"/>
+</g>
+<!-- proc~to_integer&#45;&gt;proc~destroy_json_data -->
+<g id="proc~~parse_value_nonrecursive~~CallsGraph_edge56" class="edge">
+<title>proc~to_integer&#45;&gt;proc~destroy_json_data</title>
+<path fill="none" stroke="#7f00ff" d="M535.21,-405.09C546.46,-401.84 557.43,-396.91 566.31,-389.49 597.79,-363.17 582.57,-340.45 602.31,-304.49 620.79,-270.83 646.87,-234.77 663.65,-212.67"/>
+<polygon fill="#7f00ff" stroke="#7f00ff" points="666.21,-215.09 669.52,-205.03 660.65,-210.83 666.21,-215.09"/>
+</g>
+<!-- proc~to_real&#45;&gt;proc~destroy_json_data -->
+<g id="proc~~parse_value_nonrecursive~~CallsGraph_edge57" class="edge">
+<title>proc~to_real&#45;&gt;proc~destroy_json_data</title>
+<path fill="none" stroke="#df00ff" d="M526.67,-363.22C540.38,-360.11 554.57,-355.2 566.31,-347.49 579.84,-338.6 637.77,-254.33 665.41,-213.48"/>
+<polygon fill="#df00ff" stroke="#df00ff" points="668.2,-215.61 670.89,-205.36 662.4,-211.69 668.2,-215.61"/>
+</g>
+<!-- proc~valid_json_hex -->
+<g id="proc~~parse_value_nonrecursive~~CallsGraph_node34" class="node">
+<title>proc~valid_json_hex</title>
+<g id="a_proc~~parse_value_nonrecursive~~CallsGraph_node34"><a xlink:href="../proc/valid_json_hex.html" xlink:title="valid_json_hex">
+<polygon fill="#d94e8f" stroke="#d94e8f" points="725.2,-784.62 637.18,-784.62 637.18,-760.35 725.2,-760.35 725.2,-784.62"/>
+<text xml:space="preserve" text-anchor="middle" x="681.19" y="-768.89" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">valid_json_hex</text>
+</a>
+</g>
+</g>
+<!-- proc~unescape_string&#45;&gt;proc~valid_json_hex -->
+<g id="proc~~parse_value_nonrecursive~~CallsGraph_edge58" class="edge">
+<title>proc~unescape_string&#45;&gt;proc~valid_json_hex</title>
+<path fill="none" stroke="#ff00bf" d="M522.16,-772.49C553.11,-772.49 593.22,-772.49 625.28,-772.49"/>
+<polygon fill="#ff00bf" stroke="#ff00bf" points="625.19,-775.99 635.19,-772.49 625.19,-768.99 625.19,-775.99"/>
+</g>
+<!-- proc~wrap_json_throw_exception&#45;&gt;none~throw_exception~2 -->
+<g id="proc~~parse_value_nonrecursive~~CallsGraph_edge60" class="edge">
+<title>proc~wrap_json_throw_exception&#45;&gt;none~throw_exception~2</title>
+<path fill="none" stroke="#ff005f" d="M857.89,-524.09C830.81,-526.91 800.06,-529.56 771.93,-531.5"/>
+<polygon fill="#ff005f" stroke="#ff005f" points="771.73,-528 761.99,-532.16 772.2,-534.99 771.73,-528"/>
+</g>
+<!-- proc~wrap_json_throw_exception&#45;&gt;interface~to_unicode -->
+<g id="proc~~parse_value_nonrecursive~~CallsGraph_edge59" class="edge">
+<title>proc~wrap_json_throw_exception&#45;&gt;interface~to_unicode</title>
+<path fill="none" stroke="#ff005f" d="M960.81,-498.85C989.16,-484 1036.44,-457.88 1073.85,-430.49 1091.6,-417.49 1110.03,-400.76 1123.52,-387.8"/>
+<polygon fill="#ff005f" stroke="#ff005f" points="1125.81,-390.45 1130.53,-380.97 1120.93,-385.44 1125.81,-390.45"/>
+</g>
+<!-- proc~to_uni -->
+<g id="proc~~parse_value_nonrecursive~~CallsGraph_node35" class="node">
+<title>proc~to_uni</title>
+<g id="a_proc~~parse_value_nonrecursive~~CallsGraph_node35"><a xlink:href="../proc/to_uni.html" xlink:title="to_uni">
+<polygon fill="#d94e8f" stroke="#d94e8f" points="1276.75,-400.62 1222.75,-400.62 1222.75,-376.35 1276.75,-376.35 1276.75,-400.62"/>
+<text xml:space="preserve" text-anchor="middle" x="1249.75" y="-384.89" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">to_uni</text>
+</a>
+</g>
+</g>
+<!-- interface~to_unicode&#45;&gt;proc~to_uni -->
+<g id="proc~~parse_value_nonrecursive~~CallsGraph_edge61" class="edge">
+<title>interface~to_unicode&#45;&gt;proc~to_uni</title>
+<path fill="none" stroke="#ff0000" stroke-dasharray="5,2" d="M1180.12,-374.48C1190.15,-376.53 1201.15,-378.77 1211.36,-380.86"/>
+<polygon fill="#ff0000" stroke="#ff0000" points="1210.47,-384.25 1220.97,-382.82 1211.87,-377.39 1210.47,-384.25"/>
+</g>
+<!-- proc~to_uni_vec -->
+<g id="proc~~parse_value_nonrecursive~~CallsGraph_node36" class="node">
+<title>proc~to_uni_vec</title>
+<g id="a_proc~~parse_value_nonrecursive~~CallsGraph_node36"><a xlink:href="../proc/to_uni_vec.html" xlink:title="to_uni_vec">
+<polygon fill="#d94e8f" stroke="#d94e8f" points="1283.64,-358.62 1215.87,-358.62 1215.87,-334.35 1283.64,-334.35 1283.64,-358.62"/>
+<text xml:space="preserve" text-anchor="middle" x="1249.75" y="-342.89" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">to_uni_vec</text>
+</a>
+</g>
+</g>
+<!-- interface~to_unicode&#45;&gt;proc~to_uni_vec -->
+<g id="proc~~parse_value_nonrecursive~~CallsGraph_edge62" class="edge">
+<title>interface~to_unicode&#45;&gt;proc~to_uni_vec</title>
+<path fill="none" stroke="#ff0000" stroke-dasharray="5,2" d="M1180.12,-360.49C1187.91,-358.9 1196.29,-357.19 1204.43,-355.53"/>
+<polygon fill="#ff0000" stroke="#ff0000" points="1205.11,-358.97 1214.21,-353.54 1203.71,-352.11 1205.11,-358.97"/>
+</g>
+</g>
+</svg>
+</div>                <script>
+                  var panprocparse_value_nonrecursiveCallsGraph = svgPanZoom('#procparse_value_nonrecursiveCallsGraph',
+                    {zoomEnabled: true, controlIconsEnabled: true, fit: true, center: true,}
+                  );
+                </script>          <div>
+            <a type="button" class="graph-help" data-bs-toggle="modal" href="#CallsGraph-help-text">Help</a>
+          </div>
+          <div class="modal fade" id="CallsGraph-help-text" tabindex="-1" role="dialog">
+            <div class="modal-dialog modal-lg" role="document">
+              <div class="modal-content">
+                <div class="modal-header">
+                  <h4 class="modal-title" id="-graph-help-label">Graph Key</h4>
+                  <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+<p>Nodes of different colours represent the following: </p>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 14.1.2 (20260126.1125)
+ -->
+<!-- Title: Graph Key Pages: 1 -->
+<svg width="641pt" height="28pt"
+ viewBox="0.00 0.00 641.00 28.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(0.873868 0.873868) rotate(0) translate(4 28.27)">
+<title>Graph Key</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-28.27 729.52,-28.27 729.52,4 -4,4"/>
+<!-- Subroutine -->
+<g id="node1" class="node">
+<title>Subroutine</title>
+<polygon fill="#d9534f" stroke="#d9534f" points="69.27,-24.27 0,-24.27 0,0 69.27,0 69.27,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="34.63" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Subroutine</text>
+</g>
+<!-- Function -->
+<g id="node2" class="node">
+<title>Function</title>
+<polygon fill="#d94e8f" stroke="#d94e8f" points="143.89,-24.27 87.38,-24.27 87.38,0 143.89,0 143.89,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="115.63" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Function</text>
+</g>
+<!-- Interface -->
+<g id="node3" class="node">
+<title>Interface</title>
+<polygon fill="#a7506f" stroke="#a7506f" points="221.39,-24.27 161.88,-24.27 161.88,0 221.39,0 221.39,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="191.63" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Interface</text>
+</g>
+<!-- Type Bound Procedure -->
+<g id="node4" class="node">
+<title>Type Bound Procedure</title>
+<polygon fill="#a7506f" stroke="#a7506f" points="368.27,-24.27 239,-24.27 239,0 368.27,0 368.27,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="303.63" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Type Bound Procedure</text>
+</g>
+<!-- Unknown Procedure Type -->
+<g id="node5" class="node">
+<title>Unknown Procedure Type</title>
+<polygon fill="#777777" stroke="#777777" points="529.39,-24.27 385.88,-24.27 385.88,0 529.39,0 529.39,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="457.63" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Unknown Procedure Type</text>
+</g>
+<!-- Program -->
+<g id="node6" class="node">
+<title>Program</title>
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="603.89,-24.27 547.38,-24.27 547.38,0 603.89,0 603.89,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="575.63" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Program</text>
+</g>
+<!-- This Page&#39;s Entity -->
+<g id="node7" class="node">
+<title>This Page&#39;s Entity</title>
+<polygon fill="none" stroke="black" points="725.52,-24.27 621.75,-24.27 621.75,0 725.52,0 725.52,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="673.63" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50">This Page&#39;s Entity</text>
+</g>
+</g>
+</svg>
+
+<p>Solid arrows point from a procedure to one which it calls. Dashed 
+arrows point from an interface to procedures which implement that interface.
+This could include the module procedures in a generic interface or the
+implementation in a submodule of an interface in a parent module.
+</p>
+ Where possible, edges connecting nodes are
+given different colours to make them easier to distinguish in
+large graphs.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <br>
+
+
+    
+    
+
+    
+    
+
+
+
+    
+    <section>
+    <h2><span class="anchor" id="src"></span>Source Code</h2>
+    <div class="hl codehilite"><pre><span></span><span class="w">    </span><span class="k">subroutine </span><span class="n">parse_value_nonrecursive</span><span class="p">(</span><span class="n">json</span><span class="p">,</span><span class="w"> </span><span class="n">unit</span><span class="p">,</span><span class="w"> </span><span class="n">str</span><span class="p">,</span><span class="w"> </span><span class="k">value</span><span class="p">)</span><span class="w"></span>
+
+<span class="w">    </span><span class="k">implicit none</span>
+
+<span class="k">    class</span><span class="p">(</span><span class="n">json_core</span><span class="p">),</span><span class="k">intent</span><span class="p">(</span><span class="n">inout</span><span class="p">)</span><span class="w">      </span><span class="kd">::</span><span class="w"> </span><span class="n">json</span><span class="w"></span>
+<span class="w">    </span><span class="kt">integer</span><span class="p">(</span><span class="n">IK</span><span class="p">),</span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w">              </span><span class="kd">::</span><span class="w"> </span><span class="n">unit</span><span class="w">   </span><span class="c">!! file unit number</span>
+<span class="w">    </span><span class="kt">character</span><span class="p">(</span><span class="nb">kind</span><span class="o">=</span><span class="n">CK</span><span class="p">,</span><span class="nb">len</span><span class="o">=*</span><span class="p">),</span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">str</span><span class="w">    </span><span class="c">!! string containing JSON data</span>
+<span class="w">    </span><span class="k">type</span><span class="p">(</span><span class="n">json_value</span><span class="p">),</span><span class="k">pointer</span><span class="w">            </span><span class="kd">::</span><span class="w"> </span><span class="k">value</span><span class="w">  </span><span class="c">!! JSON data that is extracted</span>
+
+<span class="w">    </span><span class="c">! Parser states</span>
+<span class="w">    </span><span class="kt">integer</span><span class="p">(</span><span class="n">IK</span><span class="p">),</span><span class="k">parameter</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">STATE_INITIAL</span><span class="w">      </span><span class="o">=</span><span class="w"> </span><span class="mi">1_IK</span><span class="w"></span>
+<span class="w">    </span><span class="kt">integer</span><span class="p">(</span><span class="n">IK</span><span class="p">),</span><span class="k">parameter</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">STATE_OBJECT_START</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2_IK</span><span class="w"></span>
+<span class="w">    </span><span class="kt">integer</span><span class="p">(</span><span class="n">IK</span><span class="p">),</span><span class="k">parameter</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">STATE_OBJECT_COLON</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3_IK</span><span class="w"></span>
+<span class="w">    </span><span class="kt">integer</span><span class="p">(</span><span class="n">IK</span><span class="p">),</span><span class="k">parameter</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">STATE_OBJECT_VALUE</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">4_IK</span><span class="w"></span>
+<span class="w">    </span><span class="kt">integer</span><span class="p">(</span><span class="n">IK</span><span class="p">),</span><span class="k">parameter</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">STATE_OBJECT_NEXT</span><span class="w">  </span><span class="o">=</span><span class="w"> </span><span class="mi">5_IK</span><span class="w"></span>
+<span class="w">    </span><span class="kt">integer</span><span class="p">(</span><span class="n">IK</span><span class="p">),</span><span class="k">parameter</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">STATE_ARRAY_START</span><span class="w">  </span><span class="o">=</span><span class="w"> </span><span class="mi">6_IK</span><span class="w"></span>
+<span class="w">    </span><span class="kt">integer</span><span class="p">(</span><span class="n">IK</span><span class="p">),</span><span class="k">parameter</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">STATE_ARRAY_NEXT</span><span class="w">   </span><span class="o">=</span><span class="w"> </span><span class="mi">7_IK</span><span class="w"></span>
+<span class="w">    </span><span class="kt">integer</span><span class="p">(</span><span class="n">IK</span><span class="p">),</span><span class="k">parameter</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">STATE_DONE</span><span class="w">         </span><span class="o">=</span><span class="w"> </span><span class="mi">8_IK</span><span class="w"></span>
+
+<span class="w">    </span><span class="k">type </span><span class="n">parse_stack_entry</span><span class="w"></span>
+<span class="w">        </span><span class="c">!! Stack entry type for tracking parse context</span>
+<span class="w">        </span><span class="kt">integer</span><span class="p">(</span><span class="n">IK</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">state</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0_IK</span><span class="w">                        </span><span class="c">!! parser state</span>
+<span class="w">        </span><span class="k">type</span><span class="p">(</span><span class="n">json_value</span><span class="p">),</span><span class="k">pointer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">context</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="nb">null</span><span class="p">()</span><span class="w">      </span><span class="c">!! current object/array being parsed</span>
+<span class="w">        </span><span class="k">type</span><span class="p">(</span><span class="n">json_value</span><span class="p">),</span><span class="k">pointer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">current_pair</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="nb">null</span><span class="p">()</span><span class="w"> </span><span class="c">!! current key-value pair (for objects)</span>
+<span class="w">        </span><span class="kt">logical</span><span class="p">(</span><span class="n">LK</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">expecting_element</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">.</span><span class="n">false</span><span class="p">.</span><span class="w">         </span><span class="c">!! for trailing comma detection</span>
+<span class="w">    </span><span class="k">end type </span><span class="n">parse_stack_entry</span><span class="w"></span>
+
+<span class="w">    </span><span class="c">! Parser stack (local allocatable array, grows as needed)</span>
+<span class="w">    </span><span class="k">type</span><span class="p">(</span><span class="n">parse_stack_entry</span><span class="p">),</span><span class="k">dimension</span><span class="p">(:),</span><span class="k">allocatable</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">stack</span><span class="w"></span>
+<span class="w">    </span><span class="kt">integer</span><span class="p">(</span><span class="n">IK</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">stack_top</span><span class="w">       </span><span class="c">!! current stack depth</span>
+<span class="w">    </span><span class="kt">integer</span><span class="p">(</span><span class="n">IK</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">stack_capacity</span><span class="w">  </span><span class="c">!! current stack allocation size</span>
+
+<span class="w">    </span><span class="kt">logical</span><span class="p">(</span><span class="n">LK</span><span class="p">)</span><span class="w">              </span><span class="kd">::</span><span class="w"> </span><span class="n">eof</span><span class="w"></span>
+<span class="w">    </span><span class="kt">character</span><span class="p">(</span><span class="nb">kind</span><span class="o">=</span><span class="n">CK</span><span class="p">,</span><span class="nb">len</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">c</span><span class="w"></span>
+<span class="w">    </span><span class="kt">integer</span><span class="p">(</span><span class="n">IK</span><span class="p">)</span><span class="w">              </span><span class="kd">::</span><span class="w"> </span><span class="n">current_state</span><span class="w"></span>
+<span class="w">    </span><span class="k">type</span><span class="p">(</span><span class="n">json_value</span><span class="p">),</span><span class="k">pointer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">current_value</span><span class="w"></span>
+<span class="w">    </span><span class="k">type</span><span class="p">(</span><span class="n">json_value</span><span class="p">),</span><span class="k">pointer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">current_pair</span><span class="w"></span>
+<span class="w">    </span><span class="kt">logical</span><span class="p">(</span><span class="n">LK</span><span class="p">)</span><span class="w">              </span><span class="kd">::</span><span class="w"> </span><span class="n">expecting_element</span><span class="w"></span>
+<span class="w">    </span><span class="kt">logical</span><span class="p">(</span><span class="n">LK</span><span class="p">)</span><span class="w">              </span><span class="kd">::</span><span class="w"> </span><span class="n">done</span><span class="w"></span>
+<span class="cp">#if defined __GFORTRAN__</span>
+<span class="w">    </span><span class="kt">character</span><span class="p">(</span><span class="nb">kind</span><span class="o">=</span><span class="n">CK</span><span class="p">,</span><span class="nb">len</span><span class="o">=</span><span class="p">:),</span><span class="k">allocatable</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">tmp</span><span class="w"></span>
+<span class="cp">#endif</span>
+
+<span class="w">    </span><span class="c">! Initialize</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">json</span><span class="p">%</span><span class="n">exception_thrown</span><span class="p">)</span><span class="w"> </span><span class="k">return</span>
+<span class="k">    if</span><span class="w"> </span><span class="p">(.</span><span class="nb">not</span><span class="p">.</span><span class="w"> </span><span class="nb">associated</span><span class="p">(</span><span class="k">value</span><span class="p">))</span><span class="w"> </span><span class="k">then</span>
+<span class="k">        call </span><span class="n">json</span><span class="p">%</span><span class="n">throw_exception</span><span class="p">(</span><span class="s1">&#39;Error in parse_value_nonrecursive: &#39;</span><span class="o">//</span><span class="p">&amp;</span><span class="w"></span>
+<span class="w">                                  </span><span class="s1">&#39;value pointer not associated.&#39;</span><span class="p">)</span><span class="w"></span>
+<span class="w">        </span><span class="k">return</span>
+<span class="k">    end if</span><span class="w"></span>
+
+<span class="w">    </span><span class="c">! Allocate initial stack</span>
+<span class="w">    </span><span class="k">allocate</span><span class="p">(</span><span class="n">stack</span><span class="p">(</span><span class="n">json</span><span class="p">%</span><span class="n">parser_initial_stack_size</span><span class="p">))</span><span class="w"></span>
+<span class="w">    </span><span class="n">stack_capacity</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">json</span><span class="p">%</span><span class="n">parser_initial_stack_size</span><span class="w"></span>
+<span class="w">    </span><span class="n">stack_top</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="w"></span>
+<span class="w">    </span><span class="n">done</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">.</span><span class="n">false</span><span class="p">.</span><span class="w"></span>
+<span class="w">    </span><span class="n">current_state</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">STATE_INITIAL</span><span class="w"></span>
+<span class="w">    </span><span class="n">current_value</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="k">value</span>
+<span class="k">    nullify</span><span class="p">(</span><span class="n">current_pair</span><span class="p">)</span><span class="w"></span>
+<span class="w">    </span><span class="n">expecting_element</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">.</span><span class="n">false</span><span class="p">.</span><span class="w"></span>
+
+<span class="w">    </span><span class="c">! Main parsing loop</span>
+<span class="w">    </span><span class="k">do while</span><span class="w"> </span><span class="p">(.</span><span class="nb">not</span><span class="p">.</span><span class="w"> </span><span class="n">done</span><span class="w"> </span><span class="p">.</span><span class="nb">and</span><span class="p">.</span><span class="w"> </span><span class="p">.</span><span class="nb">not</span><span class="p">.</span><span class="w"> </span><span class="n">json</span><span class="p">%</span><span class="n">exception_thrown</span><span class="p">)</span><span class="w"></span>
+
+<span class="w">        </span><span class="k">select case</span><span class="w"> </span><span class="p">(</span><span class="n">current_state</span><span class="p">)</span><span class="w"></span>
+
+<span class="w">        </span><span class="k">case</span><span class="w"> </span><span class="p">(</span><span class="n">STATE_INITIAL</span><span class="p">)</span><span class="w"></span>
+<span class="w">            </span><span class="c">! Read first character to determine value type</span>
+<span class="w">            </span><span class="k">call </span><span class="n">json</span><span class="p">%</span><span class="n">pop_char</span><span class="p">(</span><span class="n">unit</span><span class="p">,</span><span class="w"> </span><span class="n">str</span><span class="o">=</span><span class="n">str</span><span class="p">,</span><span class="w"> </span><span class="n">eof</span><span class="o">=</span><span class="n">eof</span><span class="p">,</span><span class="w"> </span><span class="n">skip_ws</span><span class="o">=</span><span class="p">.</span><span class="n">true</span><span class="p">.,</span><span class="w"> </span><span class="p">&amp;</span><span class="w"></span>
+<span class="w">                               </span><span class="n">skip_comments</span><span class="o">=</span><span class="n">json</span><span class="p">%</span><span class="n">allow_comments</span><span class="p">,</span><span class="w"> </span><span class="n">c</span><span class="o">=</span><span class="n">c</span><span class="p">)</span><span class="w"></span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">eof</span><span class="p">)</span><span class="w"> </span><span class="k">then</span>
+<span class="k">                if</span><span class="w"> </span><span class="p">(</span><span class="n">stack_top</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">then</span><span class="w"></span>
+<span class="w">                    </span><span class="c">! still inside an object or array, so a value is missing</span>
+<span class="w">                    </span><span class="k">call </span><span class="n">json</span><span class="p">%</span><span class="n">throw_exception</span><span class="p">(</span><span class="s1">&#39;Error in parse_value_nonrecursive: &#39;</span><span class="o">//</span><span class="p">&amp;</span><span class="w"></span>
+<span class="w">                                              </span><span class="s1">&#39;Unexpected end of file while parsing value.&#39;</span><span class="p">)</span><span class="w"></span>
+<span class="w">                </span><span class="k">end if</span>
+<span class="k">                </span><span class="n">done</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">.</span><span class="n">true</span><span class="p">.</span><span class="w"></span>
+<span class="w">                </span><span class="k">exit</span>
+<span class="k">            end if</span>
+
+<span class="k">            select case</span><span class="w"> </span><span class="p">(</span><span class="n">c</span><span class="p">)</span><span class="w"></span>
+<span class="w">            </span><span class="k">case</span><span class="w"> </span><span class="p">(</span><span class="n">start_object</span><span class="p">)</span><span class="w"></span>
+<span class="w">                </span><span class="k">call </span><span class="n">json</span><span class="p">%</span><span class="n">to_object</span><span class="p">(</span><span class="n">current_value</span><span class="p">)</span><span class="w"></span>
+<span class="w">                </span><span class="n">current_state</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">STATE_OBJECT_START</span><span class="w"></span>
+<span class="w">            </span><span class="k">case</span><span class="w"> </span><span class="p">(</span><span class="n">start_array</span><span class="p">)</span><span class="w"></span>
+<span class="w">                </span><span class="k">call </span><span class="n">json</span><span class="p">%</span><span class="n">to_array</span><span class="p">(</span><span class="n">current_value</span><span class="p">)</span><span class="w"></span>
+<span class="w">                </span><span class="n">current_state</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">STATE_ARRAY_START</span><span class="w"></span>
+<span class="w">            </span><span class="k">case</span><span class="w"> </span><span class="p">(</span><span class="n">end_array</span><span class="p">)</span><span class="w"></span>
+<span class="w">                </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">stack_top</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">then</span>
+<span class="k">                    if</span><span class="w"> </span><span class="p">(</span><span class="n">stack</span><span class="p">(</span><span class="n">stack_top</span><span class="p">)%</span><span class="n">state</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">STATE_ARRAY_NEXT</span><span class="p">)</span><span class="w"> </span><span class="k">then</span><span class="w"></span>
+<span class="w">                        </span><span class="c">! Empty array element (i.e., `[]` or a trailing comma) -</span>
+<span class="w">                        </span><span class="c">! destroy the element and signal via null</span>
+<span class="w">                        </span><span class="k">call </span><span class="n">json</span><span class="p">%</span><span class="n">push_char</span><span class="p">(</span><span class="n">c</span><span class="p">)</span><span class="w"></span>
+<span class="w">                        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nb">associated</span><span class="p">(</span><span class="n">current_value</span><span class="p">))</span><span class="w"> </span><span class="k">then</span>
+<span class="k">                            call </span><span class="n">json</span><span class="p">%</span><span class="n">destroy</span><span class="p">(</span><span class="n">current_value</span><span class="p">)</span><span class="w"></span>
+<span class="w">                            </span><span class="k">nullify</span><span class="p">(</span><span class="n">current_value</span><span class="p">)</span><span class="w"></span>
+<span class="w">                        </span><span class="k">end if</span><span class="w"></span>
+<span class="w">                        </span><span class="c">! Update the stack to know element is null</span>
+<span class="w">                        </span><span class="k">nullify</span><span class="p">(</span><span class="n">stack</span><span class="p">(</span><span class="n">stack_top</span><span class="p">)%</span><span class="n">current_pair</span><span class="p">)</span><span class="w"></span>
+<span class="w">                        </span><span class="k">call </span><span class="n">pop_stack</span><span class="p">()</span><span class="w"></span>
+<span class="w">                        </span><span class="k">cycle</span>
+<span class="k">                    end if</span>
+<span class="k">                end if</span><span class="w"></span>
+<span class="w">                </span><span class="c">! not in an array, so `]` is not valid here</span>
+<span class="w">                </span><span class="c">! [note: `current_value` must not be destroyed here,</span>
+<span class="w">                </span><span class="c">!  since it may be the root `value`, which belongs to the caller]</span>
+<span class="w">                </span><span class="k">call </span><span class="n">json</span><span class="p">%</span><span class="n">throw_exception</span><span class="p">(</span><span class="s1">&#39;Error in parse_value_nonrecursive: &#39;</span><span class="o">//</span><span class="p">&amp;</span><span class="w"></span>
+<span class="w">                                          </span><span class="s1">&#39;Unexpected character: &quot;&#39;</span><span class="o">//</span><span class="n">c</span><span class="o">//</span><span class="s1">&#39;&quot;&#39;</span><span class="p">)</span><span class="w"></span>
+<span class="w">                </span><span class="k">call </span><span class="n">pop_stack</span><span class="p">()</span><span class="w"></span>
+<span class="w">            </span><span class="k">case</span><span class="w"> </span><span class="p">(</span><span class="n">quotation_mark</span><span class="p">)</span><span class="w"></span>
+<span class="w">                </span><span class="k">call </span><span class="n">json</span><span class="p">%</span><span class="n">to_string</span><span class="p">(</span><span class="n">current_value</span><span class="p">)</span><span class="w"></span>
+<span class="cp">#if defined __GFORTRAN__</span>
+<span class="w">                </span><span class="c">! write to a tmp variable because of</span>
+<span class="w">                </span><span class="c">! a bug in 4.9 gfortran compiler.</span>
+<span class="w">                </span><span class="k">call </span><span class="n">json</span><span class="p">%</span><span class="n">parse_string</span><span class="p">(</span><span class="n">unit</span><span class="p">,</span><span class="n">str</span><span class="p">,</span><span class="n">tmp</span><span class="p">)</span><span class="w"></span>
+<span class="w">                </span><span class="n">current_value</span><span class="p">%</span><span class="n">str_value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">tmp</span><span class="w"></span>
+<span class="w">                </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nb">allocated</span><span class="p">(</span><span class="n">tmp</span><span class="p">))</span><span class="w"> </span><span class="k">deallocate</span><span class="p">(</span><span class="n">tmp</span><span class="p">)</span><span class="w"></span>
+<span class="cp">#else</span>
+<span class="w">                </span><span class="k">call </span><span class="n">json</span><span class="p">%</span><span class="n">parse_string</span><span class="p">(</span><span class="n">unit</span><span class="p">,</span><span class="n">str</span><span class="p">,</span><span class="n">current_value</span><span class="p">%</span><span class="n">str_value</span><span class="p">)</span><span class="w"></span>
+<span class="cp">#endif</span>
+<span class="w">                </span><span class="k">call </span><span class="n">pop_stack</span><span class="p">()</span><span class="w"></span>
+<span class="w">            </span><span class="k">case</span><span class="w"> </span><span class="p">(</span><span class="n">CK_</span><span class="s1">&#39;t&#39;</span><span class="p">)</span><span class="w"> </span><span class="c">!true_str(1:1) gfortran bug work around</span>
+<span class="w">                </span><span class="k">call </span><span class="n">json</span><span class="p">%</span><span class="n">parse_for_chars</span><span class="p">(</span><span class="n">unit</span><span class="p">,</span><span class="w"> </span><span class="n">str</span><span class="p">,</span><span class="w"> </span><span class="n">true_str</span><span class="p">(</span><span class="mi">2</span><span class="p">:))</span><span class="w"></span>
+<span class="w">                </span><span class="k">if</span><span class="w"> </span><span class="p">(.</span><span class="nb">not</span><span class="p">.</span><span class="w"> </span><span class="n">json</span><span class="p">%</span><span class="n">exception_thrown</span><span class="p">)</span><span class="w"> </span><span class="k">call </span><span class="n">json</span><span class="p">%</span><span class="n">to_logical</span><span class="p">(</span><span class="n">current_value</span><span class="p">,.</span><span class="n">true</span><span class="p">.)</span><span class="w"></span>
+<span class="w">                </span><span class="k">call </span><span class="n">pop_stack</span><span class="p">()</span><span class="w"></span>
+<span class="w">            </span><span class="k">case</span><span class="w"> </span><span class="p">(</span><span class="n">CK_</span><span class="s1">&#39;f&#39;</span><span class="p">)</span><span class="w"> </span><span class="c">!false_str(1:1) gfortran bug work around</span>
+<span class="w">                </span><span class="k">call </span><span class="n">json</span><span class="p">%</span><span class="n">parse_for_chars</span><span class="p">(</span><span class="n">unit</span><span class="p">,</span><span class="w"> </span><span class="n">str</span><span class="p">,</span><span class="w"> </span><span class="n">false_str</span><span class="p">(</span><span class="mi">2</span><span class="p">:))</span><span class="w"></span>
+<span class="w">                </span><span class="k">if</span><span class="w"> </span><span class="p">(.</span><span class="nb">not</span><span class="p">.</span><span class="w"> </span><span class="n">json</span><span class="p">%</span><span class="n">exception_thrown</span><span class="p">)</span><span class="w"> </span><span class="k">call </span><span class="n">json</span><span class="p">%</span><span class="n">to_logical</span><span class="p">(</span><span class="n">current_value</span><span class="p">,.</span><span class="n">false</span><span class="p">.)</span><span class="w"></span>
+<span class="w">                </span><span class="k">call </span><span class="n">pop_stack</span><span class="p">()</span><span class="w"></span>
+<span class="w">            </span><span class="k">case</span><span class="w"> </span><span class="p">(</span><span class="n">CK_</span><span class="s1">&#39;n&#39;</span><span class="p">)</span><span class="w">  </span><span class="c">!null_str(1:1) gfortran bug work around</span>
+<span class="w">                </span><span class="k">call </span><span class="n">json</span><span class="p">%</span><span class="n">parse_for_chars</span><span class="p">(</span><span class="n">unit</span><span class="p">,</span><span class="w"> </span><span class="n">str</span><span class="p">,</span><span class="w"> </span><span class="n">null_str</span><span class="p">(</span><span class="mi">2</span><span class="p">:))</span><span class="w"></span>
+<span class="w">                </span><span class="k">if</span><span class="w"> </span><span class="p">(.</span><span class="nb">not</span><span class="p">.</span><span class="w"> </span><span class="n">json</span><span class="p">%</span><span class="n">exception_thrown</span><span class="p">)</span><span class="w"> </span><span class="k">call </span><span class="n">json</span><span class="p">%</span><span class="n">to_null</span><span class="p">(</span><span class="n">current_value</span><span class="p">)</span><span class="w"></span>
+<span class="w">                </span><span class="k">call </span><span class="n">pop_stack</span><span class="p">()</span><span class="w"></span>
+<span class="w">            </span><span class="k">case</span><span class="w"> </span><span class="p">(</span><span class="n">CK_</span><span class="s1">&#39;-&#39;</span><span class="p">,</span><span class="w"> </span><span class="n">CK_</span><span class="s1">&#39;0&#39;</span><span class="p">:</span><span class="w"> </span><span class="n">CK_</span><span class="s1">&#39;9&#39;</span><span class="p">,</span><span class="w"> </span><span class="n">CK_</span><span class="s1">&#39;.&#39;</span><span class="p">,</span><span class="w"> </span><span class="n">CK_</span><span class="s1">&#39;+&#39;</span><span class="p">)</span><span class="w"></span>
+<span class="w">                </span><span class="k">call </span><span class="n">json</span><span class="p">%</span><span class="n">push_char</span><span class="p">(</span><span class="n">c</span><span class="p">)</span><span class="w"></span>
+<span class="w">                </span><span class="k">call </span><span class="n">json</span><span class="p">%</span><span class="n">parse_number</span><span class="p">(</span><span class="n">unit</span><span class="p">,</span><span class="w"> </span><span class="n">str</span><span class="p">,</span><span class="w"> </span><span class="n">current_value</span><span class="p">)</span><span class="w"></span>
+<span class="w">                </span><span class="k">call </span><span class="n">pop_stack</span><span class="p">()</span><span class="w"></span>
+<span class="w">            </span><span class="k">case </span><span class="n">default</span><span class="w"></span>
+<span class="w">                </span><span class="k">call </span><span class="n">json</span><span class="p">%</span><span class="n">throw_exception</span><span class="p">(</span><span class="s1">&#39;Error in parse_value_nonrecursive: &#39;</span><span class="o">//</span><span class="p">&amp;</span><span class="w"></span>
+<span class="w">                                          </span><span class="s1">&#39;Unexpected character: &quot;&#39;</span><span class="o">//</span><span class="n">c</span><span class="o">//</span><span class="s1">&#39;&quot;&#39;</span><span class="p">)</span><span class="w"></span>
+<span class="w">                </span><span class="k">call </span><span class="n">pop_stack</span><span class="p">()</span><span class="w"></span>
+<span class="w">            </span><span class="k">end select</span>
+
+<span class="k">        case</span><span class="w"> </span><span class="p">(</span><span class="n">STATE_OBJECT_START</span><span class="p">)</span><span class="w"></span>
+<span class="w">            </span><span class="c">! Start parsing object members</span>
+<span class="w">            </span><span class="k">call </span><span class="n">json</span><span class="p">%</span><span class="n">pop_char</span><span class="p">(</span><span class="n">unit</span><span class="p">,</span><span class="w"> </span><span class="n">str</span><span class="o">=</span><span class="n">str</span><span class="p">,</span><span class="w"> </span><span class="n">eof</span><span class="o">=</span><span class="n">eof</span><span class="p">,</span><span class="w"> </span><span class="n">skip_ws</span><span class="o">=</span><span class="p">.</span><span class="n">true</span><span class="p">.,</span><span class="w"> </span><span class="p">&amp;</span><span class="w"></span>
+<span class="w">                               </span><span class="n">skip_comments</span><span class="o">=</span><span class="n">json</span><span class="p">%</span><span class="n">allow_comments</span><span class="p">,</span><span class="w"> </span><span class="n">c</span><span class="o">=</span><span class="n">c</span><span class="p">)</span><span class="w"></span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">eof</span><span class="p">)</span><span class="w"> </span><span class="k">then</span>
+<span class="k">                call </span><span class="n">json</span><span class="p">%</span><span class="n">throw_exception</span><span class="p">(</span><span class="s1">&#39;Error in parse_object:&#39;</span><span class="o">//</span><span class="p">&amp;</span><span class="w"></span>
+<span class="w">                                          </span><span class="s1">&#39; Unexpected end of file while parsing start of object.&#39;</span><span class="p">)</span><span class="w"></span>
+<span class="w">                </span><span class="k">exit</span>
+<span class="k">            else if</span><span class="w"> </span><span class="p">(</span><span class="n">c</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">end_object</span><span class="p">)</span><span class="w"> </span><span class="k">then</span><span class="w"></span>
+<span class="w">                </span><span class="c">! Empty object or end after trailing comma</span>
+<span class="w">                </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">expecting_element</span><span class="w"> </span><span class="p">.</span><span class="nb">and</span><span class="p">.</span><span class="w"> </span><span class="p">.</span><span class="nb">not</span><span class="p">.</span><span class="w"> </span><span class="n">json</span><span class="p">%</span><span class="n">allow_trailing_comma</span><span class="p">)</span><span class="w"> </span><span class="k">then</span>
+<span class="k">                    call </span><span class="n">json</span><span class="p">%</span><span class="n">throw_exception</span><span class="p">(</span><span class="s1">&#39;Error in parse_object: &#39;</span><span class="o">//</span><span class="p">&amp;</span><span class="w"></span>
+<span class="w">                                              </span><span class="s1">&#39;Dangling comma when parsing an object.&#39;</span><span class="p">)</span><span class="w"></span>
+<span class="w">                </span><span class="k">end if</span>
+<span class="k">                call </span><span class="n">pop_stack</span><span class="p">()</span><span class="w"></span>
+<span class="w">            </span><span class="k">else if</span><span class="w"> </span><span class="p">(</span><span class="n">c</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">quotation_mark</span><span class="p">)</span><span class="w"> </span><span class="k">then</span><span class="w"></span>
+<span class="w">                </span><span class="c">! Start of key</span>
+<span class="w">                </span><span class="k">call </span><span class="n">json_value_create</span><span class="p">(</span><span class="n">current_pair</span><span class="p">)</span><span class="w"></span>
+<span class="cp">#if defined __GFORTRAN__</span>
+<span class="w">                </span><span class="c">! write to a tmp variable because of</span>
+<span class="w">                </span><span class="c">! a bug in 4.9 gfortran compiler.</span>
+<span class="w">                </span><span class="k">call </span><span class="n">json</span><span class="p">%</span><span class="n">parse_string</span><span class="p">(</span><span class="n">unit</span><span class="p">,</span><span class="n">str</span><span class="p">,</span><span class="n">tmp</span><span class="p">)</span><span class="w"></span>
+<span class="w">                </span><span class="n">current_pair</span><span class="p">%</span><span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">tmp</span><span class="w"></span>
+<span class="w">                </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nb">allocated</span><span class="p">(</span><span class="n">tmp</span><span class="p">))</span><span class="w"> </span><span class="k">deallocate</span><span class="p">(</span><span class="n">tmp</span><span class="p">)</span><span class="w"></span>
+<span class="cp">#else</span>
+<span class="w">                </span><span class="k">call </span><span class="n">json</span><span class="p">%</span><span class="n">parse_string</span><span class="p">(</span><span class="n">unit</span><span class="p">,</span><span class="n">str</span><span class="p">,</span><span class="n">current_pair</span><span class="p">%</span><span class="n">name</span><span class="p">)</span><span class="w"></span>
+<span class="cp">#endif</span>
+<span class="w">                </span><span class="n">current_state</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">STATE_OBJECT_COLON</span><span class="w"></span>
+<span class="w">            </span><span class="k">else</span>
+<span class="k">                call </span><span class="n">json</span><span class="p">%</span><span class="n">throw_exception</span><span class="p">(</span><span class="s1">&#39;Error in parse_object: Expecting string: &quot;&#39;</span><span class="o">//</span><span class="n">c</span><span class="o">//</span><span class="s1">&#39;&quot;&#39;</span><span class="p">)</span><span class="w"></span>
+<span class="w">                </span><span class="k">exit</span>
+<span class="k">            end if</span>
+
+<span class="k">        case</span><span class="w"> </span><span class="p">(</span><span class="n">STATE_OBJECT_COLON</span><span class="p">)</span><span class="w"></span>
+<span class="w">            </span><span class="c">! Expect colon after object key</span>
+<span class="w">            </span><span class="k">call </span><span class="n">json</span><span class="p">%</span><span class="n">pop_char</span><span class="p">(</span><span class="n">unit</span><span class="p">,</span><span class="w"> </span><span class="n">str</span><span class="o">=</span><span class="n">str</span><span class="p">,</span><span class="w"> </span><span class="n">eof</span><span class="o">=</span><span class="n">eof</span><span class="p">,</span><span class="w"> </span><span class="n">skip_ws</span><span class="o">=</span><span class="p">.</span><span class="n">true</span><span class="p">.,</span><span class="w"> </span><span class="p">&amp;</span><span class="w"></span>
+<span class="w">                               </span><span class="n">skip_comments</span><span class="o">=</span><span class="n">json</span><span class="p">%</span><span class="n">allow_comments</span><span class="p">,</span><span class="w"> </span><span class="n">c</span><span class="o">=</span><span class="n">c</span><span class="p">)</span><span class="w"></span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">eof</span><span class="p">)</span><span class="w"> </span><span class="k">then</span>
+<span class="k">                call </span><span class="n">json</span><span class="p">%</span><span class="n">throw_exception</span><span class="p">(</span><span class="s1">&#39;Error in parse_object:&#39;</span><span class="o">//</span><span class="p">&amp;</span><span class="w"></span>
+<span class="w">                                          </span><span class="s1">&#39; Unexpected end of file while parsing object member.&#39;</span><span class="p">)</span><span class="w"></span>
+<span class="w">                </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nb">associated</span><span class="p">(</span><span class="n">current_pair</span><span class="p">))</span><span class="w"> </span><span class="k">call </span><span class="n">json</span><span class="p">%</span><span class="n">destroy</span><span class="p">(</span><span class="n">current_pair</span><span class="p">)</span><span class="w"></span>
+<span class="w">                </span><span class="k">exit</span>
+<span class="k">            else if</span><span class="w"> </span><span class="p">(</span><span class="n">c</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">colon_char</span><span class="p">)</span><span class="w"> </span><span class="k">then</span>
+<span class="k">                </span><span class="n">current_state</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">STATE_OBJECT_VALUE</span><span class="w"></span>
+<span class="w">            </span><span class="k">else</span>
+<span class="k">                call </span><span class="n">json</span><span class="p">%</span><span class="n">throw_exception</span><span class="p">(</span><span class="s1">&#39;Error in parse_object:&#39;</span><span class="o">//</span><span class="p">&amp;</span><span class="w"></span>
+<span class="w">                                          </span><span class="s1">&#39; Expecting : and then a value: &#39;</span><span class="o">//</span><span class="n">c</span><span class="p">)</span><span class="w"></span>
+<span class="w">                </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nb">associated</span><span class="p">(</span><span class="n">current_pair</span><span class="p">))</span><span class="w"> </span><span class="k">call </span><span class="n">json</span><span class="p">%</span><span class="n">destroy</span><span class="p">(</span><span class="n">current_pair</span><span class="p">)</span><span class="w"></span>
+<span class="w">                </span><span class="k">exit</span>
+<span class="k">            end if</span>
+
+<span class="k">        case</span><span class="w"> </span><span class="p">(</span><span class="n">STATE_OBJECT_VALUE</span><span class="p">)</span><span class="w"></span>
+<span class="w">            </span><span class="c">! Parse value for current key - push context and parse recursively</span>
+<span class="w">            </span><span class="k">call </span><span class="n">push_stack</span><span class="p">(</span><span class="n">STATE_OBJECT_NEXT</span><span class="p">,</span><span class="w"> </span><span class="n">current_value</span><span class="p">,</span><span class="w"> </span><span class="n">current_pair</span><span class="p">,</span><span class="w"> </span><span class="p">.</span><span class="n">false</span><span class="p">.)</span><span class="w"></span>
+<span class="w">            </span><span class="n">current_value</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">current_pair</span><span class="w"></span>
+<span class="w">            </span><span class="n">current_state</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">STATE_INITIAL</span><span class="w"></span>
+<span class="w">            </span><span class="n">expecting_element</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">.</span><span class="n">false</span><span class="p">.</span><span class="w"></span>
+
+<span class="w">        </span><span class="k">case</span><span class="w"> </span><span class="p">(</span><span class="n">STATE_OBJECT_NEXT</span><span class="p">)</span><span class="w"></span>
+<span class="w">            </span><span class="c">! After parsing object value, add the pair to parent and check for comma or end</span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nb">associated</span><span class="p">(</span><span class="n">current_pair</span><span class="p">))</span><span class="w"> </span><span class="k">then</span>
+<span class="k">                call </span><span class="n">json</span><span class="p">%</span><span class="n">add</span><span class="p">(</span><span class="n">current_value</span><span class="p">,</span><span class="w"> </span><span class="n">current_pair</span><span class="p">)</span><span class="w"></span>
+<span class="w">                </span><span class="k">nullify</span><span class="p">(</span><span class="n">current_pair</span><span class="p">)</span><span class="w"></span>
+<span class="w">            </span><span class="k">end if</span>
+
+<span class="k">            call </span><span class="n">json</span><span class="p">%</span><span class="n">pop_char</span><span class="p">(</span><span class="n">unit</span><span class="p">,</span><span class="w"> </span><span class="n">str</span><span class="o">=</span><span class="n">str</span><span class="p">,</span><span class="w"> </span><span class="n">eof</span><span class="o">=</span><span class="n">eof</span><span class="p">,</span><span class="w"> </span><span class="n">skip_ws</span><span class="o">=</span><span class="p">.</span><span class="n">true</span><span class="p">.,</span><span class="w"> </span><span class="p">&amp;</span><span class="w"></span>
+<span class="w">                               </span><span class="n">skip_comments</span><span class="o">=</span><span class="n">json</span><span class="p">%</span><span class="n">allow_comments</span><span class="p">,</span><span class="w"> </span><span class="n">c</span><span class="o">=</span><span class="n">c</span><span class="p">)</span><span class="w"></span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">eof</span><span class="p">)</span><span class="w"> </span><span class="k">then</span>
+<span class="k">                call </span><span class="n">json</span><span class="p">%</span><span class="n">throw_exception</span><span class="p">(</span><span class="s1">&#39;Error in parse_object: &#39;</span><span class="o">//</span><span class="p">&amp;</span><span class="w"></span>
+<span class="w">                                          </span><span class="s1">&#39;End of file encountered when parsing an object&#39;</span><span class="p">)</span><span class="w"></span>
+<span class="w">                </span><span class="k">exit</span>
+<span class="k">            else if</span><span class="w"> </span><span class="p">(</span><span class="n">c</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">delimiter</span><span class="p">)</span><span class="w"> </span><span class="k">then</span>
+<span class="k">                </span><span class="n">expecting_element</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">.</span><span class="n">true</span><span class="p">.</span><span class="w"></span>
+<span class="w">                </span><span class="n">current_state</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">STATE_OBJECT_START</span><span class="w"></span>
+<span class="w">            </span><span class="k">else if</span><span class="w"> </span><span class="p">(</span><span class="n">c</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">end_object</span><span class="p">)</span><span class="w"> </span><span class="k">then</span>
+<span class="k">                call </span><span class="n">pop_stack</span><span class="p">()</span><span class="w"></span>
+<span class="w">            </span><span class="k">else</span>
+<span class="k">                call </span><span class="n">json</span><span class="p">%</span><span class="n">throw_exception</span><span class="p">(</span><span class="s1">&#39;Error in parse_object: Expecting end of object: &#39;</span><span class="o">//</span><span class="n">c</span><span class="p">)</span><span class="w"></span>
+<span class="w">                </span><span class="k">exit</span>
+<span class="k">            end if</span>
+
+<span class="k">        case</span><span class="w"> </span><span class="p">(</span><span class="n">STATE_ARRAY_START</span><span class="p">)</span><span class="w"></span>
+<span class="w">            </span><span class="c">! Parse array elements</span>
+<span class="w">            </span><span class="k">nullify</span><span class="p">(</span><span class="n">current_pair</span><span class="p">)</span><span class="w"></span>
+<span class="w">            </span><span class="k">call </span><span class="n">json_value_create</span><span class="p">(</span><span class="n">current_pair</span><span class="p">)</span><span class="w"></span>
+
+<span class="w">            </span><span class="c">! Push state to return here after parsing element</span>
+<span class="w">            </span><span class="k">call </span><span class="n">push_stack</span><span class="p">(</span><span class="n">STATE_ARRAY_NEXT</span><span class="p">,</span><span class="w"> </span><span class="n">current_value</span><span class="p">,</span><span class="w"> </span><span class="n">current_pair</span><span class="p">,</span><span class="w"> </span><span class="n">expecting_element</span><span class="p">)</span><span class="w"></span>
+<span class="w">            </span><span class="n">current_value</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">current_pair</span><span class="w"></span>
+<span class="w">            </span><span class="n">current_state</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">STATE_INITIAL</span><span class="w"></span>
+<span class="w">            </span><span class="n">expecting_element</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">.</span><span class="n">false</span><span class="p">.</span><span class="w"></span>
+
+<span class="w">        </span><span class="k">case</span><span class="w"> </span><span class="p">(</span><span class="n">STATE_ARRAY_NEXT</span><span class="p">)</span><span class="w"></span>
+<span class="w">            </span><span class="c">! After parsing array element, add to parent array</span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nb">associated</span><span class="p">(</span><span class="n">current_pair</span><span class="p">))</span><span class="w"> </span><span class="k">then</span><span class="w"></span>
+<span class="w">                </span><span class="c">! current_pair is the element we just parsed, add to parent array</span>
+<span class="w">                </span><span class="k">call </span><span class="n">json</span><span class="p">%</span><span class="n">add</span><span class="p">(</span><span class="n">current_value</span><span class="p">,</span><span class="w"> </span><span class="n">current_pair</span><span class="p">)</span><span class="w"></span>
+<span class="w">                </span><span class="k">nullify</span><span class="p">(</span><span class="n">current_pair</span><span class="p">)</span><span class="w"></span>
+<span class="w">                </span><span class="c">! an element was found after the comma, so it isn&#39;t a</span>
+<span class="w">                </span><span class="c">! trailing comma. [the value restored from the stack is</span>
+<span class="w">                </span><span class="c">! the one from before the element was parsed]</span>
+<span class="w">                </span><span class="n">expecting_element</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">.</span><span class="n">false</span><span class="p">.</span><span class="w"></span>
+<span class="w">            </span><span class="k">end if</span>
+
+<span class="k">            call </span><span class="n">json</span><span class="p">%</span><span class="n">pop_char</span><span class="p">(</span><span class="n">unit</span><span class="p">,</span><span class="w"> </span><span class="n">str</span><span class="o">=</span><span class="n">str</span><span class="p">,</span><span class="w"> </span><span class="n">eof</span><span class="o">=</span><span class="n">eof</span><span class="p">,</span><span class="w"> </span><span class="n">skip_ws</span><span class="o">=</span><span class="p">.</span><span class="n">true</span><span class="p">.,</span><span class="w"> </span><span class="p">&amp;</span><span class="w"></span>
+<span class="w">                               </span><span class="n">skip_comments</span><span class="o">=</span><span class="n">json</span><span class="p">%</span><span class="n">allow_comments</span><span class="p">,</span><span class="w"> </span><span class="n">c</span><span class="o">=</span><span class="n">c</span><span class="p">)</span><span class="w"></span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">eof</span><span class="p">)</span><span class="w"> </span><span class="k">then</span>
+<span class="k">                call </span><span class="n">json</span><span class="p">%</span><span class="n">throw_exception</span><span class="p">(</span><span class="s1">&#39;Error in parse_array: &#39;</span><span class="o">//</span><span class="p">&amp;</span><span class="w"></span>
+<span class="w">                                          </span><span class="s1">&#39;End of file encountered when parsing an array.&#39;</span><span class="p">)</span><span class="w"></span>
+<span class="w">                </span><span class="k">exit</span>
+<span class="k">            else if</span><span class="w"> </span><span class="p">(</span><span class="n">c</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">delimiter</span><span class="p">)</span><span class="w"> </span><span class="k">then</span>
+<span class="k">                </span><span class="n">expecting_element</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">.</span><span class="n">true</span><span class="p">.</span><span class="w"></span>
+<span class="w">                </span><span class="n">current_state</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">STATE_ARRAY_START</span><span class="w"></span>
+<span class="w">            </span><span class="k">else if</span><span class="w"> </span><span class="p">(</span><span class="n">c</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">end_array</span><span class="p">)</span><span class="w"> </span><span class="k">then</span>
+<span class="k">                if</span><span class="w"> </span><span class="p">(</span><span class="n">expecting_element</span><span class="w"> </span><span class="p">.</span><span class="nb">and</span><span class="p">.</span><span class="w"> </span><span class="p">.</span><span class="nb">not</span><span class="p">.</span><span class="w"> </span><span class="n">json</span><span class="p">%</span><span class="n">allow_trailing_comma</span><span class="p">)</span><span class="w"> </span><span class="k">then</span>
+<span class="k">                    call </span><span class="n">json</span><span class="p">%</span><span class="n">throw_exception</span><span class="p">(</span><span class="s1">&#39;Error in parse_array: &#39;</span><span class="o">//</span><span class="p">&amp;</span><span class="w"></span>
+<span class="w">                                              </span><span class="s1">&#39;Dangling comma when parsing an array.&#39;</span><span class="p">)</span><span class="w"></span>
+<span class="w">                </span><span class="k">end if</span>
+<span class="k">                call </span><span class="n">pop_stack</span><span class="p">()</span><span class="w"></span>
+<span class="w">            </span><span class="k">else</span>
+<span class="k">                call </span><span class="n">json</span><span class="p">%</span><span class="n">throw_exception</span><span class="p">(</span><span class="s1">&#39;Error in parse_array: &#39;</span><span class="o">//</span><span class="p">&amp;</span><span class="w"></span>
+<span class="w">                                          </span><span class="s1">&#39;Unexpected character encountered when parsing array.&#39;</span><span class="p">)</span><span class="w"></span>
+<span class="w">                </span><span class="k">exit</span>
+<span class="k">            end if</span>
+
+<span class="k">        case </span><span class="n">default</span><span class="w"></span>
+<span class="w">            </span><span class="k">call </span><span class="n">json</span><span class="p">%</span><span class="n">throw_exception</span><span class="p">(</span><span class="s1">&#39;Error: Invalid parser state&#39;</span><span class="p">)</span><span class="w"></span>
+<span class="w">            </span><span class="k">exit</span>
+<span class="k">        end select</span>
+
+<span class="k">    end do</span><span class="w"></span>
+
+<span class="w">    </span><span class="c">! If there was an error, destroy any values that were</span>
+<span class="w">    </span><span class="c">! created but not yet added to the structure:</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">json</span><span class="p">%</span><span class="n">exception_thrown</span><span class="p">)</span><span class="w"> </span><span class="k">call </span><span class="n">destroy_orphans</span><span class="p">()</span><span class="w"></span>
+
+<span class="w">    </span><span class="c">! Cleanup</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nb">allocated</span><span class="p">(</span><span class="n">stack</span><span class="p">))</span><span class="w"> </span><span class="k">deallocate</span><span class="p">(</span><span class="n">stack</span><span class="p">)</span><span class="w"></span>
+
+<span class="w">    </span><span class="k">contains</span>
+
+<span class="k">        subroutine </span><span class="n">push_stack</span><span class="p">(</span><span class="n">return_state</span><span class="p">,</span><span class="w"> </span><span class="n">context</span><span class="p">,</span><span class="w"> </span><span class="n">pair</span><span class="p">,</span><span class="w"> </span><span class="n">expect_elem</span><span class="p">)</span><span class="w"></span>
+<span class="w">            </span><span class="c">!! Push current context onto stack</span>
+<span class="w">            </span><span class="kt">integer</span><span class="p">(</span><span class="n">IK</span><span class="p">),</span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">return_state</span><span class="w"></span>
+<span class="w">            </span><span class="k">type</span><span class="p">(</span><span class="n">json_value</span><span class="p">),</span><span class="k">pointer</span><span class="p">,</span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">context</span><span class="w"></span>
+<span class="w">            </span><span class="k">type</span><span class="p">(</span><span class="n">json_value</span><span class="p">),</span><span class="k">pointer</span><span class="p">,</span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">pair</span><span class="w"></span>
+<span class="w">            </span><span class="kt">logical</span><span class="p">(</span><span class="n">LK</span><span class="p">),</span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">expect_elem</span><span class="w"></span>
+
+<span class="w">            </span><span class="k">type</span><span class="p">(</span><span class="n">parse_stack_entry</span><span class="p">),</span><span class="k">dimension</span><span class="p">(:),</span><span class="k">allocatable</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">new_stack</span><span class="w"></span>
+
+<span class="w">            </span><span class="c">! Check stack depth limit</span>
+<span class="w">            </span><span class="c">! [note: `stack_top` is not incremented in this case,</span>
+<span class="w">            </span><span class="c">!  so that all the entries up to `stack_top` are valid]</span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">stack_top</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="n">json</span><span class="p">%</span><span class="n">parser_max_stack_size</span><span class="p">)</span><span class="w"> </span><span class="k">then</span>
+<span class="k">                call </span><span class="n">json</span><span class="p">%</span><span class="n">throw_exception</span><span class="p">(</span><span class="s1">&#39;Error: Maximum parse depth exceeded&#39;</span><span class="p">)</span><span class="w"></span>
+<span class="w">                </span><span class="k">return</span>
+<span class="k">            end if</span>
+
+<span class="k">            </span><span class="n">stack_top</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">stack_top</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="w"></span>
+
+<span class="w">            </span><span class="c">! Grow stack if needed</span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">stack_top</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">stack_capacity</span><span class="p">)</span><span class="w"> </span><span class="k">then</span>
+<span class="k">                allocate</span><span class="p">(</span><span class="n">new_stack</span><span class="p">(</span><span class="n">stack_capacity</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">2</span><span class="p">))</span><span class="w"></span>
+<span class="w">                </span><span class="n">new_stack</span><span class="p">(</span><span class="mi">1</span><span class="p">:</span><span class="n">stack_capacity</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">stack</span><span class="p">(</span><span class="mi">1</span><span class="p">:</span><span class="n">stack_capacity</span><span class="p">)</span><span class="w"></span>
+<span class="w">                </span><span class="k">call </span><span class="nb">move_alloc</span><span class="p">(</span><span class="n">new_stack</span><span class="p">,</span><span class="w"> </span><span class="n">stack</span><span class="p">)</span><span class="w"></span>
+<span class="w">                </span><span class="n">stack_capacity</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">stack_capacity</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">2</span><span class="w"></span>
+<span class="w">            </span><span class="k">end if</span><span class="w"></span>
+
+<span class="w">            </span><span class="c">! Save context</span>
+<span class="w">            </span><span class="n">stack</span><span class="p">(</span><span class="n">stack_top</span><span class="p">)%</span><span class="n">state</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">return_state</span><span class="w"></span>
+<span class="w">            </span><span class="n">stack</span><span class="p">(</span><span class="n">stack_top</span><span class="p">)%</span><span class="n">context</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">context</span><span class="w"></span>
+<span class="w">            </span><span class="n">stack</span><span class="p">(</span><span class="n">stack_top</span><span class="p">)%</span><span class="n">current_pair</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">pair</span><span class="w"></span>
+<span class="w">            </span><span class="n">stack</span><span class="p">(</span><span class="n">stack_top</span><span class="p">)%</span><span class="n">expecting_element</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">expect_elem</span><span class="w"></span>
+
+<span class="w">        </span><span class="k">end subroutine </span><span class="n">push_stack</span><span class="w"></span>
+
+<span class="w">        </span><span class="k">subroutine </span><span class="n">pop_stack</span><span class="p">()</span><span class="w"></span>
+<span class="w">            </span><span class="c">!! Pop context from stack</span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">stack_top</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">then</span><span class="w"></span>
+<span class="w">                </span><span class="c">! Finished parsing</span>
+<span class="w">                </span><span class="n">done</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">.</span><span class="n">true</span><span class="p">.</span><span class="w"></span>
+<span class="w">                </span><span class="n">current_state</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">STATE_DONE</span><span class="w"></span>
+<span class="w">            </span><span class="k">else</span><span class="w"></span>
+<span class="w">                </span><span class="c">! Restore context</span>
+<span class="w">                </span><span class="n">current_state</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">stack</span><span class="p">(</span><span class="n">stack_top</span><span class="p">)%</span><span class="n">state</span><span class="w"></span>
+<span class="w">                </span><span class="n">current_value</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">stack</span><span class="p">(</span><span class="n">stack_top</span><span class="p">)%</span><span class="n">context</span><span class="w"></span>
+<span class="w">                </span><span class="n">current_pair</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">stack</span><span class="p">(</span><span class="n">stack_top</span><span class="p">)%</span><span class="n">current_pair</span><span class="w"></span>
+<span class="w">                </span><span class="n">expecting_element</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">stack</span><span class="p">(</span><span class="n">stack_top</span><span class="p">)%</span><span class="n">expecting_element</span><span class="w"></span>
+<span class="w">                </span><span class="n">stack_top</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">stack_top</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="w"></span>
+<span class="w">            </span><span class="k">end if</span>
+<span class="k">        end subroutine </span><span class="n">pop_stack</span><span class="w"></span>
+
+<span class="w">        </span><span class="k">subroutine </span><span class="n">destroy_orphans</span><span class="p">()</span><span class="w"></span>
+<span class="w">            </span><span class="c">!! Destroy the values that were created while parsing, but</span>
+<span class="w">            </span><span class="c">!! not yet added to their parent when an error occurred.</span>
+<span class="w">            </span><span class="c">!!</span>
+<span class="w">            </span><span class="c">!! These are the pairs (object members or array elements) on the</span>
+<span class="w">            </span><span class="c">!! stack, as well as `current_value` and `current_pair`. A value</span>
+<span class="w">            </span><span class="c">!! that has been added to the structure has a parent, and is</span>
+<span class="w">            </span><span class="c">!! destroyed along with the root `value` by the caller.</span>
+<span class="w">            </span><span class="c">!! Each orphan is only destroyed once, and since they have no</span>
+<span class="w">            </span><span class="c">!! parent, none of them is a descendant of another one.</span>
+
+<span class="w">            </span><span class="k">type</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">json_value_ptr</span><span class="w"></span>
+<span class="w">                </span><span class="k">type</span><span class="p">(</span><span class="n">json_value</span><span class="p">),</span><span class="k">pointer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">p</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="nb">null</span><span class="p">()</span><span class="w"></span>
+<span class="w">            </span><span class="k">end type </span><span class="n">json_value_ptr</span><span class="w"></span>
+
+<span class="w">            </span><span class="k">type</span><span class="p">(</span><span class="n">json_value_ptr</span><span class="p">),</span><span class="k">dimension</span><span class="p">(:),</span><span class="k">allocatable</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">candidates</span><span class="w"></span>
+<span class="w">            </span><span class="k">type</span><span class="p">(</span><span class="n">json_value_ptr</span><span class="p">),</span><span class="k">dimension</span><span class="p">(:),</span><span class="k">allocatable</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">orphans</span><span class="w"></span>
+<span class="w">            </span><span class="kt">integer</span><span class="p">(</span><span class="n">IK</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">j</span><span class="w">  </span><span class="c">!! counters</span>
+<span class="w">            </span><span class="kt">integer</span><span class="p">(</span><span class="n">IK</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">n</span><span class="w">     </span><span class="c">!! number of orphans found</span>
+<span class="w">            </span><span class="kt">logical</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">is_orphan</span><span class="w"></span>
+
+<span class="w">            </span><span class="k">allocate</span><span class="p">(</span><span class="n">candidates</span><span class="p">(</span><span class="n">stack_top</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">2_IK</span><span class="p">))</span><span class="w"></span>
+<span class="w">            </span><span class="k">allocate</span><span class="p">(</span><span class="n">orphans</span><span class="p">(</span><span class="n">stack_top</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">2_IK</span><span class="p">))</span><span class="w"></span>
+<span class="w">            </span><span class="n">candidates</span><span class="p">(</span><span class="mi">1</span><span class="p">)%</span><span class="n">p</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">current_value</span><span class="w"></span>
+<span class="w">            </span><span class="n">candidates</span><span class="p">(</span><span class="mi">2</span><span class="p">)%</span><span class="n">p</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">current_pair</span><span class="w"></span>
+<span class="w">            </span><span class="k">do </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1_IK</span><span class="p">,</span><span class="w"> </span><span class="n">stack_top</span><span class="w"></span>
+<span class="w">                </span><span class="n">candidates</span><span class="p">(</span><span class="n">i</span><span class="o">+</span><span class="mi">2_IK</span><span class="p">)%</span><span class="n">p</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">stack</span><span class="p">(</span><span class="n">i</span><span class="p">)%</span><span class="n">current_pair</span><span class="w"></span>
+<span class="w">            </span><span class="k">end do</span><span class="w"></span>
+
+<span class="w">            </span><span class="c">! first find them all (before destroying anything):</span>
+<span class="w">            </span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0_IK</span><span class="w"></span>
+<span class="w">            </span><span class="k">do </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1_IK</span><span class="p">,</span><span class="w"> </span><span class="n">size</span><span class="p">(</span><span class="n">candidates</span><span class="p">,</span><span class="w"> </span><span class="nb">kind</span><span class="o">=</span><span class="n">IK</span><span class="p">)</span><span class="w"></span>
+<span class="w">                </span><span class="n">is_orphan</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">associated</span><span class="p">(</span><span class="n">candidates</span><span class="p">(</span><span class="n">i</span><span class="p">)%</span><span class="n">p</span><span class="p">)</span><span class="w"></span>
+<span class="w">                </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">is_orphan</span><span class="p">)</span><span class="w"> </span><span class="n">is_orphan</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">.</span><span class="nb">not</span><span class="p">.</span><span class="w"> </span><span class="nb">associated</span><span class="p">(</span><span class="n">candidates</span><span class="p">(</span><span class="n">i</span><span class="p">)%</span><span class="n">p</span><span class="p">,</span><span class="w"> </span><span class="k">value</span><span class="p">)</span><span class="w"> </span><span class="c">! root is destroyed by the caller</span>
+<span class="w">                </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">is_orphan</span><span class="p">)</span><span class="w"> </span><span class="n">is_orphan</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">.</span><span class="nb">not</span><span class="p">.</span><span class="w"> </span><span class="nb">associated</span><span class="p">(</span><span class="n">candidates</span><span class="p">(</span><span class="n">i</span><span class="p">)%</span><span class="n">p</span><span class="p">%</span><span class="n">parent</span><span class="p">)</span><span class="w"> </span><span class="c">! part of the structure</span>
+<span class="w">                </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">is_orphan</span><span class="p">)</span><span class="w"> </span><span class="k">then</span>
+<span class="k">                    do </span><span class="n">j</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1_IK</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="w"></span>
+<span class="w">                        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nb">associated</span><span class="p">(</span><span class="n">candidates</span><span class="p">(</span><span class="n">i</span><span class="p">)%</span><span class="n">p</span><span class="p">,</span><span class="w"> </span><span class="n">orphans</span><span class="p">(</span><span class="n">j</span><span class="p">)%</span><span class="n">p</span><span class="p">))</span><span class="w"> </span><span class="k">then</span><span class="w"> </span><span class="c">! already in the list</span>
+<span class="w">                            </span><span class="n">is_orphan</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">.</span><span class="n">false</span><span class="p">.</span><span class="w"></span>
+<span class="w">                            </span><span class="k">exit</span>
+<span class="k">                        end if</span>
+<span class="k">                    end do</span>
+<span class="k">                end if</span>
+<span class="k">                if</span><span class="w"> </span><span class="p">(</span><span class="n">is_orphan</span><span class="p">)</span><span class="w"> </span><span class="k">then</span>
+<span class="k">                    </span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1_IK</span><span class="w"></span>
+<span class="w">                    </span><span class="n">orphans</span><span class="p">(</span><span class="n">n</span><span class="p">)%</span><span class="n">p</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">candidates</span><span class="p">(</span><span class="n">i</span><span class="p">)%</span><span class="n">p</span><span class="w"></span>
+<span class="w">                </span><span class="k">end if</span>
+<span class="k">            end do</span><span class="w"></span>
+
+<span class="w">            </span><span class="c">! now destroy them:</span>
+<span class="w">            </span><span class="k">do </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1_IK</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="w"></span>
+<span class="w">                </span><span class="k">call </span><span class="n">json</span><span class="p">%</span><span class="n">destroy</span><span class="p">(</span><span class="n">orphans</span><span class="p">(</span><span class="n">i</span><span class="p">)%</span><span class="n">p</span><span class="p">,</span><span class="w"> </span><span class="n">destroy_next</span><span class="o">=</span><span class="p">.</span><span class="n">false</span><span class="p">.)</span><span class="w"></span>
+<span class="w">            </span><span class="k">end do</span>
+
+<span class="k">            nullify</span><span class="p">(</span><span class="n">current_value</span><span class="p">)</span><span class="w"></span>
+<span class="w">            </span><span class="k">nullify</span><span class="p">(</span><span class="n">current_pair</span><span class="p">)</span><span class="w"></span>
+<span class="w">            </span><span class="k">do </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1_IK</span><span class="p">,</span><span class="w"> </span><span class="n">stack_top</span><span class="w"></span>
+<span class="w">                </span><span class="k">nullify</span><span class="p">(</span><span class="n">stack</span><span class="p">(</span><span class="n">i</span><span class="p">)%</span><span class="n">current_pair</span><span class="p">)</span><span class="w"></span>
+<span class="w">            </span><span class="k">end do</span>
+
+<span class="k">        end subroutine </span><span class="n">destroy_orphans</span><span class="w"></span>
+
+<span class="w">    </span><span class="k">end subroutine </span><span class="n">parse_value_nonrecursive</span><span class="w"></span>
+</pre></div>
+
+    </section>
+    <br>
+    
+    </div>
+  </div>
+
+      <hr>
+    </div> <!-- /container -->
+    <footer>
+      <div class="container">
+        <div class="row justify-content-between">
+          <div class="col">
+            <p>
+              JSON-Fortran
+ was developed by Jacob Williams<br>              &copy; 2026 
+</p>
+          </div>
+          <div class="col">
+            <p class="text-end">
+              Documentation generated by
+              <a href="https://github.com/Fortran-FOSS-Programmers/ford">FORD</a>
+ on 2026-12-15 02:01 +0000             </p>
+          </div>
+        </div>
+        <br>
+      </div> <!-- /container -->
+    </footer>
+  </body>
+</html>

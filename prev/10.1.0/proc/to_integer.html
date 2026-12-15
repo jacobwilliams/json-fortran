@@ -1,0 +1,671 @@
+<!-- -*- mode: jinja2 -*- -->
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+      <meta name="description" content="JSON-Fortran – A Modern Fortran JSON API">
+    <meta name="author" content="Jacob Williams" >
+    <link rel="icon" href="../favicon.png">
+
+    <title>to_integer &ndash; JSON-Fortran</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+          integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+            integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    <!-- Font Awesome -->
+    <link href="../css/fontawesome.min.css" rel="stylesheet">
+    <link href="../css/brands.min.css" rel="stylesheet">
+    <link href="../css/regular.min.css" rel="stylesheet">
+    <link href="../css/solid.min.css" rel="stylesheet">
+    <link href="../css/v4-font-face.min.css" rel="stylesheet">
+    <link href="../css/v4-shims.min.css" rel="stylesheet">
+    <!-- MathJax -->
+    <script type="text/x-mathjax-config">
+      MathJax.Hub.Config({
+        TeX: { equationNumbers: { autoNumber: "AMS" } }
+      });
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@2.7.9/MathJax.js?config=TeX-AMS-MML_HTMLorMML" async
+            integrity="sha256-DViIOMYdwlM/axqoGDPeUyf0urLoHMN4QACBKyB58Uw=" crossorigin="anonymous"></script>
+    <!-- Other scripts and stylesheets -->
+    <link href="../css/local.css" rel="stylesheet">
+    <link href="../css/pygments.css" rel="stylesheet">
+    <script src="../js/svg-pan-zoom.min.js"></script>
+  </head>
+
+  <body>
+
+    <!-- Fixed navbar -->
+    <div class="container-fluid mb-sm-4 mb-xl-2">
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+        <div class="container">
+          <a class="navbar-brand" href="../index.html">JSON-Fortran <small>10.1.0</small></a>
+          <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbar"
+                  aria-expanded="false" aria-controls="navbar" aria-label="Toggle navigation">
+                  <span class="navbar-toggler-icon">
+          </button>
+
+          <div id="navbar" class="navbar-collapse collapse">
+            <ul class="navbar-nav">
+                <li class="nav-item"><a class="nav-link" href="../page/index.html">Other Docs</a></li>
+                  <li class="nav-item">
+                    <a class="nav-link" href="../lists/files.html">Source Files</a>
+                  </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/modules.html">Modules</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/procedures.html">Procedures</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/absint.html">Abstract Interfaces</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/types.html">Derived Types</a>
+                </li>
+            </ul>
+              <div class="d-flex align-items-end flex-grow-1">
+                <form action="../search.html" role="search" class="ms-auto">
+                  <input type="text" class="form-control" aria-label="Search" placeholder="Search" name="q" id="tipue_search_input" autocomplete="off" required>
+                </form>
+              </div>
+          </div><!--/.nav-collapse -->
+        </div>
+      </nav>
+    </div>
+
+    <div class="container">
+  <div class="row">
+    <h1>to_integer
+      <small>Subroutine</small>
+      
+    </h1>
+      <div class="container p-2 mb-4 bg-light border rounded-3">
+    <div class="row align-items-center justify-content-between" id="info-bar">
+      <div class="col">
+        <ul class="list-inline" style="margin-bottom:0px;display:inline">
+            <li class="list-inline-item" id="meta-author"><i class="fa fa-pencil"></i> Jacob Williams</li>
+
+            <li class="list-inline-item" id="statements"><i class="fa fa-list-ol"></i>
+              <a data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-html="true"
+                 title=" 0.2% of total for procedures.">16 statements</a>
+            </li>
+
+            <li class="list-inline-item" id="source-file">
+              <i class="fa fa-code"></i>
+              <a href="../src/json_value_module.F90"> Source File</a>
+            </li>
+        </ul>
+      </div>
+      <div class="col">
+        <nav aria-label="breadcrumb">
+          <ol class="breadcrumb justify-content-end mb-0">
+                <li class="breadcrumb-item"><a href='../sourcefile/json_value_module.f90.html'>json_value_module.F90</a></li>
+                <li class="breadcrumb-item"><a href='../module/json_value_module.html'>json_value_module</a></li>
+            <li class="breadcrumb-item active" aria-current="page">to_integer</li>
+          </ol>
+        </nav>
+      </div>
+    </div>
+  </div>
+  <script>
+    // Enable Bootstrap tooltips
+    (function () {
+      const tooltipTriggerList = document.querySelectorAll('[data-bs-toggle="tooltip"]')
+      const tooltipList = [...tooltipTriggerList].map(tooltipTriggerEl => new bootstrap.Tooltip(tooltipTriggerEl))
+    })();
+  </script>
+
+  </div>
+  
+  <div class="row">
+    <div class="col-md-3 hidden-xs hidden-sm visible-md visible-lg">
+      <div id="sidebar">
+      <h3>Contents</h3>
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+    <div class="card card-primary">
+      <div class="card-header text-left"><h3 class="card-title">Source Code</h3></div>
+      <div class="list-group">
+        <a class="list-group-item" href="../proc/to_integer.html#src">to_integer</a>
+      </div>
+    </div>
+
+
+  </div>
+
+    </div>
+    
+    <div class="col-md-9" id='text'>
+    <h2>private  subroutine to_integer(json, p, val, name)  
+</h2>
+    
+
+    <p>Change the <a href="../type/json_value.html">json_value</a> variable to an integer.</p>
+
+    <h3>Type Bound</h3>
+    <p><a href='../type/json_core.html'>json_core</a></p>
+
+    <h3>Arguments</h3>
+        <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-json~207"></span>
+              class(<a href='../type/json_core.html'>json_core</a>),
+            </td>
+<td>intent(inout)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>json</strong></td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-p~155"></span>
+              type(<a href='../type/json_value.html'>json_value</a>),
+            </td>
+<td></td>
+              <td></td>            <td>
+              pointer
+            </td>
+            <td>::</td>
+            <td><strong>p</strong></td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-val~82"></span>
+              integer(kind=IK),
+            </td>
+<td>intent(in),</td>
+              <td>optional</td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>val</strong></td>
+            <td>
+                <p>if the value is also to be set
+(if not present, then 0 is used).</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-name~83"></span>
+              character(kind=CK, len=*),
+            </td>
+<td>intent(in),</td>
+              <td>optional</td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>name</strong></td>
+            <td>
+                <p>if the name is also to be changed.</p>
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+    <br>
+    <div class="card">
+      <div class="card-header">
+  <h3 class="card-title">Calls</h3>
+      </div>
+      <div class="card-body">
+  <div class="depgraph"><?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 14.1.2 (20260126.1125)
+ -->
+<!-- Title: proc~~to_integer~~CallsGraph Pages: 1 -->
+<svg id="procto_integerCallsGraph" width="276pt" height="32pt"
+ viewBox="0.00 0.00 276.00 32.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="proc~~to_integer~~CallsGraph" class="graph" transform="scale(1 1) rotate(0) translate(4 28.27)">
+<title>proc~~to_integer~~CallsGraph</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-28.27 272.29,-28.27 272.29,4 -4,4"/>
+<!-- proc~to_integer -->
+<g id="proc~~to_integer~~CallsGraph_node1" class="node">
+<title>proc~to_integer</title>
+<polygon fill="none" stroke="black" points="125.52,-24.27 0,-24.27 0,0 125.52,0 125.52,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="62.76" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50">json_core%to_integer</text>
+</g>
+<!-- proc~destroy_json_data -->
+<g id="proc~~to_integer~~CallsGraph_node2" class="node">
+<title>proc~destroy_json_data</title>
+<g id="a_proc~~to_integer~~CallsGraph_node2"><a xlink:href="../proc/destroy_json_data.html" xlink:title="destroy_json_data">
+<polygon fill="#d9534f" stroke="#d9534f" points="268.29,-24.27 161.52,-24.27 161.52,0 268.29,0 268.29,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="214.9" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">destroy_json_data</text>
+</a>
+</g>
+</g>
+<!-- proc~to_integer&#45;&gt;proc~destroy_json_data -->
+<g id="proc~~to_integer~~CallsGraph_edge1" class="edge">
+<title>proc~to_integer&#45;&gt;proc~destroy_json_data</title>
+<path fill="none" stroke="#ff0000" d="M125.7,-12.13C133.62,-12.13 141.75,-12.13 149.7,-12.13"/>
+<polygon fill="#ff0000" stroke="#ff0000" points="149.69,-15.64 159.69,-12.14 149.69,-8.64 149.69,-15.64"/>
+</g>
+</g>
+</svg>
+</div>          <div>
+            <a type="button" class="graph-help" data-bs-toggle="modal" href="#CallsGraph-help-text">Help</a>
+          </div>
+          <div class="modal fade" id="CallsGraph-help-text" tabindex="-1" role="dialog">
+            <div class="modal-dialog modal-lg" role="document">
+              <div class="modal-content">
+                <div class="modal-header">
+                  <h4 class="modal-title" id="-graph-help-label">Graph Key</h4>
+                  <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+<p>Nodes of different colours represent the following: </p>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 14.1.2 (20260126.1125)
+ -->
+<!-- Title: Graph Key Pages: 1 -->
+<svg width="641pt" height="28pt"
+ viewBox="0.00 0.00 641.00 28.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(0.873868 0.873868) rotate(0) translate(4 28.27)">
+<title>Graph Key</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-28.27 729.52,-28.27 729.52,4 -4,4"/>
+<!-- Subroutine -->
+<g id="node1" class="node">
+<title>Subroutine</title>
+<polygon fill="#d9534f" stroke="#d9534f" points="69.27,-24.27 0,-24.27 0,0 69.27,0 69.27,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="34.63" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Subroutine</text>
+</g>
+<!-- Function -->
+<g id="node2" class="node">
+<title>Function</title>
+<polygon fill="#d94e8f" stroke="#d94e8f" points="143.89,-24.27 87.38,-24.27 87.38,0 143.89,0 143.89,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="115.63" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Function</text>
+</g>
+<!-- Interface -->
+<g id="node3" class="node">
+<title>Interface</title>
+<polygon fill="#a7506f" stroke="#a7506f" points="221.39,-24.27 161.88,-24.27 161.88,0 221.39,0 221.39,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="191.63" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Interface</text>
+</g>
+<!-- Type Bound Procedure -->
+<g id="node4" class="node">
+<title>Type Bound Procedure</title>
+<polygon fill="#a7506f" stroke="#a7506f" points="368.27,-24.27 239,-24.27 239,0 368.27,0 368.27,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="303.63" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Type Bound Procedure</text>
+</g>
+<!-- Unknown Procedure Type -->
+<g id="node5" class="node">
+<title>Unknown Procedure Type</title>
+<polygon fill="#777777" stroke="#777777" points="529.39,-24.27 385.88,-24.27 385.88,0 529.39,0 529.39,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="457.63" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Unknown Procedure Type</text>
+</g>
+<!-- Program -->
+<g id="node6" class="node">
+<title>Program</title>
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="603.89,-24.27 547.38,-24.27 547.38,0 603.89,0 603.89,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="575.63" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Program</text>
+</g>
+<!-- This Page&#39;s Entity -->
+<g id="node7" class="node">
+<title>This Page&#39;s Entity</title>
+<polygon fill="none" stroke="black" points="725.52,-24.27 621.75,-24.27 621.75,0 725.52,0 725.52,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="673.63" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50">This Page&#39;s Entity</text>
+</g>
+</g>
+</svg>
+
+<p>Solid arrows point from a procedure to one which it calls. Dashed 
+arrows point from an interface to procedures which implement that interface.
+This could include the module procedures in a generic interface or the
+implementation in a submodule of an interface in a parent module.
+</p>
+ Where possible, edges connecting nodes are
+given different colours to make them easier to distinguish in
+large graphs.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-header">
+  <h3 class="card-title">Called by</h3>
+      </div>
+      <div class="card-body">
+  <div class="depgraph"><?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 14.1.2 (20260126.1125)
+ -->
+<!-- Title: proc~~to_integer~~CalledByGraph Pages: 1 -->
+<svg id="procto_integerCalledByGraph" width="641pt" height="155pt"
+ viewBox="0.00 0.00 641.00 155.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="proc~~to_integer~~CalledByGraph" class="graph" transform="scale(0.771982 0.771982) rotate(0) translate(4 196.27)">
+<title>proc~~to_integer~~CalledByGraph</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-196.27 826.33,-196.27 826.33,4 -4,4"/>
+<!-- proc~to_integer -->
+<g id="proc~~to_integer~~CalledByGraph_node1" class="node">
+<title>proc~to_integer</title>
+<polygon fill="none" stroke="black" points="822.33,-150.27 696.81,-150.27 696.81,-126 822.33,-126 822.33,-150.27"/>
+<text xml:space="preserve" text-anchor="middle" x="759.57" y="-134.53" font-family="Helvetica,sans-Serif" font-size="10.50">json_core%to_integer</text>
+</g>
+<!-- proc~json_update_integer -->
+<g id="proc~~to_integer~~CalledByGraph_node2" class="node">
+<title>proc~json_update_integer</title>
+<g id="a_proc~~to_integer~~CalledByGraph_node2"><a xlink:href="../proc/json_update_integer.html" xlink:title="json_core%json_update_integer">
+<polygon fill="#d9534f" stroke="#d9534f" points="629.68,-192.27 450.16,-192.27 450.16,-168 629.68,-168 629.68,-192.27"/>
+<text xml:space="preserve" text-anchor="middle" x="539.92" y="-176.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">json_core%json_update_integer</text>
+</a>
+</g>
+</g>
+<!-- proc~json_update_integer&#45;&gt;proc~to_integer -->
+<g id="proc~~to_integer~~CalledByGraph_edge1" class="edge">
+<title>proc~json_update_integer&#45;&gt;proc~to_integer</title>
+<path fill="none" stroke="#ff0000" d="M615.51,-167.52C630.53,-164.86 646.19,-161.98 660.81,-159.13 670.47,-157.25 680.64,-155.17 690.62,-153.08"/>
+<polygon fill="#ff0000" stroke="#ff0000" points="691.24,-156.53 700.3,-151.03 689.79,-149.68 691.24,-156.53"/>
+</g>
+<!-- proc~json_value_create_integer -->
+<g id="proc~~to_integer~~CalledByGraph_node3" class="node">
+<title>proc~json_value_create_integer</title>
+<g id="a_proc~~to_integer~~CalledByGraph_node3"><a xlink:href="../proc/json_value_create_integer.html" xlink:title="json_core%json_value_create_integer">
+<polygon fill="#d9534f" stroke="#d9534f" points="645.06,-150.27 434.79,-150.27 434.79,-126 645.06,-126 645.06,-150.27"/>
+<text xml:space="preserve" text-anchor="middle" x="539.92" y="-134.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">json_core%json_value_create_integer</text>
+</a>
+</g>
+</g>
+<!-- proc~json_value_create_integer&#45;&gt;proc~to_integer -->
+<g id="proc~~to_integer~~CalledByGraph_edge2" class="edge">
+<title>proc~json_value_create_integer&#45;&gt;proc~to_integer</title>
+<path fill="none" stroke="#ff0000" d="M645.29,-138.13C658.65,-138.13 672.1,-138.13 684.84,-138.13"/>
+<polygon fill="#ff0000" stroke="#ff0000" points="684.8,-141.64 694.8,-138.14 684.8,-134.64 684.8,-141.64"/>
+</g>
+<!-- proc~parse_number -->
+<g id="proc~~to_integer~~CalledByGraph_node4" class="node">
+<title>proc~parse_number</title>
+<g id="a_proc~~to_integer~~CalledByGraph_node4"><a xlink:href="../proc/parse_number.html" xlink:title="json_core%parse_number">
+<polygon fill="#d9534f" stroke="#d9534f" points="614.31,-66.27 465.54,-66.27 465.54,-42 614.31,-42 614.31,-66.27"/>
+<text xml:space="preserve" text-anchor="middle" x="539.92" y="-50.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">json_core%parse_number</text>
+</a>
+</g>
+</g>
+<!-- proc~parse_number&#45;&gt;proc~to_integer -->
+<g id="proc~~to_integer~~CalledByGraph_edge3" class="edge">
+<title>proc~parse_number&#45;&gt;proc~to_integer</title>
+<path fill="none" stroke="#ff0000" d="M614.79,-62.31C630.31,-65.34 646.35,-69.48 660.81,-75.14 687.87,-85.72 715.4,-104.32 734.32,-118.57"/>
+<polygon fill="#ff0000" stroke="#ff0000" points="732.13,-121.3 742.18,-124.64 736.41,-115.76 732.13,-121.3"/>
+</g>
+<!-- none~create_integer -->
+<g id="proc~~to_integer~~CalledByGraph_node5" class="node">
+<title>none~create_integer</title>
+<g id="a_proc~~to_integer~~CalledByGraph_node5"><a xlink:href="../type/json_core.html#boundprocedure-create_integer" xlink:title="json_core%create_integer">
+<polygon fill="#a7506f" stroke="#a7506f" points="382.29,-108.27 233.52,-108.27 233.52,-84 382.29,-84 382.29,-108.27"/>
+<text xml:space="preserve" text-anchor="middle" x="307.9" y="-92.54" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">json_core%create_integer</text>
+</a>
+</g>
+</g>
+<!-- none~create_integer&#45;&gt;proc~json_value_create_integer -->
+<g id="proc~~to_integer~~CalledByGraph_edge4" class="edge">
+<title>none~create_integer&#45;&gt;proc~json_value_create_integer</title>
+<path fill="none" stroke="#00ff00" d="M374.1,-108.73C388.87,-111.54 404.49,-114.47 419.04,-117.14 430.66,-119.26 442.92,-121.46 454.98,-123.6"/>
+<polygon fill="#00ff00" stroke="#00ff00" points="454.04,-126.98 464.5,-125.28 455.26,-120.09 454.04,-126.98"/>
+</g>
+<!-- proc~wrap_json_value_create_integer -->
+<g id="proc~~to_integer~~CalledByGraph_node9" class="node">
+<title>proc~wrap_json_value_create_integer</title>
+<g id="a_proc~~to_integer~~CalledByGraph_node9"><a xlink:href="../proc/wrap_json_value_create_integer.html" xlink:title="json_core%wrap_json_value_create_integer">
+<polygon fill="#d9534f" stroke="#d9534f" points="660.81,-108.27 419.04,-108.27 419.04,-84 660.81,-84 660.81,-108.27"/>
+<text xml:space="preserve" text-anchor="middle" x="539.92" y="-92.54" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">json_core%wrap_json_value_create_integer</text>
+</a>
+</g>
+</g>
+<!-- none~create_integer&#45;&gt;proc~wrap_json_value_create_integer -->
+<g id="proc~~to_integer~~CalledByGraph_edge9" class="edge">
+<title>none~create_integer&#45;&gt;proc~wrap_json_value_create_integer</title>
+<path fill="none" stroke="#00ffff" d="M382.63,-89.79C390.58,-89.63 398.84,-89.51 407.21,-89.45"/>
+<polygon fill="#00ffff" stroke="#00ffff" points="407.19,-92.95 417.18,-89.4 407.16,-85.95 407.19,-92.95"/>
+</g>
+<!-- proc~parse_value_nonrecursive -->
+<g id="proc~~to_integer~~CalledByGraph_node6" class="node">
+<title>proc~parse_value_nonrecursive</title>
+<g id="a_proc~~to_integer~~CalledByGraph_node6"><a xlink:href="../proc/parse_value_nonrecursive.html" xlink:title="parse_value_nonrecursive">
+<polygon fill="#d9534f" stroke="#d9534f" points="383.04,-66.27 232.77,-66.27 232.77,-42 383.04,-42 383.04,-66.27"/>
+<text xml:space="preserve" text-anchor="middle" x="307.9" y="-50.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">parse_value_nonrecursive</text>
+</a>
+</g>
+</g>
+<!-- proc~parse_value_nonrecursive&#45;&gt;proc~parse_number -->
+<g id="proc~~to_integer~~CalledByGraph_edge5" class="edge">
+<title>proc~parse_value_nonrecursive&#45;&gt;proc~parse_number</title>
+<path fill="none" stroke="#0000ff" d="M383.27,-54.13C405.83,-54.13 430.78,-54.13 453.98,-54.13"/>
+<polygon fill="#0000ff" stroke="#0000ff" points="453.7,-57.64 463.7,-54.14 453.7,-50.64 453.7,-57.64"/>
+</g>
+<!-- proc~parse_value_recursive -->
+<g id="proc~~to_integer~~CalledByGraph_node7" class="node">
+<title>proc~parse_value_recursive</title>
+<g id="a_proc~~to_integer~~CalledByGraph_node7"><a xlink:href="../proc/parse_value_recursive.html" xlink:title="parse_value_recursive">
+<polygon fill="#d9534f" stroke="#d9534f" points="372.91,-24.27 242.89,-24.27 242.89,0 372.91,0 372.91,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="307.9" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">parse_value_recursive</text>
+</a>
+</g>
+</g>
+<!-- proc~parse_value_recursive&#45;&gt;proc~parse_number -->
+<g id="proc~~to_integer~~CalledByGraph_edge6" class="edge">
+<title>proc~parse_value_recursive&#45;&gt;proc~parse_number</title>
+<path fill="none" stroke="#0000ff" d="M373.28,-23.89C399.8,-28.73 430.8,-34.39 458.77,-39.5"/>
+<polygon fill="#0000ff" stroke="#0000ff" points="457.77,-42.88 468.24,-41.23 459.03,-35.99 457.77,-42.88"/>
+</g>
+<!-- proc~json_value_add_integer -->
+<g id="proc~~to_integer~~CalledByGraph_node8" class="node">
+<title>proc~json_value_add_integer</title>
+<g id="a_proc~~to_integer~~CalledByGraph_node8"><a xlink:href="../proc/json_value_add_integer.html" xlink:title="json_core%json_value_add_integer">
+<polygon fill="#d9534f" stroke="#d9534f" points="196.77,-108.27 0,-108.27 0,-84 196.77,-84 196.77,-108.27"/>
+<text xml:space="preserve" text-anchor="middle" x="98.38" y="-92.54" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">json_core%json_value_add_integer</text>
+</a>
+</g>
+</g>
+<!-- proc~json_value_add_integer&#45;&gt;none~create_integer -->
+<g id="proc~~to_integer~~CalledByGraph_edge7" class="edge">
+<title>proc~json_value_add_integer&#45;&gt;none~create_integer</title>
+<path fill="none" stroke="#ff0000" d="M197.07,-96.14C205.36,-96.14 213.7,-96.14 221.88,-96.14"/>
+<polygon fill="#ff0000" stroke="#ff0000" points="221.8,-99.64 231.8,-96.14 221.8,-92.64 221.8,-99.64"/>
+</g>
+<!-- proc~wrap_json_value_create_integer&#45;&gt;none~create_integer -->
+<g id="proc~~to_integer~~CalledByGraph_edge8" class="edge">
+<title>proc~wrap_json_value_create_integer&#45;&gt;none~create_integer</title>
+<path fill="none" stroke="#ff0000" d="M418.69,-102.88C410.34,-102.86 402.03,-102.79 393.93,-102.68"/>
+<polygon fill="#ff0000" stroke="#ff0000" points="394.21,-99.18 384.15,-102.51 394.09,-106.18 394.21,-99.18"/>
+</g>
+</g>
+</svg>
+</div>                <script>
+                  var panprocto_integerCalledByGraph = svgPanZoom('#procto_integerCalledByGraph',
+                    {zoomEnabled: true, controlIconsEnabled: true, fit: true, center: true,}
+                  );
+                </script>          <div>
+            <a type="button" class="graph-help" data-bs-toggle="modal" href="#CalledByGraph-help-text">Help</a>
+          </div>
+          <div class="modal fade" id="CalledByGraph-help-text" tabindex="-1" role="dialog">
+            <div class="modal-dialog modal-lg" role="document">
+              <div class="modal-content">
+                <div class="modal-header">
+                  <h4 class="modal-title" id="-graph-help-label">Graph Key</h4>
+                  <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+<p>Nodes of different colours represent the following: </p>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 14.1.2 (20260126.1125)
+ -->
+<!-- Title: Graph Key Pages: 1 -->
+<svg width="641pt" height="28pt"
+ viewBox="0.00 0.00 641.00 28.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(0.873868 0.873868) rotate(0) translate(4 28.27)">
+<title>Graph Key</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-28.27 729.52,-28.27 729.52,4 -4,4"/>
+<!-- Subroutine -->
+<g id="node1" class="node">
+<title>Subroutine</title>
+<polygon fill="#d9534f" stroke="#d9534f" points="69.27,-24.27 0,-24.27 0,0 69.27,0 69.27,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="34.63" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Subroutine</text>
+</g>
+<!-- Function -->
+<g id="node2" class="node">
+<title>Function</title>
+<polygon fill="#d94e8f" stroke="#d94e8f" points="143.89,-24.27 87.38,-24.27 87.38,0 143.89,0 143.89,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="115.63" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Function</text>
+</g>
+<!-- Interface -->
+<g id="node3" class="node">
+<title>Interface</title>
+<polygon fill="#a7506f" stroke="#a7506f" points="221.39,-24.27 161.88,-24.27 161.88,0 221.39,0 221.39,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="191.63" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Interface</text>
+</g>
+<!-- Type Bound Procedure -->
+<g id="node4" class="node">
+<title>Type Bound Procedure</title>
+<polygon fill="#a7506f" stroke="#a7506f" points="368.27,-24.27 239,-24.27 239,0 368.27,0 368.27,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="303.63" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Type Bound Procedure</text>
+</g>
+<!-- Unknown Procedure Type -->
+<g id="node5" class="node">
+<title>Unknown Procedure Type</title>
+<polygon fill="#777777" stroke="#777777" points="529.39,-24.27 385.88,-24.27 385.88,0 529.39,0 529.39,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="457.63" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Unknown Procedure Type</text>
+</g>
+<!-- Program -->
+<g id="node6" class="node">
+<title>Program</title>
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="603.89,-24.27 547.38,-24.27 547.38,0 603.89,0 603.89,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="575.63" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Program</text>
+</g>
+<!-- This Page&#39;s Entity -->
+<g id="node7" class="node">
+<title>This Page&#39;s Entity</title>
+<polygon fill="none" stroke="black" points="725.52,-24.27 621.75,-24.27 621.75,0 725.52,0 725.52,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="673.63" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50">This Page&#39;s Entity</text>
+</g>
+</g>
+</svg>
+
+<p>Solid arrows point from a procedure to one which it calls. Dashed 
+arrows point from an interface to procedures which implement that interface.
+This could include the module procedures in a generic interface or the
+implementation in a submodule of an interface in a parent module.
+</p>
+ Where possible, edges connecting nodes are
+given different colours to make them easier to distinguish in
+large graphs.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <br>
+
+
+    
+    
+
+    
+    
+
+
+
+    
+    <section>
+    <h2><span class="anchor" id="src"></span>Source Code</h2>
+    <div class="hl codehilite"><pre><span></span><span class="w">    </span><span class="k">subroutine </span><span class="n">to_integer</span><span class="p">(</span><span class="n">json</span><span class="p">,</span><span class="n">p</span><span class="p">,</span><span class="n">val</span><span class="p">,</span><span class="n">name</span><span class="p">)</span><span class="w"></span>
+
+<span class="w">    </span><span class="k">implicit none</span>
+
+<span class="k">    class</span><span class="p">(</span><span class="n">json_core</span><span class="p">),</span><span class="k">intent</span><span class="p">(</span><span class="n">inout</span><span class="p">)</span><span class="w">               </span><span class="kd">::</span><span class="w"> </span><span class="n">json</span><span class="w"></span>
+<span class="w">    </span><span class="k">type</span><span class="p">(</span><span class="n">json_value</span><span class="p">),</span><span class="k">pointer</span><span class="w">                     </span><span class="kd">::</span><span class="w"> </span><span class="n">p</span><span class="w"></span>
+<span class="w">    </span><span class="kt">integer</span><span class="p">(</span><span class="n">IK</span><span class="p">),</span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">),</span><span class="k">optional</span><span class="w">              </span><span class="kd">::</span><span class="w"> </span><span class="n">val</span><span class="w">   </span><span class="c">!! if the value is also to be set</span>
+<span class="w">                                                          </span><span class="c">!! (if not present, then 0 is used).</span>
+<span class="w">    </span><span class="kt">character</span><span class="p">(</span><span class="nb">kind</span><span class="o">=</span><span class="n">CK</span><span class="p">,</span><span class="nb">len</span><span class="o">=*</span><span class="p">),</span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">),</span><span class="k">optional</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">name</span><span class="w">  </span><span class="c">!! if the name is also to be changed.</span>
+
+<span class="w">    </span><span class="c">!set type and value:</span>
+<span class="w">    </span><span class="k">call </span><span class="n">destroy_json_data</span><span class="p">(</span><span class="n">p</span><span class="p">)</span><span class="w"></span>
+<span class="w">    </span><span class="n">p</span><span class="p">%</span><span class="n">var_type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">json_integer</span><span class="w"></span>
+<span class="w">    </span><span class="k">allocate</span><span class="p">(</span><span class="n">p</span><span class="p">%</span><span class="n">int_value</span><span class="p">)</span><span class="w"></span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nb">present</span><span class="p">(</span><span class="n">val</span><span class="p">))</span><span class="w"> </span><span class="k">then</span>
+<span class="k">        </span><span class="n">p</span><span class="p">%</span><span class="n">int_value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">val</span><span class="w"></span>
+<span class="w">    </span><span class="k">else</span>
+<span class="k">        </span><span class="n">p</span><span class="p">%</span><span class="n">int_value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0_IK</span><span class="w">    </span><span class="c">!default value</span>
+<span class="w">    </span><span class="k">end if</span><span class="w"></span>
+
+<span class="w">    </span><span class="c">!name:</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nb">present</span><span class="p">(</span><span class="n">name</span><span class="p">))</span><span class="w"> </span><span class="k">call </span><span class="n">json</span><span class="p">%</span><span class="nb">rename</span><span class="p">(</span><span class="n">p</span><span class="p">,</span><span class="n">name</span><span class="p">)</span><span class="w"></span>
+
+<span class="w">    </span><span class="k">end subroutine </span><span class="n">to_integer</span><span class="w"></span>
+</pre></div>
+
+    </section>
+    <br>
+    
+    </div>
+  </div>
+
+      <hr>
+    </div> <!-- /container -->
+    <footer>
+      <div class="container">
+        <div class="row justify-content-between">
+          <div class="col">
+            <p>
+              JSON-Fortran
+ was developed by Jacob Williams<br>              &copy; 2026 
+</p>
+          </div>
+          <div class="col">
+            <p class="text-end">
+              Documentation generated by
+              <a href="https://github.com/Fortran-FOSS-Programmers/ford">FORD</a>
+ on 2026-12-14 03:44 +0000             </p>
+          </div>
+        </div>
+        <br>
+      </div> <!-- /container -->
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,1634 @@
+<!-- -*- mode: jinja2 -*- -->
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+      <meta name="description" content="JSON-Fortran – A Modern Fortran JSON API">
+    <meta name="author" content="Jacob Williams" >
+    <link rel="icon" href="../favicon.png">
+
+    <title>json_parameters &ndash; JSON-Fortran</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+          integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+            integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    <!-- Font Awesome -->
+    <link href="../css/fontawesome.min.css" rel="stylesheet">
+    <link href="../css/brands.min.css" rel="stylesheet">
+    <link href="../css/regular.min.css" rel="stylesheet">
+    <link href="../css/solid.min.css" rel="stylesheet">
+    <link href="../css/v4-font-face.min.css" rel="stylesheet">
+    <link href="../css/v4-shims.min.css" rel="stylesheet">
+    <!-- MathJax -->
+    <script type="text/x-mathjax-config">
+      MathJax.Hub.Config({
+        TeX: { equationNumbers: { autoNumber: "AMS" } }
+      });
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@2.7.9/MathJax.js?config=TeX-AMS-MML_HTMLorMML" async
+            integrity="sha256-DViIOMYdwlM/axqoGDPeUyf0urLoHMN4QACBKyB58Uw=" crossorigin="anonymous"></script>
+    <!-- Other scripts and stylesheets -->
+    <link href="../css/local.css" rel="stylesheet">
+    <link href="../css/pygments.css" rel="stylesheet">
+    <script src="../js/svg-pan-zoom.min.js"></script>
+  </head>
+
+  <body>
+
+    <!-- Fixed navbar -->
+    <div class="container-fluid mb-sm-4 mb-xl-2">
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+        <div class="container">
+          <a class="navbar-brand" href="../index.html">JSON-Fortran <small>10.1.0</small></a>
+          <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbar"
+                  aria-expanded="false" aria-controls="navbar" aria-label="Toggle navigation">
+                  <span class="navbar-toggler-icon">
+          </button>
+
+          <div id="navbar" class="navbar-collapse collapse">
+            <ul class="navbar-nav">
+                <li class="nav-item"><a class="nav-link" href="../page/index.html">Other Docs</a></li>
+                  <li class="nav-item">
+                    <a class="nav-link" href="../lists/files.html">Source Files</a>
+                  </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/modules.html">Modules</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/procedures.html">Procedures</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/absint.html">Abstract Interfaces</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/types.html">Derived Types</a>
+                </li>
+            </ul>
+              <div class="d-flex align-items-end flex-grow-1">
+                <form action="../search.html" role="search" class="ms-auto">
+                  <input type="text" class="form-control" aria-label="Search" placeholder="Search" name="q" id="tipue_search_input" autocomplete="off" required>
+                </form>
+              </div>
+          </div><!--/.nav-collapse -->
+        </div>
+      </nav>
+    </div>
+
+    <div class="container">
+  <div class="row">
+    <h1>json_parameters
+      <small>Module</small>
+      
+    </h1>
+      <div class="container p-2 mb-4 bg-light border rounded-3">
+    <div class="row align-items-center justify-content-between" id="info-bar">
+      <div class="col">
+        <ul class="list-inline" style="margin-bottom:0px;display:inline">
+            <li class="list-inline-item" id="meta-author"><i class="fa fa-pencil"></i> Jacob Williams</li>
+            <li class="list-inline-item" id="meta-license"><i class="fa fa-legal"></i> BSD</li>
+
+            <li class="list-inline-item" id="statements"><i class="fa fa-list-ol"></i>
+              <a data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-html="true"
+                 title=" 0.7% of total for modules and submodules.">61 statements</a>
+            </li>
+
+            <li class="list-inline-item" id="source-file">
+              <i class="fa fa-code"></i>
+              <a href="../src/json_parameters.F90"> Source File</a>
+            </li>
+        </ul>
+      </div>
+      <div class="col">
+        <nav aria-label="breadcrumb">
+          <ol class="breadcrumb justify-content-end mb-0">
+                <li class="breadcrumb-item"><a href='../sourcefile/json_parameters.f90.html'>json_parameters.F90</a></li>
+            <li class="breadcrumb-item active" aria-current="page">json_parameters</li>
+          </ol>
+        </nav>
+      </div>
+    </div>
+  </div>
+  <script>
+    // Enable Bootstrap tooltips
+    (function () {
+      const tooltipTriggerList = document.querySelectorAll('[data-bs-toggle="tooltip"]')
+      const tooltipList = [...tooltipTriggerList].map(tooltipTriggerEl => new bootstrap.Tooltip(tooltipTriggerEl))
+    })();
+  </script>
+
+  </div>
+
+  <div class="row">
+    <div class="col-md-3">
+        <div id="sidebar">
+      <h3>Contents</h3>
+  
+      <div class="card mb-4">
+      <a data-bs-toggle="collapse" href="#vars-0"
+         aria-expanded="false" aria-controls="vars-0">
+         <h4 class="card-header bg-primary text-white">Variables</h4>
+      </a>
+      <div id="vars-0" class="collapse">
+        <div class="list-group list-group-flush">
+            <a class="list-group-item" href="../module/json_parameters.html#variable-backslash">backslash</a>
+            <a class="list-group-item" href="../module/json_parameters.html#variable-blank_chunk">blank_chunk</a>
+            <a class="list-group-item" href="../module/json_parameters.html#variable-bspace">bspace</a>
+            <a class="list-group-item" href="../module/json_parameters.html#variable-carriage_return">carriage_return</a>
+            <a class="list-group-item" href="../module/json_parameters.html#variable-chunk_size">chunk_size</a>
+            <a class="list-group-item" href="../module/json_parameters.html#variable-colon_char">colon_char</a>
+            <a class="list-group-item" href="../module/json_parameters.html#variable-default_real_fmt">default_real_fmt</a>
+            <a class="list-group-item" href="../module/json_parameters.html#variable-delimiter">delimiter</a>
+            <a class="list-group-item" href="../module/json_parameters.html#variable-dot">dot</a>
+            <a class="list-group-item" href="../module/json_parameters.html#variable-end_array">end_array</a>
+            <a class="list-group-item" href="../module/json_parameters.html#variable-end_array_alt">end_array_alt</a>
+            <a class="list-group-item" href="../module/json_parameters.html#variable-end_object">end_object</a>
+            <a class="list-group-item" href="../module/json_parameters.html#variable-false_str">false_str</a>
+            <a class="list-group-item" href="../module/json_parameters.html#variable-formfeed">formfeed</a>
+            <a class="list-group-item" href="../module/json_parameters.html#variable-horizontal_tab">horizontal_tab</a>
+            <a class="list-group-item" href="../module/json_parameters.html#variable-int_fmt">int_fmt</a>
+            <a class="list-group-item" href="../module/json_parameters.html#variable-iomsg_len">iomsg_len</a>
+            <a class="list-group-item" href="../module/json_parameters.html#variable-json_array">json_array</a>
+            <a class="list-group-item" href="../module/json_parameters.html#variable-json_double">json_double</a>
+            <a class="list-group-item" href="../module/json_parameters.html#variable-json_ext">json_ext</a>
+            <a class="list-group-item" href="../module/json_parameters.html#variable-json_integer">json_integer</a>
+            <a class="list-group-item" href="../module/json_parameters.html#variable-json_logical">json_logical</a>
+            <a class="list-group-item" href="../module/json_parameters.html#variable-json_null">json_null</a>
+            <a class="list-group-item" href="../module/json_parameters.html#variable-json_object">json_object</a>
+            <a class="list-group-item" href="../module/json_parameters.html#variable-json_real">json_real</a>
+            <a class="list-group-item" href="../module/json_parameters.html#variable-json_string">json_string</a>
+            <a class="list-group-item" href="../module/json_parameters.html#variable-json_unknown">json_unknown</a>
+            <a class="list-group-item" href="../module/json_parameters.html#variable-lower">lower</a>
+            <a class="list-group-item" href="../module/json_parameters.html#variable-max_integer_str_len">max_integer_str_len</a>
+            <a class="list-group-item" href="../module/json_parameters.html#variable-max_numeric_str_len">max_numeric_str_len</a>
+            <a class="list-group-item" href="../module/json_parameters.html#variable-maxexp">maxexp</a>
+            <a class="list-group-item" href="../module/json_parameters.html#variable-minexp">minexp</a>
+            <a class="list-group-item" href="../module/json_parameters.html#variable-newline">newline</a>
+            <a class="list-group-item" href="../module/json_parameters.html#variable-null_str">null_str</a>
+            <a class="list-group-item" href="../module/json_parameters.html#variable-print_str_initial_buffer_size">print_str_initial_buffer_size</a>
+            <a class="list-group-item" href="../module/json_parameters.html#variable-pushed_char_size">pushed_char_size</a>
+            <a class="list-group-item" href="../module/json_parameters.html#variable-quotation_mark">quotation_mark</a>
+            <a class="list-group-item" href="../module/json_parameters.html#variable-real_exponent_digits">real_exponent_digits</a>
+            <a class="list-group-item" href="../module/json_parameters.html#variable-real_precision">real_precision</a>
+            <a class="list-group-item" href="../module/json_parameters.html#variable-root">root</a>
+            <a class="list-group-item" href="../module/json_parameters.html#variable-rp_addl_safety">rp_addl_safety</a>
+            <a class="list-group-item" href="../module/json_parameters.html#variable-rp_safety_factor">rp_safety_factor</a>
+            <a class="list-group-item" href="../module/json_parameters.html#variable-seq_chunk_size">seq_chunk_size</a>
+            <a class="list-group-item" href="../module/json_parameters.html#variable-single_quote">single_quote</a>
+            <a class="list-group-item" href="../module/json_parameters.html#variable-slash">slash</a>
+            <a class="list-group-item" href="../module/json_parameters.html#variable-space">space</a>
+            <a class="list-group-item" href="../module/json_parameters.html#variable-star">star</a>
+            <a class="list-group-item" href="../module/json_parameters.html#variable-start_array">start_array</a>
+            <a class="list-group-item" href="../module/json_parameters.html#variable-start_array_alt">start_array_alt</a>
+            <a class="list-group-item" href="../module/json_parameters.html#variable-start_object">start_object</a>
+            <a class="list-group-item" href="../module/json_parameters.html#variable-stream_chunk_size">stream_chunk_size</a>
+            <a class="list-group-item" href="../module/json_parameters.html#variable-this">this</a>
+            <a class="list-group-item" href="../module/json_parameters.html#variable-tilde">tilde</a>
+            <a class="list-group-item" href="../module/json_parameters.html#variable-true_str">true_str</a>
+            <a class="list-group-item" href="../module/json_parameters.html#variable-unit2str">unit2str</a>
+            <a class="list-group-item" href="../module/json_parameters.html#variable-upper">upper</a>
+        </div>
+      </div>
+    </div>
+
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+
+
+  </div>
+
+    </div>
+
+    <div class="col-md-9" id='text'>
+      <p>Other parameters used by <abbr title="JavaScript Object Notation: A human friendly syntax for storing and exchanging data">JSON</abbr>-Fortran.
+  This is a low-level module not meant to be used by a <abbr title="JavaScript Object Notation: A human friendly syntax for storing and exchanging data">JSON</abbr>-Fortran user.</p>
+<h3 id="license">License</h3>
+<ul>
+<li><abbr title="JavaScript Object Notation: A human friendly syntax for storing and exchanging data">JSON</abbr>-Fortran is released under a BSD-style license.
+    See the <a href="https://github.com/jacobwilliams/json-fortran/blob/master/LICENSE">LICENSE</a>
+    file for details.</li>
+</ul>
+<br>          <div class="card mb-4">
+      <h3 class="card-header card-title bg-light">Uses</h3>
+      <div class="card-body">
+        <ul class="list-group list-group-flush">
+            <li class="list-group-item">
+              <ul class="list-inline">
+                  <li class="list-inline-item"><a href='json_kinds.html'>json_kinds</a></li>
+              </ul>
+            </li>
+            <li class="list-group-item">
+              <div class="depgraph"><?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 14.1.2 (20260126.1125)
+ -->
+<!-- Title: module~~json_parameters~~UsesGraph Pages: 1 -->
+<svg id="modulejson_parametersUsesGraph" width="340pt" height="32pt"
+ viewBox="0.00 0.00 340.00 32.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="module~~json_parameters~~UsesGraph" class="graph" transform="scale(1 1) rotate(0) translate(4 28.27)">
+<title>module~~json_parameters~~UsesGraph</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-28.27 336.31,-28.27 336.31,4 -4,4"/>
+<!-- module~json_parameters -->
+<g id="module~~json_parameters~~UsesGraph_node1" class="node">
+<title>module~json_parameters</title>
+<polygon fill="none" stroke="black" points="332.31,-24.27 231.54,-24.27 231.54,0 332.31,0 332.31,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="281.92" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50">json_parameters</text>
+</g>
+<!-- module~json_kinds -->
+<g id="module~~json_parameters~~UsesGraph_node2" class="node">
+<title>module~json_kinds</title>
+<g id="a_module~~json_parameters~~UsesGraph_node2"><a xlink:href="../module/json_kinds.html" xlink:title="json_kinds">
+<polygon fill="#337ab7" stroke="#337ab7" points="195.54,-24.27 129.27,-24.27 129.27,0 195.54,0 195.54,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="162.41" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">json_kinds</text>
+</a>
+</g>
+</g>
+<!-- module~json_parameters&#45;&gt;module~json_kinds -->
+<g id="module~~json_parameters~~UsesGraph_edge1" class="edge">
+<title>module~json_parameters&#45;&gt;module~json_kinds</title>
+<path fill="none" stroke="#ff0000" stroke-dasharray="5,2" d="M231.09,-12.13C223.19,-12.13 215.08,-12.13 207.33,-12.13"/>
+<polygon fill="#ff0000" stroke="#ff0000" points="207.45,-8.64 197.45,-12.14 207.45,-15.64 207.45,-8.64"/>
+</g>
+<!-- iso_fortran_env -->
+<g id="module~~json_parameters~~UsesGraph_node3" class="node">
+<title>iso_fortran_env</title>
+<g id="a_module~~json_parameters~~UsesGraph_node3"><a xlink:href="http://fortranwiki.org/fortran/show/iso_fortran_env" xlink:title="iso_fortran_env">
+<polygon fill="#337ab7" stroke="#337ab7" points="93.27,-24.27 0,-24.27 0,0 93.27,0 93.27,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="46.63" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">iso_fortran_env</text>
+</a>
+</g>
+</g>
+<!-- module~json_kinds&#45;&gt;iso_fortran_env -->
+<g id="module~~json_parameters~~UsesGraph_edge2" class="edge">
+<title>module~json_kinds&#45;&gt;iso_fortran_env</title>
+<path fill="none" stroke="#ff0000" stroke-dasharray="5,2" d="M128.8,-12.13C121.22,-12.13 112.93,-12.13 104.63,-12.13"/>
+<polygon fill="#ff0000" stroke="#ff0000" points="104.9,-8.64 94.9,-12.14 104.9,-15.64 104.9,-8.64"/>
+</g>
+</g>
+</svg>
+</div>          <div>
+            <a type="button" class="graph-help" data-bs-toggle="modal" href="#UsesGraph-help-text">Help</a>
+          </div>
+          <div class="modal fade" id="UsesGraph-help-text" tabindex="-1" role="dialog">
+            <div class="modal-dialog modal-lg" role="document">
+              <div class="modal-content">
+                <div class="modal-header">
+                  <h4 class="modal-title" id="-graph-help-label">Graph Key</h4>
+                  <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+<p>Nodes of different colours represent the following: </p>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 14.1.2 (20260126.1125)
+ -->
+<!-- Title: Graph Key Pages: 1 -->
+<svg width="511pt" height="32pt"
+ viewBox="0.00 0.00 511.00 32.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 28.27)">
+<title>Graph Key</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-28.27 506.88,-28.27 506.88,4 -4,4"/>
+<!-- Module -->
+<g id="node1" class="node">
+<title>Module</title>
+<polygon fill="#337ab7" stroke="#337ab7" points="54,-24.27 0,-24.27 0,0 54,0 54,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="27" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Module</text>
+</g>
+<!-- Submodule -->
+<g id="node2" class="node">
+<title>Submodule</title>
+<polygon fill="#5bc0de" stroke="#5bc0de" points="144.13,-24.27 71.87,-24.27 71.87,0 144.13,0 144.13,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="108" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Submodule</text>
+</g>
+<!-- Subroutine -->
+<g id="node3" class="node">
+<title>Subroutine</title>
+<polygon fill="#d9534f" stroke="#d9534f" points="231.63,-24.27 162.37,-24.27 162.37,0 231.63,0 231.63,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="197" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Subroutine</text>
+</g>
+<!-- Function -->
+<g id="node4" class="node">
+<title>Function</title>
+<polygon fill="#d94e8f" stroke="#d94e8f" points="306.26,-24.27 249.74,-24.27 249.74,0 306.26,0 306.26,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="278" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Function</text>
+</g>
+<!-- Program -->
+<g id="node5" class="node">
+<title>Program</title>
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="381.26,-24.27 324.74,-24.27 324.74,0 381.26,0 381.26,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="353" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Program</text>
+</g>
+<!-- This Page&#39;s Entity -->
+<g id="node6" class="node">
+<title>This Page&#39;s Entity</title>
+<polygon fill="none" stroke="black" points="502.88,-24.27 399.12,-24.27 399.12,0 502.88,0 502.88,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="451" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50">This Page&#39;s Entity</text>
+</g>
+</g>
+</svg>
+
+<p>Solid arrows point from a submodule to the (sub)module which it is
+descended from. Dashed arrows point from a module or program unit to 
+modules which it uses.
+</p>
+ Where possible, edges connecting nodes are
+given different colours to make them easier to distinguish in
+large graphs.</div>
+            </div>
+          </div>
+        </div>
+            </li>
+        </ul>
+      </div>
+    </div>
+
+          <div class="card">
+      <h3 class="card-header card-title bg-light">Used by</h3>
+      <div class="card-body">
+        <ul class="list-group list-group-flush">
+            <li class="list-group-item">
+              <div class="depgraph"><?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 14.1.2 (20260126.1125)
+ -->
+<!-- Title: module~~json_parameters~~UsedByGraph Pages: 1 -->
+<svg id="modulejson_parametersUsedByGraph" width="641pt" height="161pt"
+ viewBox="0.00 0.00 641.00 161.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="module~~json_parameters~~UsedByGraph" class="graph" transform="scale(0.797393 0.797393) rotate(0) translate(4 197.53)">
+<title>module~~json_parameters~~UsedByGraph</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-197.53 799.87,-197.53 799.87,4 -4,4"/>
+<!-- module~json_parameters -->
+<g id="module~~json_parameters~~UsedByGraph_node1" class="node">
+<title>module~json_parameters</title>
+<polygon fill="none" stroke="black" points="100.77,-37.53 0,-37.53 0,-13.26 100.77,-13.26 100.77,-37.53"/>
+<text xml:space="preserve" text-anchor="middle" x="50.38" y="-21.79" font-family="Helvetica,sans-Serif" font-size="10.50">json_parameters</text>
+</g>
+<!-- module~json_file_module -->
+<g id="module~~json_parameters~~UsedByGraph_node2" class="node">
+<title>module~json_file_module</title>
+<g id="a_module~~json_parameters~~UsedByGraph_node2"><a xlink:href="../module/json_file_module.html" xlink:title="json_file_module">
+<polygon fill="#337ab7" stroke="#337ab7" points="680.85,-153.53 580.08,-153.53 580.08,-129.26 680.85,-129.26 680.85,-153.53"/>
+<text xml:space="preserve" text-anchor="middle" x="630.46" y="-137.79" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">json_file_module</text>
+</a>
+</g>
+</g>
+<!-- module~json_file_module&#45;&gt;module~json_parameters -->
+<g id="module~~json_parameters~~UsedByGraph_edge1" class="edge">
+<title>module~json_file_module&#45;&gt;module~json_parameters</title>
+<path fill="none" stroke="#ff0000" stroke-dasharray="5,2" d="M488.19,-141.39C421.07,-141.62 409.53,-176.88 342.55,-181.39"/>
+<path fill="none" stroke="#ff0000" stroke-dasharray="5,2" d="M340.55,-181.39C275.47,-185.78 256.34,-199.88 193.78,-181.39"/>
+</g>
+<!-- module~json_hash_module -->
+<g id="module~~json_parameters~~UsedByGraph_node3" class="node">
+<title>module~json_hash_module</title>
+<g id="a_module~~json_parameters~~UsedByGraph_node3"><a xlink:href="../module/json_hash_module.html" xlink:title="json_hash_module">
+<polygon fill="#337ab7" stroke="#337ab7" points="544.08,-193.53 434.31,-193.53 434.31,-169.26 544.08,-169.26 544.08,-193.53"/>
+<text xml:space="preserve" text-anchor="middle" x="489.19" y="-177.79" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">json_hash_module</text>
+</a>
+</g>
+</g>
+<!-- module~json_file_module&#45;&gt;module~json_hash_module -->
+<g id="module~~json_parameters~~UsedByGraph_edge7" class="edge">
+<title>module~json_file_module&#45;&gt;module~json_hash_module</title>
+<path fill="none" stroke="#cbff00" stroke-dasharray="5,2" d="M585.78,-153.94C572.69,-157.7 558.17,-161.87 544.48,-165.8"/>
+<polygon fill="#cbff00" stroke="#cbff00" points="543.82,-162.35 535.18,-168.47 545.76,-169.08 543.82,-162.35"/>
+</g>
+<!-- module~json_string_utilities -->
+<g id="module~~json_parameters~~UsedByGraph_node5" class="node">
+<title>module~json_string_utilities</title>
+<g id="a_module~~json_parameters~~UsedByGraph_node5"><a xlink:href="../module/json_string_utilities.html" xlink:title="json_string_utilities">
+<polygon fill="#337ab7" stroke="#337ab7" points="248.79,-37.53 136.77,-37.53 136.77,-13.26 248.79,-13.26 248.79,-37.53"/>
+<text xml:space="preserve" text-anchor="middle" x="192.78" y="-21.79" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">json_string_utilities</text>
+</a>
+</g>
+</g>
+<!-- module~json_file_module&#45;&gt;module~json_string_utilities -->
+<g id="module~~json_parameters~~UsedByGraph_edge9" class="edge">
+<title>module~json_file_module&#45;&gt;module~json_string_utilities</title>
+<path fill="none" stroke="#0066ff" stroke-dasharray="5,2" d="M582.01,-128.76C501.72,-107.38 339.34,-64.15 252.19,-40.94"/>
+<polygon fill="#0066ff" stroke="#0066ff" points="253.2,-37.59 242.64,-38.4 251.4,-44.36 253.2,-37.59"/>
+</g>
+<!-- module~json_value_module -->
+<g id="module~~json_parameters~~UsedByGraph_node6" class="node">
+<title>module~json_value_module</title>
+<g id="a_module~~json_parameters~~UsedByGraph_node6"><a xlink:href="../module/json_value_module.html" xlink:title="json_value_module">
+<polygon fill="#337ab7" stroke="#337ab7" points="398.31,-115.53 284.79,-115.53 284.79,-91.26 398.31,-91.26 398.31,-115.53"/>
+<text xml:space="preserve" text-anchor="middle" x="341.55" y="-99.79" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">json_value_module</text>
+</a>
+</g>
+</g>
+<!-- module~json_file_module&#45;&gt;module~json_value_module -->
+<g id="module~~json_parameters~~UsedByGraph_edge13" class="edge">
+<title>module~json_file_module&#45;&gt;module~json_value_module</title>
+<path fill="none" stroke="#cc00ff" stroke-dasharray="5,2" d="M579.83,-141.31C553.25,-141.29 519.93,-141.29 490.19,-141.39"/>
+<path fill="none" stroke="#cc00ff" stroke-dasharray="5,2" d="M488.19,-141.39C451.7,-141.52 411.68,-130.19 382.84,-119.88"/>
+<polygon fill="#cc00ff" stroke="#cc00ff" points="384.38,-116.72 373.78,-116.53 381.95,-123.28 384.38,-116.72"/>
+</g>
+<!-- module~json_hash_module&#45;&gt;module~json_parameters -->
+<g id="module~~json_parameters~~UsedByGraph_edge2" class="edge">
+<title>module~json_hash_module&#45;&gt;module~json_parameters</title>
+<path fill="none" stroke="#ff0000" stroke-dasharray="5,2" d="M433.84,-179.66C406.44,-179.22 372.7,-179.36 342.55,-181.39"/>
+</g>
+<!-- module~json_hash_module&#45;&gt;module~json_string_utilities -->
+<g id="module~~json_parameters~~UsedByGraph_edge10" class="edge">
+<title>module~json_hash_module&#45;&gt;module~json_string_utilities</title>
+<path fill="none" stroke="#0066ff" stroke-dasharray="5,2" d="M433.9,-169.72C382.54,-158.05 309.72,-139.69 284.79,-124.39 252.35,-104.49 224.32,-69.78 208.23,-47.2"/>
+<polygon fill="#0066ff" stroke="#0066ff" points="211.14,-45.25 202.58,-39.02 205.39,-49.24 211.14,-45.25"/>
+</g>
+<!-- module~json_hash_module&#45;&gt;module~json_value_module -->
+<g id="module~~json_parameters~~UsedByGraph_edge14" class="edge">
+<title>module~json_hash_module&#45;&gt;module~json_value_module</title>
+<path fill="none" stroke="#cc00ff" stroke-dasharray="5,2" d="M459.74,-168.81C451.38,-164.81 442.34,-160.18 434.31,-155.39 417.36,-145.29 415.33,-139.38 398.31,-129.39 393.31,-126.46 387.93,-123.6 382.55,-120.92"/>
+<polygon fill="#cc00ff" stroke="#cc00ff" points="384.21,-117.83 373.68,-116.66 381.18,-124.14 384.21,-117.83"/>
+</g>
+<!-- module~json_module -->
+<g id="module~~json_parameters~~UsedByGraph_node4" class="node">
+<title>module~json_module</title>
+<g id="a_module~~json_parameters~~UsedByGraph_node4"><a xlink:href="../module/json_module.html" xlink:title="json_module">
+<polygon fill="#337ab7" stroke="#337ab7" points="795.87,-153.53 716.85,-153.53 716.85,-129.26 795.87,-129.26 795.87,-153.53"/>
+<text xml:space="preserve" text-anchor="middle" x="756.36" y="-137.79" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">json_module</text>
+</a>
+</g>
+</g>
+<!-- module~json_module&#45;&gt;module~json_parameters -->
+<g id="module~~json_parameters~~UsedByGraph_edge3" class="edge">
+<title>module~json_module&#45;&gt;module~json_parameters</title>
+<path fill="none" stroke="#ff0000" stroke-dasharray="5,2" d="M716.6,-128.78C692.19,-120.86 660.01,-110.47 631.46,-101.39"/>
+<path fill="none" stroke="#ff0000" stroke-dasharray="5,2" d="M629.46,-101.39C503.75,-61.41 474.17,-34.2 342.55,-25.39"/>
+<path fill="none" stroke="#ff0000" stroke-dasharray="5,2" d="M340.55,-25.39C299.28,-18.55 290.36,-9.09 248.79,-4.39 199.32,1.2 186.2,1.6 136.77,-4.39 126.42,-5.65 115.51,-7.73 105.09,-10.1"/>
+<polygon fill="#ff0000" stroke="#ff0000" points="104.38,-6.67 95.48,-12.41 106.02,-13.48 104.38,-6.67"/>
+</g>
+<!-- module~json_module&#45;&gt;module~json_file_module -->
+<g id="module~~json_parameters~~UsedByGraph_edge6" class="edge">
+<title>module~json_module&#45;&gt;module~json_file_module</title>
+<path fill="none" stroke="#ff0000" stroke-dasharray="5,2" d="M716.5,-141.39C708.88,-141.39 700.71,-141.39 692.57,-141.39"/>
+<polygon fill="#ff0000" stroke="#ff0000" points="692.64,-137.89 682.64,-141.39 692.64,-144.89 692.64,-137.89"/>
+</g>
+<!-- module~json_module&#45;&gt;module~json_hash_module -->
+<g id="module~~json_parameters~~UsedByGraph_edge8" class="edge">
+<title>module~json_module&#45;&gt;module~json_hash_module</title>
+<path fill="none" stroke="#cbff00" stroke-dasharray="5,2" d="M716.61,-153.7C705.19,-156.95 692.6,-160.17 680.85,-162.39 639.53,-170.21 592.53,-174.94 555.53,-177.73"/>
+<polygon fill="#cbff00" stroke="#cbff00" points="555.62,-174.21 545.89,-178.42 556.12,-181.19 555.62,-174.21"/>
+</g>
+<!-- module~json_module&#45;&gt;module~json_string_utilities -->
+<g id="module~~json_parameters~~UsedByGraph_edge11" class="edge">
+<title>module~json_module&#45;&gt;module~json_string_utilities</title>
+<path fill="none" stroke="#0066ff" stroke-dasharray="5,2" d="M340.55,-25.39C314.42,-23.64 285.62,-23.3 260.5,-23.51"/>
+<polygon fill="#0066ff" stroke="#0066ff" points="260.72,-20.01 250.76,-23.63 260.8,-27.01 260.72,-20.01"/>
+</g>
+<!-- module~json_module&#45;&gt;module~json_value_module -->
+<g id="module~~json_parameters~~UsedByGraph_edge15" class="edge">
+<title>module~json_module&#45;&gt;module~json_value_module</title>
+<path fill="none" stroke="#cc00ff" stroke-dasharray="5,2" d="M629.46,-101.39C556.6,-80.03 468.79,-84.81 409.66,-92.18"/>
+<polygon fill="#cc00ff" stroke="#cc00ff" points="409.56,-88.67 400.1,-93.44 410.47,-95.61 409.56,-88.67"/>
+</g>
+<!-- module~json_string_utilities&#45;&gt;module~json_parameters -->
+<g id="module~~json_parameters~~UsedByGraph_edge4" class="edge">
+<title>module~json_string_utilities&#45;&gt;module~json_parameters</title>
+<path fill="none" stroke="#ff0000" stroke-dasharray="5,2" d="M136.29,-25.39C128.46,-25.39 120.38,-25.39 112.46,-25.39"/>
+<polygon fill="#ff0000" stroke="#ff0000" points="112.52,-21.89 102.52,-25.39 112.52,-28.89 112.52,-21.89"/>
+</g>
+<!-- module~json_value_module&#45;&gt;module~json_parameters -->
+<g id="module~~json_parameters~~UsedByGraph_edge5" class="edge">
+<title>module~json_value_module&#45;&gt;module~json_parameters</title>
+<path fill="none" stroke="#ff0000" stroke-dasharray="5,2" d="M330.15,-115.69C306.99,-141.5 248.85,-197.66 193.78,-181.39"/>
+<path fill="none" stroke="#ff0000" stroke-dasharray="5,2" d="M191.78,-181.39C125.95,-161.94 80.97,-86.63 61.81,-48.21"/>
+<polygon fill="#ff0000" stroke="#ff0000" points="65.04,-46.86 57.55,-39.36 58.74,-49.89 65.04,-46.86"/>
+</g>
+<!-- module~json_value_module&#45;&gt;module~json_string_utilities -->
+<g id="module~~json_parameters~~UsedByGraph_edge12" class="edge">
+<title>module~json_value_module&#45;&gt;module~json_string_utilities</title>
+<path fill="none" stroke="#0066ff" stroke-dasharray="5,2" d="M312.53,-90.88C303.59,-86.74 293.71,-82.01 284.79,-77.39 264.26,-66.76 241.69,-53.87 224.16,-43.59"/>
+<polygon fill="#0066ff" stroke="#0066ff" points="226.17,-40.71 215.78,-38.64 222.61,-46.74 226.17,-40.71"/>
+</g>
+</g>
+</svg>
+</div>                <script>
+                  var panmodulejson_parametersUsedByGraph = svgPanZoom('#modulejson_parametersUsedByGraph',
+                    {zoomEnabled: true, controlIconsEnabled: true, fit: true, center: true,}
+                  );
+                </script>          <div>
+            <a type="button" class="graph-help" data-bs-toggle="modal" href="#UsedByGraph-help-text">Help</a>
+          </div>
+          <div class="modal fade" id="UsedByGraph-help-text" tabindex="-1" role="dialog">
+            <div class="modal-dialog modal-lg" role="document">
+              <div class="modal-content">
+                <div class="modal-header">
+                  <h4 class="modal-title" id="-graph-help-label">Graph Key</h4>
+                  <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+<p>Nodes of different colours represent the following: </p>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 14.1.2 (20260126.1125)
+ -->
+<!-- Title: Graph Key Pages: 1 -->
+<svg width="511pt" height="32pt"
+ viewBox="0.00 0.00 511.00 32.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 28.27)">
+<title>Graph Key</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-28.27 506.88,-28.27 506.88,4 -4,4"/>
+<!-- Module -->
+<g id="node1" class="node">
+<title>Module</title>
+<polygon fill="#337ab7" stroke="#337ab7" points="54,-24.27 0,-24.27 0,0 54,0 54,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="27" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Module</text>
+</g>
+<!-- Submodule -->
+<g id="node2" class="node">
+<title>Submodule</title>
+<polygon fill="#5bc0de" stroke="#5bc0de" points="144.13,-24.27 71.87,-24.27 71.87,0 144.13,0 144.13,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="108" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Submodule</text>
+</g>
+<!-- Subroutine -->
+<g id="node3" class="node">
+<title>Subroutine</title>
+<polygon fill="#d9534f" stroke="#d9534f" points="231.63,-24.27 162.37,-24.27 162.37,0 231.63,0 231.63,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="197" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Subroutine</text>
+</g>
+<!-- Function -->
+<g id="node4" class="node">
+<title>Function</title>
+<polygon fill="#d94e8f" stroke="#d94e8f" points="306.26,-24.27 249.74,-24.27 249.74,0 306.26,0 306.26,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="278" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Function</text>
+</g>
+<!-- Program -->
+<g id="node5" class="node">
+<title>Program</title>
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="381.26,-24.27 324.74,-24.27 324.74,0 381.26,0 381.26,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="353" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Program</text>
+</g>
+<!-- This Page&#39;s Entity -->
+<g id="node6" class="node">
+<title>This Page&#39;s Entity</title>
+<polygon fill="none" stroke="black" points="502.88,-24.27 399.12,-24.27 399.12,0 502.88,0 502.88,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="451" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50">This Page&#39;s Entity</text>
+</g>
+</g>
+</svg>
+
+<p>Solid arrows point from a submodule to the (sub)module which it is
+descended from. Dashed arrows point from a module or program unit to 
+modules which it uses.
+</p>
+ Where possible, edges connecting nodes are
+given different colours to make them easier to distinguish in
+large graphs.</div>
+            </div>
+          </div>
+        </div>
+            </li>
+        </ul>
+      </div>
+    </div>
+
+      <br>
+
+
+        <section>
+          <h2>Variables</h2>
+            <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+<th scope="col">Visibility</th>        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+<th></th><th scope="col">Initial</th>        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-backslash"></span>
+              character(kind=CK, len=*),
+            </td>
+              <td>public,</td>
+            <td>
+parameter               
+            </td>
+            <td>::</td>
+            <td><strong>backslash</strong></td>
+<td> =</td>
+                <td>achar(92, kind=CK)</td>
+            <td>
+                <p><abbr title="JavaScript Object Notation: A human friendly syntax for storing and exchanging data">JSON</abbr> special character</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-blank_chunk"></span>
+              character(kind=CK, len=*),
+            </td>
+              <td>public,</td>
+            <td>
+parameter               
+            </td>
+            <td>::</td>
+            <td><strong>blank_chunk</strong></td>
+<td> =</td>
+                <td>repeat(space, chunk_size)</td>
+            <td>
+                <p>a blank string</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-bspace"></span>
+              character(kind=CK, len=*),
+            </td>
+              <td>public,</td>
+            <td>
+parameter               
+            </td>
+            <td>::</td>
+            <td><strong>bspace</strong></td>
+<td> =</td>
+                <td>achar(8, kind=CK)</td>
+            <td>
+                <p><abbr title="JavaScript Object Notation: A human friendly syntax for storing and exchanging data">JSON</abbr> special character</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-carriage_return"></span>
+              character(kind=CK, len=*),
+            </td>
+              <td>public,</td>
+            <td>
+parameter               
+            </td>
+            <td>::</td>
+            <td><strong>carriage_return</strong></td>
+<td> =</td>
+                <td>achar(13, kind=CK)</td>
+            <td>
+                <p><abbr title="JavaScript Object Notation: A human friendly syntax for storing and exchanging data">JSON</abbr> special character</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-chunk_size"></span>
+              integer(kind=IK),
+            </td>
+              <td>public,</td>
+            <td>
+parameter               
+            </td>
+            <td>::</td>
+            <td><strong>chunk_size</strong></td>
+<td> =</td>
+                <td>256_IK</td>
+            <td>
+                <p>for allocatable strings: allocate chunks of this size</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-colon_char"></span>
+              character(kind=CK, len=*),
+            </td>
+              <td>public,</td>
+            <td>
+parameter               
+            </td>
+            <td>::</td>
+            <td><strong>colon_char</strong></td>
+<td> =</td>
+                <td>CK_&#39;:&#39;</td>
+            <td>
+                <p>colon character for <abbr title="JavaScript Object Notation: A human friendly syntax for storing and exchanging data">JSON</abbr></p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-default_real_fmt"></span>
+              character(kind=CDK, len=*),
+            </td>
+              <td>public,</td>
+            <td>
+parameter               
+            </td>
+            <td>::</td>
+            <td><strong>default_real_fmt</strong></td>
+<td> =</td>
+                <td>&#39;(ss,E27.17E4)&#39;</td>
+            <td>
+                <p>default real number format statement (for writing real values to strings and files).
+ Note that this can be overridden by calling <a href="../proc/json_initialize.html">json_initialize</a>.</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-delimiter"></span>
+              character(kind=CK, len=*),
+            </td>
+              <td>public,</td>
+            <td>
+parameter               
+            </td>
+            <td>::</td>
+            <td><strong>delimiter</strong></td>
+<td> =</td>
+                <td>CK_&#39;,&#39;</td>
+            <td>
+                <p>delimiter for <abbr title="JavaScript Object Notation: A human friendly syntax for storing and exchanging data">JSON</abbr></p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-dot"></span>
+              character(kind=CK, len=*),
+            </td>
+              <td>public,</td>
+            <td>
+parameter               
+            </td>
+            <td>::</td>
+            <td><strong>dot</strong></td>
+<td> =</td>
+                <td>CK_&#39;.&#39;</td>
+            <td>
+                <p>path separator for <a href="../proc/json_get_by_path_default.html">json_get_by_path_default</a></p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-end_array"></span>
+              character(kind=CK, len=*),
+            </td>
+              <td>public,</td>
+            <td>
+parameter               
+            </td>
+            <td>::</td>
+            <td><strong>end_array</strong></td>
+<td> =</td>
+                <td>CK_&#39;]&#39;</td>
+            <td>
+                <p>end of a <abbr title="JavaScript Object Notation: A human friendly syntax for storing and exchanging data">JSON</abbr> array</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-end_array_alt"></span>
+              character(kind=CK, len=*),
+            </td>
+              <td>public,</td>
+            <td>
+parameter               
+            </td>
+            <td>::</td>
+            <td><strong>end_array_alt</strong></td>
+<td> =</td>
+                <td>CK_&#39;)&#39;</td>
+            <td>
+                <p>alternate end of <abbr title="JavaScript Object Notation: A human friendly syntax for storing and exchanging data">JSON</abbr> array for
+<a href="../proc/json_get_by_path_default.html">json_get_by_path_default</a></p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-end_object"></span>
+              character(kind=CK, len=*),
+            </td>
+              <td>public,</td>
+            <td>
+parameter               
+            </td>
+            <td>::</td>
+            <td><strong>end_object</strong></td>
+<td> =</td>
+                <td>CK_&#39;}&#39;</td>
+            <td>
+                <p>end of a <abbr title="JavaScript Object Notation: A human friendly syntax for storing and exchanging data">JSON</abbr> object</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-false_str"></span>
+              character(kind=CK, len=5),
+            </td>
+              <td>protected</td>
+            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>false_str</strong></td>
+<td> =</td>
+                <td>CK_&#39;false&#39;</td>
+            <td>
+                <p><abbr title="JavaScript Object Notation: A human friendly syntax for storing and exchanging data">JSON</abbr> logical False string</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-formfeed"></span>
+              character(kind=CK, len=*),
+            </td>
+              <td>public,</td>
+            <td>
+parameter               
+            </td>
+            <td>::</td>
+            <td><strong>formfeed</strong></td>
+<td> =</td>
+                <td>achar(12, kind=CK)</td>
+            <td>
+                <p><abbr title="JavaScript Object Notation: A human friendly syntax for storing and exchanging data">JSON</abbr> special character</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-horizontal_tab"></span>
+              character(kind=CK, len=*),
+            </td>
+              <td>public,</td>
+            <td>
+parameter               
+            </td>
+            <td>::</td>
+            <td><strong>horizontal_tab</strong></td>
+<td> =</td>
+                <td>achar(9, kind=CK)</td>
+            <td>
+                <p><abbr title="JavaScript Object Notation: A human friendly syntax for storing and exchanging data">JSON</abbr> special character</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-int_fmt"></span>
+              character(kind=CDK, len=*),
+            </td>
+              <td>public,</td>
+            <td>
+parameter               
+            </td>
+            <td>::</td>
+            <td><strong>int_fmt</strong></td>
+<td> =</td>
+                <td>&#39;(ss,I0)&#39;</td>
+            <td>
+                <p>minimum width format for integers</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-iomsg_len"></span>
+              integer(kind=IK),
+            </td>
+              <td>public,</td>
+            <td>
+parameter               
+            </td>
+            <td>::</td>
+            <td><strong>iomsg_len</strong></td>
+<td> =</td>
+                <td>256_IK</td>
+            <td>
+                <p>length of <code>iomsg</code> strings used in IO statements</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-json_array"></span>
+              integer(kind=IK),
+            </td>
+              <td>public,</td>
+            <td>
+parameter               
+            </td>
+            <td>::</td>
+            <td><strong>json_array</strong></td>
+<td> =</td>
+                <td>3</td>
+            <td>
+                <p>Array <abbr title="JavaScript Object Notation: A human friendly syntax for storing and exchanging data">JSON</abbr> data type
+(see <a href="../proc/json_file_variable_info.html">json_file_variable_info</a> and <a href="../proc/json_info.html">json_info</a>)</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-json_double"></span>
+              integer(kind=IK),
+            </td>
+              <td>public,</td>
+            <td>
+parameter               
+            </td>
+            <td>::</td>
+            <td><strong>json_double</strong></td>
+<td> =</td>
+                <td>json_real</td>
+            <td>
+                <p>Equivalent to <code>json_real</code> for
+backward compatibility.</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-json_ext"></span>
+              character(kind=CDK, len=*),
+            </td>
+              <td>public,</td>
+            <td>
+parameter               
+            </td>
+            <td>::</td>
+            <td><strong>json_ext</strong></td>
+<td> =</td>
+                <td>&#39;.json&#39;</td>
+            <td>
+                <p><abbr title="JavaScript Object Notation: A human friendly syntax for storing and exchanging data">JSON</abbr> file extension</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-json_integer"></span>
+              integer(kind=IK),
+            </td>
+              <td>public,</td>
+            <td>
+parameter               
+            </td>
+            <td>::</td>
+            <td><strong>json_integer</strong></td>
+<td> =</td>
+                <td>5</td>
+            <td>
+                <p>Integer <abbr title="JavaScript Object Notation: A human friendly syntax for storing and exchanging data">JSON</abbr> data type (<code>integer(IK)</code>)
+(see <a href="../proc/json_file_variable_info.html">json_file_variable_info</a> and <a href="../proc/json_info.html">json_info</a>).</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-json_logical"></span>
+              integer(kind=IK),
+            </td>
+              <td>public,</td>
+            <td>
+parameter               
+            </td>
+            <td>::</td>
+            <td><strong>json_logical</strong></td>
+<td> =</td>
+                <td>4</td>
+            <td>
+                <p>Logical <abbr title="JavaScript Object Notation: A human friendly syntax for storing and exchanging data">JSON</abbr> data type (<code>logical(LK)</code>)
+(see <a href="../proc/json_file_variable_info.html">json_file_variable_info</a> and <a href="../proc/json_info.html">json_info</a>)</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-json_null"></span>
+              integer(kind=IK),
+            </td>
+              <td>public,</td>
+            <td>
+parameter               
+            </td>
+            <td>::</td>
+            <td><strong>json_null</strong></td>
+<td> =</td>
+                <td>1</td>
+            <td>
+                <p>Null <abbr title="JavaScript Object Notation: A human friendly syntax for storing and exchanging data">JSON</abbr> data type
+(see <a href="../proc/json_file_variable_info.html">json_file_variable_info</a> and <a href="../proc/json_info.html">json_info</a>)</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-json_object"></span>
+              integer(kind=IK),
+            </td>
+              <td>public,</td>
+            <td>
+parameter               
+            </td>
+            <td>::</td>
+            <td><strong>json_object</strong></td>
+<td> =</td>
+                <td>2</td>
+            <td>
+                <p>Object <abbr title="JavaScript Object Notation: A human friendly syntax for storing and exchanging data">JSON</abbr> data type
+(see <a href="../proc/json_file_variable_info.html">json_file_variable_info</a> and <a href="../proc/json_info.html">json_info</a>)</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-json_real"></span>
+              integer(kind=IK),
+            </td>
+              <td>public,</td>
+            <td>
+parameter               
+            </td>
+            <td>::</td>
+            <td><strong>json_real</strong></td>
+<td> =</td>
+                <td>6</td>
+            <td>
+                <p>Real number <abbr title="JavaScript Object Notation: A human friendly syntax for storing and exchanging data">JSON</abbr> data type (<code>real(RK)</code>)
+(see <a href="../proc/json_file_variable_info.html">json_file_variable_info</a> and <a href="../proc/json_info.html">json_info</a>)</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-json_string"></span>
+              integer(kind=IK),
+            </td>
+              <td>public,</td>
+            <td>
+parameter               
+            </td>
+            <td>::</td>
+            <td><strong>json_string</strong></td>
+<td> =</td>
+                <td>7</td>
+            <td>
+                <p>String <abbr title="JavaScript Object Notation: A human friendly syntax for storing and exchanging data">JSON</abbr> data type (<code>character(kind=CK)</code>)
+(see <a href="../proc/json_file_variable_info.html">json_file_variable_info</a> and <a href="../proc/json_info.html">json_info</a>)</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-json_unknown"></span>
+              integer(kind=IK),
+            </td>
+              <td>public,</td>
+            <td>
+parameter               
+            </td>
+            <td>::</td>
+            <td><strong>json_unknown</strong></td>
+<td> =</td>
+                <td>0</td>
+            <td>
+                <p>Unknown <abbr title="JavaScript Object Notation: A human friendly syntax for storing and exchanging data">JSON</abbr> data type
+(see <a href="../proc/json_file_variable_info.html">json_file_variable_info</a> and <a href="../proc/json_info.html">json_info</a>)</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-lower"></span>
+              character(kind=CK, len=26),
+            </td>
+              <td>protected</td>
+            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>lower</strong></td>
+<td> =</td>
+                <td>CK_&#39;abcdefghijklmnopqrstuvwxyz&#39;</td>
+            <td>
+                <p>lowercase characters</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-max_integer_str_len"></span>
+              integer(kind=IK),
+            </td>
+              <td>public,</td>
+            <td>
+parameter               
+            </td>
+            <td>::</td>
+            <td><strong>max_integer_str_len</strong></td>
+<td> =</td>
+                <td>256_IK</td>
+            <td>
+                <p>maximum string length of an integer.
+This is totally arbitrary (any way
+to get the compiler to tell us this?)</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-max_numeric_str_len"></span>
+              integer(kind=IK),
+            </td>
+              <td>public,</td>
+            <td>
+parameter               
+            </td>
+            <td>::</td>
+            <td><strong>max_numeric_str_len</strong></td>
+<td> =</td>
+                <td>real_precision+real_exponent_digits+6_IK</td>
+            <td>
+                <p>6 = sign + leading 0 + decimal + &lsquo;E&rsquo; + exponent sign + 1 extra</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-maxexp"></span>
+              integer(kind=IK),
+            </td>
+              <td>public,</td>
+            <td>
+parameter               
+            </td>
+            <td>::</td>
+            <td><strong>maxexp</strong></td>
+<td> =</td>
+                <td>maxexponent(1.0_RK)</td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-minexp"></span>
+              integer(kind=IK),
+            </td>
+              <td>public,</td>
+            <td>
+parameter               
+            </td>
+            <td>::</td>
+            <td><strong>minexp</strong></td>
+<td> =</td>
+                <td>minexponent(1.0_RK)</td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-newline"></span>
+              character(kind=CK, len=*),
+            </td>
+              <td>public,</td>
+            <td>
+parameter               
+            </td>
+            <td>::</td>
+            <td><strong>newline</strong></td>
+<td> =</td>
+                <td>achar(10, kind=CK)</td>
+            <td>
+                <p><abbr title="JavaScript Object Notation: A human friendly syntax for storing and exchanging data">JSON</abbr> special character</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-null_str"></span>
+              character(kind=CK, len=4),
+            </td>
+              <td>protected</td>
+            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>null_str</strong></td>
+<td> =</td>
+                <td>CK_&#39;null&#39;</td>
+            <td>
+                <p><abbr title="JavaScript Object Notation: A human friendly syntax for storing and exchanging data">JSON</abbr> Null variable string</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-print_str_initial_buffer_size"></span>
+              integer(kind=IK),
+            </td>
+              <td>public,</td>
+            <td>
+parameter               
+            </td>
+            <td>::</td>
+            <td><strong>print_str_initial_buffer_size</strong></td>
+<td> =</td>
+                <td>10000_IK</td>
+            <td>
+                <p>initial buffer size for writing <abbr title="JavaScript Object Notation: A human friendly syntax for storing and exchanging data">JSON</abbr> to a string</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-pushed_char_size"></span>
+              integer(kind=IK),
+            </td>
+              <td>public,</td>
+            <td>
+parameter               
+            </td>
+            <td>::</td>
+            <td><strong>pushed_char_size</strong></td>
+<td> =</td>
+                <td>10_IK</td>
+            <td>
+                <p>size for <code>pushed_char</code>
+array in <a href="../type/json_core.html">json_core</a></p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-quotation_mark"></span>
+              character(kind=CK, len=*),
+            </td>
+              <td>public,</td>
+            <td>
+parameter               
+            </td>
+            <td>::</td>
+            <td><strong>quotation_mark</strong></td>
+<td> =</td>
+                <td>CK_&#39;&#34;&#39;</td>
+            <td>
+                <p><abbr title="JavaScript Object Notation: A human friendly syntax for storing and exchanging data">JSON</abbr> special character</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-real_exponent_digits"></span>
+              integer(kind=IK),
+            </td>
+              <td>public,</td>
+            <td>
+parameter               
+            </td>
+            <td>::</td>
+            <td><strong>real_exponent_digits</strong></td>
+<td> =</td>
+                <td>floor(1_IK+log10(real(max(maxexp, abs(maxexp)), kind=RK)))</td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-real_precision"></span>
+              integer(kind=IK),
+            </td>
+              <td>public,</td>
+            <td>
+parameter               
+            </td>
+            <td>::</td>
+            <td><strong>real_precision</strong></td>
+<td> =</td>
+                <td>rp_safety_factor*precision(1.0_RK)+rp_addl_safety</td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-root"></span>
+              character(kind=CK, len=*),
+            </td>
+              <td>public,</td>
+            <td>
+parameter               
+            </td>
+            <td>::</td>
+            <td><strong>root</strong></td>
+<td> =</td>
+                <td>achar(36, kind=CK)</td>
+            <td>
+                <p>(<code>$</code>) root for <a href="../proc/json_get_by_path_default.html">json_get_by_path_default</a></p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-rp_addl_safety"></span>
+              integer(kind=IK),
+            </td>
+              <td>public,</td>
+            <td>
+parameter               
+            </td>
+            <td>::</td>
+            <td><strong>rp_addl_safety</strong></td>
+<td> =</td>
+                <td>2_IK</td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-rp_safety_factor"></span>
+              integer(kind=IK),
+            </td>
+              <td>public,</td>
+            <td>
+parameter               
+            </td>
+            <td>::</td>
+            <td><strong>rp_safety_factor</strong></td>
+<td> =</td>
+                <td>1_IK</td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-seq_chunk_size"></span>
+              integer(kind=IK),
+            </td>
+              <td>public,</td>
+            <td>
+parameter               
+            </td>
+            <td>::</td>
+            <td><strong>seq_chunk_size</strong></td>
+<td> =</td>
+                <td>256_IK</td>
+            <td>
+                <p>chunk size for reading sequential files</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-single_quote"></span>
+              character(kind=CK, len=*),
+            </td>
+              <td>public,</td>
+            <td>
+parameter               
+            </td>
+            <td>::</td>
+            <td><strong>single_quote</strong></td>
+<td> =</td>
+                <td>CK_&#34;&#39;&#34;</td>
+            <td>
+                <p>for JSONPath bracket-notation</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-slash"></span>
+              character(kind=CK, len=*),
+            </td>
+              <td>public,</td>
+            <td>
+parameter               
+            </td>
+            <td>::</td>
+            <td><strong>slash</strong></td>
+<td> =</td>
+                <td>achar(47, kind=CK)</td>
+            <td>
+                <p><abbr title="JavaScript Object Notation: A human friendly syntax for storing and exchanging data">JSON</abbr> special character</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-space"></span>
+              character(kind=CK, len=*),
+            </td>
+              <td>public,</td>
+            <td>
+parameter               
+            </td>
+            <td>::</td>
+            <td><strong>space</strong></td>
+<td> =</td>
+                <td>CK_&#39; &#39;</td>
+            <td>
+                <p>space character</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-star"></span>
+              character(kind=CK, len=*),
+            </td>
+              <td>public,</td>
+            <td>
+parameter               
+            </td>
+            <td>::</td>
+            <td><strong>star</strong></td>
+<td> =</td>
+                <td>CK_&#39;*&#39;</td>
+            <td>
+                <p>for invalid numbers and
+list-directed real output</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-start_array"></span>
+              character(kind=CK, len=*),
+            </td>
+              <td>public,</td>
+            <td>
+parameter               
+            </td>
+            <td>::</td>
+            <td><strong>start_array</strong></td>
+<td> =</td>
+                <td>CK_&#39;[&#39;</td>
+            <td>
+                <p>start of a <abbr title="JavaScript Object Notation: A human friendly syntax for storing and exchanging data">JSON</abbr> array</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-start_array_alt"></span>
+              character(kind=CK, len=*),
+            </td>
+              <td>public,</td>
+            <td>
+parameter               
+            </td>
+            <td>::</td>
+            <td><strong>start_array_alt</strong></td>
+<td> =</td>
+                <td>CK_&#39;(&#39;</td>
+            <td>
+                <p>alternate start of <abbr title="JavaScript Object Notation: A human friendly syntax for storing and exchanging data">JSON</abbr> array for
+<a href="../proc/json_get_by_path_default.html">json_get_by_path_default</a></p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-start_object"></span>
+              character(kind=CK, len=*),
+            </td>
+              <td>public,</td>
+            <td>
+parameter               
+            </td>
+            <td>::</td>
+            <td><strong>start_object</strong></td>
+<td> =</td>
+                <td>CK_&#39;{&#39;</td>
+            <td>
+                <p>start of a <abbr title="JavaScript Object Notation: A human friendly syntax for storing and exchanging data">JSON</abbr> object</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-stream_chunk_size"></span>
+              integer(kind=IK),
+            </td>
+              <td>public,</td>
+            <td>
+parameter               
+            </td>
+            <td>::</td>
+            <td><strong>stream_chunk_size</strong></td>
+<td> =</td>
+                <td>256_IK</td>
+            <td>
+                <p>chunk size for reading stream files</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-this"></span>
+              character(kind=CK, len=*),
+            </td>
+              <td>public,</td>
+            <td>
+parameter               
+            </td>
+            <td>::</td>
+            <td><strong>this</strong></td>
+<td> =</td>
+                <td>CK_&#39;@&#39;</td>
+            <td>
+                <p>&lsquo;this&rsquo; for <a href="../proc/json_get_by_path_default.html">json_get_by_path_default</a></p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-tilde"></span>
+              character(kind=CK, len=*),
+            </td>
+              <td>public,</td>
+            <td>
+parameter               
+            </td>
+            <td>::</td>
+            <td><strong>tilde</strong></td>
+<td> =</td>
+                <td>CK_&#39;~&#39;</td>
+            <td>
+                <p>RFC 6901 escape character</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-true_str"></span>
+              character(kind=CK, len=4),
+            </td>
+              <td>protected</td>
+            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>true_str</strong></td>
+<td> =</td>
+                <td>CK_&#39;true&#39;</td>
+            <td>
+                <p><abbr title="JavaScript Object Notation: A human friendly syntax for storing and exchanging data">JSON</abbr> logical True string</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-unit2str"></span>
+              integer(kind=IK),
+            </td>
+              <td>public,</td>
+            <td>
+parameter               
+            </td>
+            <td>::</td>
+            <td><strong>unit2str</strong></td>
+<td> =</td>
+                <td>-1_IK</td>
+            <td>
+                <p>unit number to cause stuff to be
+output to strings rather than files.
+See 9.5.6.12 in the F2003/08 standard</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-upper"></span>
+              character(kind=CK, len=26),
+            </td>
+              <td>protected</td>
+            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>upper</strong></td>
+<td> =</td>
+                <td>CK_&#39;ABCDEFGHIJKLMNOPQRSTUVWXYZ&#39;</td>
+            <td>
+                <p>uppercase characters</p>
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+        </section>
+        <br>
+
+
+
+
+
+
+
+
+
+    </div>
+  </div>
+
+      <hr>
+    </div> <!-- /container -->
+    <footer>
+      <div class="container">
+        <div class="row justify-content-between">
+          <div class="col">
+            <p>
+              JSON-Fortran
+ was developed by Jacob Williams<br>              &copy; 2026 
+</p>
+          </div>
+          <div class="col">
+            <p class="text-end">
+              Documentation generated by
+              <a href="https://github.com/Fortran-FOSS-Programmers/ford">FORD</a>
+ on 2026-12-14 03:44 +0000             </p>
+          </div>
+        </div>
+        <br>
+      </div> <!-- /container -->
+    </footer>
+  </body>
+</html>

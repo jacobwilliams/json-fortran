@@ -1,0 +1,999 @@
+<!-- -*- mode: jinja2 -*- -->
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+      <meta name="description" content="JSON-Fortran – A Modern Fortran JSON API">
+    <meta name="author" content="Jacob Williams" >
+    <link rel="icon" href="../favicon.png">
+
+    <title>json_parse_file &ndash; JSON-Fortran</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+          integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+            integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    <!-- Font Awesome -->
+    <link href="../css/fontawesome.min.css" rel="stylesheet">
+    <link href="../css/brands.min.css" rel="stylesheet">
+    <link href="../css/regular.min.css" rel="stylesheet">
+    <link href="../css/solid.min.css" rel="stylesheet">
+    <link href="../css/v4-font-face.min.css" rel="stylesheet">
+    <link href="../css/v4-shims.min.css" rel="stylesheet">
+    <!-- MathJax -->
+    <script type="text/x-mathjax-config">
+      MathJax.Hub.Config({
+        TeX: { equationNumbers: { autoNumber: "AMS" } }
+      });
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@2.7.9/MathJax.js?config=TeX-AMS-MML_HTMLorMML" async
+            integrity="sha256-DViIOMYdwlM/axqoGDPeUyf0urLoHMN4QACBKyB58Uw=" crossorigin="anonymous"></script>
+    <!-- Other scripts and stylesheets -->
+    <link href="../css/local.css" rel="stylesheet">
+    <link href="../css/pygments.css" rel="stylesheet">
+    <script src="../js/svg-pan-zoom.min.js"></script>
+  </head>
+
+  <body>
+
+    <!-- Fixed navbar -->
+    <div class="container-fluid mb-sm-4 mb-xl-2">
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+        <div class="container">
+          <a class="navbar-brand" href="../index.html">JSON-Fortran <small>10.2.0</small></a>
+          <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbar"
+                  aria-expanded="false" aria-controls="navbar" aria-label="Toggle navigation">
+                  <span class="navbar-toggler-icon">
+          </button>
+
+          <div id="navbar" class="navbar-collapse collapse">
+            <ul class="navbar-nav">
+                <li class="nav-item"><a class="nav-link" href="../page/index.html">Other Docs</a></li>
+                  <li class="nav-item">
+                    <a class="nav-link" href="../lists/files.html">Source Files</a>
+                  </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/modules.html">Modules</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/procedures.html">Procedures</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/absint.html">Abstract Interfaces</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/types.html">Derived Types</a>
+                </li>
+            </ul>
+              <div class="d-flex align-items-end flex-grow-1">
+                <form action="../search.html" role="search" class="ms-auto">
+                  <input type="text" class="form-control" aria-label="Search" placeholder="Search" name="q" id="tipue_search_input" autocomplete="off" required>
+                </form>
+              </div>
+          </div><!--/.nav-collapse -->
+        </div>
+      </nav>
+    </div>
+
+    <div class="container">
+  <div class="row">
+    <h1>json_parse_file
+      <small>Subroutine</small>
+      
+    </h1>
+      <div class="container p-2 mb-4 bg-light border rounded-3">
+    <div class="row align-items-center justify-content-between" id="info-bar">
+      <div class="col">
+        <ul class="list-inline" style="margin-bottom:0px;display:inline">
+
+            <li class="list-inline-item" id="statements"><i class="fa fa-list-ol"></i>
+              <a data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-html="true"
+                 title=" 0.8% of total for procedures.">71 statements</a>
+            </li>
+
+            <li class="list-inline-item" id="source-file">
+              <i class="fa fa-code"></i>
+              <a href="../src/json_value_module.F90"> Source File</a>
+            </li>
+        </ul>
+      </div>
+      <div class="col">
+        <nav aria-label="breadcrumb">
+          <ol class="breadcrumb justify-content-end mb-0">
+                <li class="breadcrumb-item"><a href='../sourcefile/json_value_module.f90.html'>json_value_module.F90</a></li>
+                <li class="breadcrumb-item"><a href='../module/json_value_module.html'>json_value_module</a></li>
+            <li class="breadcrumb-item active" aria-current="page">json_parse_file</li>
+          </ol>
+        </nav>
+      </div>
+    </div>
+  </div>
+  <script>
+    // Enable Bootstrap tooltips
+    (function () {
+      const tooltipTriggerList = document.querySelectorAll('[data-bs-toggle="tooltip"]')
+      const tooltipList = [...tooltipTriggerList].map(tooltipTriggerEl => new bootstrap.Tooltip(tooltipTriggerEl))
+    })();
+  </script>
+
+  </div>
+  
+  <div class="row">
+    <div class="col-md-3 hidden-xs hidden-sm visible-md visible-lg">
+      <div id="sidebar">
+      <h3>Contents</h3>
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+    <div class="card card-primary">
+      <div class="card-header text-left"><h3 class="card-title">Source Code</h3></div>
+      <div class="list-group">
+        <a class="list-group-item" href="../proc/json_parse_file.html#src">json_parse_file</a>
+      </div>
+    </div>
+
+
+  </div>
+
+    </div>
+    
+    <div class="col-md-9" id='text'>
+    <h2>private  subroutine json_parse_file(json, file, p, unit, close_unit_if_open)  
+</h2>
+    
+
+    <p>Parse the <abbr title="JavaScript Object Notation: A human friendly syntax for storing and exchanging data">JSON</abbr> file and populate the <a href="../type/json_value.html">json_value</a> tree.</p>
+<h3 id="inputs">Inputs</h3>
+<p>The inputs can be:</p>
+<ul>
+<li><code>file</code> &amp; <code>unit</code> : the specified unit is used to read <abbr title="JavaScript Object Notation: A human friendly syntax for storing and exchanging data">JSON</abbr> from file.
+                      [note if unit is already open, then the filename is ignored]</li>
+<li><code>file</code>          : <abbr title="JavaScript Object Notation: A human friendly syntax for storing and exchanging data">JSON</abbr> is read from file using internal unit number</li>
+</ul>
+<h3 id="example">Example</h3>
+<div class="codehilite"><pre><span></span><code><span class="w">    </span><span class="k">type</span><span class="p">(</span><span class="n">json_core</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">json</span><span class="w"></span>
+<span class="w">    </span><span class="k">type</span><span class="p">(</span><span class="n">json_value</span><span class="p">),</span><span class="k">pointer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">p</span><span class="w"></span>
+<span class="w">    </span><span class="k">call </span><span class="n">json</span><span class="p">%</span><span class="n">load</span><span class="p">(</span><span class="k">file</span><span class="o">=</span><span class="s1">&#39;myfile.json&#39;</span><span class="p">,</span><span class="w"> </span><span class="n">p</span><span class="o">=</span><span class="n">p</span><span class="p">)</span><span class="w"></span>
+</code></pre></div>
+
+<h3 id="history">History</h3>
+<ul>
+<li>Jacob Williams : 01/13/2015 : added read from string option.</li>
+<li>Izaak Beekman  : 03/08/2015 : moved read from string to separate
+    subroutine, and error annotation to separate subroutine.</li>
+</ul>
+<div class="alert alert-info">
+<p class="alert-title h4">Note</p>
+<p>When calling this routine, any exceptions thrown from previous
+      calls will automatically be cleared.</p>
+</div>
+
+    <h3>Type Bound</h3>
+    <p><a href='../type/json_core.html'>json_core</a></p>
+
+    <h3>Arguments</h3>
+        <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-json~183"></span>
+              class(<a href='../type/json_core.html'>json_core</a>),
+            </td>
+<td>intent(inout)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>json</strong></td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-file"></span>
+              character(kind=CDK, len=*),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>file</strong></td>
+            <td>
+                <p><abbr title="JavaScript Object Notation: A human friendly syntax for storing and exchanging data">JSON</abbr> file name</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-p~135"></span>
+              type(<a href='../type/json_value.html'>json_value</a>),
+            </td>
+<td></td>
+              <td></td>            <td>
+              pointer
+            </td>
+            <td>::</td>
+            <td><strong>p</strong></td>
+            <td>
+                <p>output structure</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-unit~3"></span>
+              integer(kind=IK),
+            </td>
+<td>intent(in),</td>
+              <td>optional</td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>unit</strong></td>
+            <td>
+                <p>file unit number (/= 0)</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-close_unit_if_open"></span>
+              logical(kind=LK),
+            </td>
+<td>intent(in),</td>
+              <td>optional</td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>close_unit_if_open</strong></td>
+            <td>
+                <p>if true, close unit if it was already open [defaults to true]</p>
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+    <br>
+    <div class="card">
+      <div class="card-header">
+  <h3 class="card-title">Calls</h3>
+      </div>
+      <div class="card-body">
+  <div class="depgraph"><?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 14.1.2 (20260126.1125)
+ -->
+<!-- Title: proc~~json_parse_file~~CallsGraph Pages: 1 -->
+<svg id="procjson_parse_fileCallsGraph" width="641pt" height="179pt"
+ viewBox="0.00 0.00 641.00 179.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="proc~~json_parse_file~~CallsGraph" class="graph" transform="scale(0.455291 0.455291) rotate(0) translate(4 388.27)">
+<title>proc~~json_parse_file~~CallsGraph</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-388.27 1403.89,-388.27 1403.89,4 -4,4"/>
+<!-- proc~json_parse_file -->
+<g id="proc~~json_parse_file~~CallsGraph_node1" class="node">
+<title>proc~json_parse_file</title>
+<polygon fill="none" stroke="black" points="150.27,-150.27 0,-150.27 0,-126 150.27,-126 150.27,-150.27"/>
+<text xml:space="preserve" text-anchor="middle" x="75.13" y="-134.53" font-family="Helvetica,sans-Serif" font-size="10.50">json_core%json_parse_file</text>
+</g>
+<!-- none~throw_exception~2 -->
+<g id="proc~~json_parse_file~~CallsGraph_node2" class="node">
+<title>none~throw_exception~2</title>
+<g id="a_proc~~json_parse_file~~CallsGraph_node2"><a xlink:href="../type/json_core.html#boundprocedure-throw_exception~2" xlink:title="json_core%throw_exception">
+<polygon fill="#a7506f" stroke="#a7506f" points="937.83,-161.27 780.06,-161.27 780.06,-137 937.83,-137 937.83,-161.27"/>
+<text xml:space="preserve" text-anchor="middle" x="858.95" y="-145.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">json_core%throw_exception</text>
+</a>
+</g>
+</g>
+<!-- proc~json_parse_file&#45;&gt;none~throw_exception~2 -->
+<g id="proc~~json_parse_file~~CallsGraph_edge1" class="edge">
+<title>proc~json_parse_file&#45;&gt;none~throw_exception~2</title>
+<path fill="none" stroke="#ff0000" d="M90.76,-150.51C110.93,-166.91 149.01,-195.59 186.27,-211.13 301.33,-259.14 629.72,-320.82 744.06,-271.13 790.92,-250.77 827.26,-200.57 845.34,-171.31"/>
+<polygon fill="#ff0000" stroke="#ff0000" points="848.26,-173.24 850.38,-162.86 842.25,-169.65 848.26,-173.24"/>
+</g>
+<!-- proc~annotate_invalid_json -->
+<g id="proc~~json_parse_file~~CallsGraph_node3" class="node">
+<title>proc~annotate_invalid_json</title>
+<g id="a_proc~~json_parse_file~~CallsGraph_node3"><a xlink:href="../proc/annotate_invalid_json.html" xlink:title="json_core%annotate_invalid_json">
+<polygon fill="#d9534f" stroke="#d9534f" points="405.91,-342.27 218.89,-342.27 218.89,-318 405.91,-318 405.91,-342.27"/>
+<text xml:space="preserve" text-anchor="middle" x="312.4" y="-326.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">json_core%annotate_invalid_json</text>
+</a>
+</g>
+</g>
+<!-- proc~json_parse_file&#45;&gt;proc~annotate_invalid_json -->
+<g id="proc~~json_parse_file~~CallsGraph_edge2" class="edge">
+<title>proc~json_parse_file&#45;&gt;proc~annotate_invalid_json</title>
+<path fill="none" stroke="#ff0000" d="M80.52,-150.54C92.25,-181.85 127.55,-264.4 186.27,-304.13 192.97,-308.67 200.29,-312.43 207.93,-315.56"/>
+<polygon fill="#ff0000" stroke="#ff0000" points="206.5,-318.77 217.09,-318.93 208.91,-312.2 206.5,-318.77"/>
+</g>
+<!-- proc~json_check_all_for_duplicate_keys -->
+<g id="proc~~json_parse_file~~CallsGraph_node4" class="node">
+<title>proc~json_check_all_for_duplicate_keys</title>
+<g id="a_proc~~json_parse_file~~CallsGraph_node4"><a xlink:href="../proc/json_check_all_for_duplicate_keys.html" xlink:title="json_core%json_check_all_for_duplicate_keys">
+<polygon fill="#d9534f" stroke="#d9534f" points="438.54,-108.27 186.27,-108.27 186.27,-84 438.54,-84 438.54,-108.27"/>
+<text xml:space="preserve" text-anchor="middle" x="312.4" y="-92.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">json_core%json_check_all_for_duplicate_keys</text>
+</a>
+</g>
+</g>
+<!-- proc~json_parse_file&#45;&gt;proc~json_check_all_for_duplicate_keys -->
+<g id="proc~~json_parse_file~~CallsGraph_edge3" class="edge">
+<title>proc~json_parse_file&#45;&gt;proc~json_check_all_for_duplicate_keys</title>
+<path fill="none" stroke="#ff0000" d="M141.02,-125.51C155.88,-122.69 171.61,-119.76 186.27,-117.13 198.22,-114.99 210.83,-112.8 223.26,-110.68"/>
+<polygon fill="#ff0000" stroke="#ff0000" points="223.83,-114.13 233.1,-109 222.66,-107.23 223.83,-114.13"/>
+</g>
+<!-- proc~json_initialize -->
+<g id="proc~~json_parse_file~~CallsGraph_node5" class="node">
+<title>proc~json_initialize</title>
+<g id="a_proc~~json_parse_file~~CallsGraph_node5"><a xlink:href="../proc/json_initialize.html" xlink:title="json_core%json_initialize">
+<polygon fill="#d9534f" stroke="#d9534f" points="383.79,-202.27 241.02,-202.27 241.02,-178 383.79,-178 383.79,-202.27"/>
+<text xml:space="preserve" text-anchor="middle" x="312.4" y="-186.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">json_core%json_initialize</text>
+</a>
+</g>
+</g>
+<!-- proc~json_parse_file&#45;&gt;proc~json_initialize -->
+<g id="proc~~json_parse_file~~CallsGraph_edge4" class="edge">
+<title>proc~json_parse_file&#45;&gt;proc~json_initialize</title>
+<path fill="none" stroke="#ff0000" d="M133.09,-150.72C166.34,-158.07 208.51,-167.39 243.49,-175.12"/>
+<polygon fill="#ff0000" stroke="#ff0000" points="242.57,-178.51 253.09,-177.25 244.08,-171.67 242.57,-178.51"/>
+</g>
+<!-- proc~json_parse_end -->
+<g id="proc~~json_parse_file~~CallsGraph_node6" class="node">
+<title>proc~json_parse_end</title>
+<g id="a_proc~~json_parse_file~~CallsGraph_node6"><a xlink:href="../proc/json_parse_end.html" xlink:title="json_core%json_parse_end">
+<polygon fill="#d9534f" stroke="#d9534f" points="389.41,-150.27 235.39,-150.27 235.39,-126 389.41,-126 389.41,-150.27"/>
+<text xml:space="preserve" text-anchor="middle" x="312.4" y="-134.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">json_core%json_parse_end</text>
+</a>
+</g>
+</g>
+<!-- proc~json_parse_file&#45;&gt;proc~json_parse_end -->
+<g id="proc~~json_parse_file~~CallsGraph_edge5" class="edge">
+<title>proc~json_parse_file&#45;&gt;proc~json_parse_end</title>
+<path fill="none" stroke="#ff0000" d="M150.58,-138.13C173.82,-138.13 199.68,-138.13 223.74,-138.13"/>
+<polygon fill="#ff0000" stroke="#ff0000" points="223.51,-141.64 233.51,-138.14 223.51,-134.64 223.51,-141.64"/>
+</g>
+<!-- proc~json_prepare_parser -->
+<g id="proc~~json_parse_file~~CallsGraph_node7" class="node">
+<title>proc~json_prepare_parser</title>
+<g id="a_proc~~json_parse_file~~CallsGraph_node7"><a xlink:href="../proc/json_prepare_parser.html" xlink:title="json_core%json_prepare_parser">
+<polygon fill="#d9534f" stroke="#d9534f" points="402.16,-66.27 222.64,-66.27 222.64,-42 402.16,-42 402.16,-66.27"/>
+<text xml:space="preserve" text-anchor="middle" x="312.4" y="-50.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">json_core%json_prepare_parser</text>
+</a>
+</g>
+</g>
+<!-- proc~json_parse_file&#45;&gt;proc~json_prepare_parser -->
+<g id="proc~~json_parse_file~~CallsGraph_edge6" class="edge">
+<title>proc~json_parse_file&#45;&gt;proc~json_prepare_parser</title>
+<path fill="none" stroke="#ff0000" d="M93.5,-125.59C114.44,-111.1 151.21,-87.65 186.27,-75.13 194.2,-72.3 202.56,-69.85 211.03,-67.72"/>
+<polygon fill="#ff0000" stroke="#ff0000" points="211.8,-71.14 220.74,-65.45 210.21,-64.32 211.8,-71.14"/>
+</g>
+<!-- proc~json_value_create -->
+<g id="proc~~json_parse_file~~CallsGraph_node8" class="node">
+<title>proc~json_value_create</title>
+<g id="a_proc~~json_parse_file~~CallsGraph_node8"><a xlink:href="../proc/json_value_create.html" xlink:title="json_value_create">
+<polygon fill="#d9534f" stroke="#d9534f" points="365.79,-24.27 259.02,-24.27 259.02,0 365.79,0 365.79,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="312.4" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">json_value_create</text>
+</a>
+</g>
+</g>
+<!-- proc~json_parse_file&#45;&gt;proc~json_value_create -->
+<g id="proc~~json_parse_file~~CallsGraph_edge7" class="edge">
+<title>proc~json_parse_file&#45;&gt;proc~json_value_create</title>
+<path fill="none" stroke="#ff0000" d="M85.1,-125.63C102.05,-103.05 141.14,-55.71 186.27,-33.13 204.97,-23.78 227,-18.48 247.32,-15.5"/>
+<polygon fill="#ff0000" stroke="#ff0000" points="247.75,-18.98 257.23,-14.24 246.86,-12.03 247.75,-18.98"/>
+</g>
+<!-- proc~json_throw_exception -->
+<g id="proc~~json_parse_file~~CallsGraph_node13" class="node">
+<title>proc~json_throw_exception</title>
+<g id="a_proc~~json_parse_file~~CallsGraph_node13"><a xlink:href="../proc/json_throw_exception.html" xlink:title="json_core%json_throw_exception">
+<polygon fill="#d9534f" stroke="#d9534f" points="1174.35,-203.27 989.58,-203.27 989.58,-179 1174.35,-179 1174.35,-203.27"/>
+<text xml:space="preserve" text-anchor="middle" x="1081.97" y="-187.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">json_core%json_throw_exception</text>
+</a>
+</g>
+</g>
+<!-- none~throw_exception~2&#45;&gt;proc~json_throw_exception -->
+<g id="proc~~json_parse_file~~CallsGraph_edge8" class="edge">
+<title>none~throw_exception~2&#45;&gt;proc~json_throw_exception</title>
+<path fill="none" stroke="#ff0000" stroke-dasharray="5,2" d="M926.26,-161.74C950.63,-166.37 978.43,-171.65 1003.68,-176.45"/>
+<polygon fill="#ff0000" stroke="#ff0000" points="1002.73,-179.83 1013.21,-178.26 1004.04,-172.95 1002.73,-179.83"/>
+</g>
+<!-- proc~wrap_json_throw_exception -->
+<g id="proc~~json_parse_file~~CallsGraph_node16" class="node">
+<title>proc~wrap_json_throw_exception</title>
+<g id="a_proc~~json_parse_file~~CallsGraph_node16"><a xlink:href="../proc/wrap_json_throw_exception.html" xlink:title="json_core%wrap_json_throw_exception">
+<polygon fill="#d9534f" stroke="#d9534f" points="1190.1,-161.27 973.83,-161.27 973.83,-137 1190.1,-137 1190.1,-161.27"/>
+<text xml:space="preserve" text-anchor="middle" x="1081.97" y="-145.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">json_core%wrap_json_throw_exception</text>
+</a>
+</g>
+</g>
+<!-- none~throw_exception~2&#45;&gt;proc~wrap_json_throw_exception -->
+<g id="proc~~json_parse_file~~CallsGraph_edge9" class="edge">
+<title>none~throw_exception~2&#45;&gt;proc~wrap_json_throw_exception</title>
+<path fill="none" stroke="#ff0000" stroke-dasharray="5,2" d="M938.18,-142.65C945.94,-142.52 953.94,-142.44 962,-142.4"/>
+<polygon fill="#ff0000" stroke="#ff0000" points="961.91,-145.9 971.9,-142.39 961.9,-138.9 961.91,-145.9"/>
+</g>
+<!-- proc~get_current_line_from_file_sequential -->
+<g id="proc~~json_parse_file~~CallsGraph_node9" class="node">
+<title>proc~get_current_line_from_file_sequential</title>
+<g id="a_proc~~json_parse_file~~CallsGraph_node9"><a xlink:href="../proc/get_current_line_from_file_sequential.html" xlink:title="json_core%get_current_line_from_file_sequential">
+<polygon fill="#d9534f" stroke="#d9534f" points="744.06,-342.27 474.54,-342.27 474.54,-318 744.06,-318 744.06,-342.27"/>
+<text xml:space="preserve" text-anchor="middle" x="609.3" y="-326.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">json_core%get_current_line_from_file_sequential</text>
+</a>
+</g>
+</g>
+<!-- proc~annotate_invalid_json&#45;&gt;proc~get_current_line_from_file_sequential -->
+<g id="proc~~json_parse_file~~CallsGraph_edge10" class="edge">
+<title>proc~annotate_invalid_json&#45;&gt;proc~get_current_line_from_file_sequential</title>
+<path fill="none" stroke="#ffda00" d="M406.31,-330.13C424.3,-330.13 443.56,-330.13 462.77,-330.13"/>
+<polygon fill="#ffda00" stroke="#ffda00" points="462.55,-333.64 472.55,-330.14 462.55,-326.64 462.55,-333.64"/>
+</g>
+<!-- proc~get_current_line_from_file_stream -->
+<g id="proc~~json_parse_file~~CallsGraph_node10" class="node">
+<title>proc~get_current_line_from_file_stream</title>
+<g id="a_proc~~json_parse_file~~CallsGraph_node10"><a xlink:href="../proc/get_current_line_from_file_stream.html" xlink:title="json_core%get_current_line_from_file_stream">
+<polygon fill="#d9534f" stroke="#d9534f" points="734.69,-384.27 483.92,-384.27 483.92,-360 734.69,-360 734.69,-384.27"/>
+<text xml:space="preserve" text-anchor="middle" x="609.3" y="-368.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">json_core%get_current_line_from_file_stream</text>
+</a>
+</g>
+</g>
+<!-- proc~annotate_invalid_json&#45;&gt;proc~get_current_line_from_file_stream -->
+<g id="proc~~json_parse_file~~CallsGraph_edge11" class="edge">
+<title>proc~annotate_invalid_json&#45;&gt;proc~get_current_line_from_file_stream</title>
+<path fill="none" stroke="#ffda00" d="M401.88,-342.74C435.49,-347.52 473.98,-353 508.55,-357.93"/>
+<polygon fill="#ffda00" stroke="#ffda00" points="507.74,-361.35 518.13,-359.29 508.72,-354.42 507.74,-361.35"/>
+</g>
+<!-- proc~integer_to_string -->
+<g id="proc~~json_parse_file~~CallsGraph_node11" class="node">
+<title>proc~integer_to_string</title>
+<g id="a_proc~~json_parse_file~~CallsGraph_node11"><a xlink:href="../proc/integer_to_string.html" xlink:title="integer_to_string">
+<polygon fill="#d9534f" stroke="#d9534f" points="659.69,-262.27 558.92,-262.27 558.92,-238 659.69,-238 659.69,-262.27"/>
+<text xml:space="preserve" text-anchor="middle" x="609.3" y="-246.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">integer_to_string</text>
+</a>
+</g>
+</g>
+<!-- proc~annotate_invalid_json&#45;&gt;proc~integer_to_string -->
+<g id="proc~~json_parse_file~~CallsGraph_edge12" class="edge">
+<title>proc~annotate_invalid_json&#45;&gt;proc~integer_to_string</title>
+<path fill="none" stroke="#ffda00" d="M359.81,-317.55C411.55,-303.51 495.29,-280.79 551.06,-265.66"/>
+<polygon fill="#ffda00" stroke="#ffda00" points="551.97,-269.04 560.71,-263.05 550.14,-262.29 551.97,-269.04"/>
+</g>
+<!-- proc~json_traverse -->
+<g id="proc~~json_parse_file~~CallsGraph_node14" class="node">
+<title>proc~json_traverse</title>
+<g id="a_proc~~json_parse_file~~CallsGraph_node14"><a xlink:href="../proc/json_traverse.html" xlink:title="json_core%json_traverse">
+<polygon fill="#d9534f" stroke="#d9534f" points="680.69,-60.27 537.92,-60.27 537.92,-36 680.69,-36 680.69,-60.27"/>
+<text xml:space="preserve" text-anchor="middle" x="609.3" y="-44.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">json_core%json_traverse</text>
+</a>
+</g>
+</g>
+<!-- proc~json_check_all_for_duplicate_keys&#45;&gt;proc~json_traverse -->
+<g id="proc~~json_parse_file~~CallsGraph_edge13" class="edge">
+<title>proc~json_check_all_for_duplicate_keys&#45;&gt;proc~json_traverse</title>
+<path fill="none" stroke="#48ff00" d="M390.89,-83.52C432.71,-76.72 484.31,-68.32 526.75,-61.41"/>
+<polygon fill="#48ff00" stroke="#48ff00" points="527.09,-64.9 536.4,-59.84 525.97,-57.99 527.09,-64.9"/>
+</g>
+<!-- proc~json_initialize&#45;&gt;none~throw_exception~2 -->
+<g id="proc~~json_parse_file~~CallsGraph_edge14" class="edge">
+<title>proc~json_initialize&#45;&gt;none~throw_exception~2</title>
+<path fill="none" stroke="#00ff91" d="M384.19,-197.96C470.08,-205.7 618.93,-213.47 744.06,-191.13 770.86,-186.35 799.61,-175.7 821.52,-166.32"/>
+<polygon fill="#00ff91" stroke="#00ff91" points="822.87,-169.55 830.61,-162.32 820.05,-163.15 822.87,-169.55"/>
+</g>
+<!-- proc~json_initialize&#45;&gt;proc~integer_to_string -->
+<g id="proc~~json_parse_file~~CallsGraph_edge15" class="edge">
+<title>proc~json_initialize&#45;&gt;proc~integer_to_string</title>
+<path fill="none" stroke="#00ff91" d="M371.91,-202.71C402.47,-209.23 440.49,-217.23 474.54,-224.13 498.34,-228.96 524.56,-234.09 547.44,-238.52"/>
+<polygon fill="#00ff91" stroke="#00ff91" points="546.75,-241.95 557.23,-240.41 548.07,-235.08 546.75,-241.95"/>
+</g>
+<!-- proc~json_clear_exceptions -->
+<g id="proc~~json_parse_file~~CallsGraph_node12" class="node">
+<title>proc~json_clear_exceptions</title>
+<g id="a_proc~~json_parse_file~~CallsGraph_node12"><a xlink:href="../proc/json_clear_exceptions.html" xlink:title="json_core%json_clear_exceptions">
+<polygon fill="#d9534f" stroke="#d9534f" points="703.19,-182.27 515.42,-182.27 515.42,-158 703.19,-158 703.19,-182.27"/>
+<text xml:space="preserve" text-anchor="middle" x="609.3" y="-166.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">json_core%json_clear_exceptions</text>
+</a>
+</g>
+</g>
+<!-- proc~json_initialize&#45;&gt;proc~json_clear_exceptions -->
+<g id="proc~~json_parse_file~~CallsGraph_edge16" class="edge">
+<title>proc~json_initialize&#45;&gt;proc~json_clear_exceptions</title>
+<path fill="none" stroke="#00ff91" d="M384.04,-185.34C419.86,-182.91 464.08,-179.92 503.76,-177.23"/>
+<polygon fill="#00ff91" stroke="#00ff91" points="503.84,-180.73 513.58,-176.56 503.37,-173.74 503.84,-180.73"/>
+</g>
+<!-- proc~json_parse_end&#45;&gt;none~throw_exception~2 -->
+<g id="proc~~json_parse_file~~CallsGraph_edge17" class="edge">
+<title>proc~json_parse_end&#45;&gt;none~throw_exception~2</title>
+<path fill="none" stroke="#0091ff" d="M389.75,-126.63C405.92,-123.83 422.84,-120.62 438.54,-117.13 454.75,-113.53 458.09,-109.38 474.54,-107.13 593.23,-90.96 626.14,-86.08 744.06,-107.13 770.86,-111.92 799.61,-122.57 821.52,-131.95"/>
+<polygon fill="#0091ff" stroke="#0091ff" points="820.05,-135.12 830.61,-135.95 822.87,-128.72 820.05,-135.12"/>
+</g>
+<!-- proc~pop_char -->
+<g id="proc~~json_parse_file~~CallsGraph_node15" class="node">
+<title>proc~pop_char</title>
+<g id="a_proc~~json_parse_file~~CallsGraph_node15"><a xlink:href="../proc/pop_char.html" xlink:title="json_core%pop_char">
+<polygon fill="#d9534f" stroke="#d9534f" points="669.81,-140.27 548.79,-140.27 548.79,-116 669.81,-116 669.81,-140.27"/>
+<text xml:space="preserve" text-anchor="middle" x="609.3" y="-124.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">json_core%pop_char</text>
+</a>
+</g>
+</g>
+<!-- proc~json_parse_end&#45;&gt;proc~pop_char -->
+<g id="proc~~json_parse_file~~CallsGraph_edge18" class="edge">
+<title>proc~json_parse_end&#45;&gt;proc~pop_char</title>
+<path fill="none" stroke="#0091ff" d="M389.73,-135.55C435.26,-134 492.68,-132.06 537.24,-130.54"/>
+<polygon fill="#0091ff" stroke="#0091ff" points="537.18,-134.05 547.06,-130.21 536.95,-127.05 537.18,-134.05"/>
+</g>
+<!-- proc~json_traverse&#45;&gt;none~throw_exception~2 -->
+<g id="proc~~json_parse_file~~CallsGraph_edge19" class="edge">
+<title>proc~json_traverse&#45;&gt;none~throw_exception~2</title>
+<path fill="none" stroke="#003fff" d="M680.87,-56.55C701.71,-60.43 724.24,-66.05 744.06,-74.13 777.86,-87.92 812.26,-112.3 834.27,-129.52"/>
+<polygon fill="#003fff" stroke="#003fff" points="832.01,-132.19 842,-135.69 836.37,-126.72 832.01,-132.19"/>
+</g>
+<!-- proc~wrap_json_throw_exception&#45;&gt;none~throw_exception~2 -->
+<g id="proc~~json_parse_file~~CallsGraph_edge21" class="edge">
+<title>proc~wrap_json_throw_exception&#45;&gt;none~throw_exception~2</title>
+<path fill="none" stroke="#ff00bf" d="M973.42,-155.88C965.43,-155.89 957.43,-155.86 949.57,-155.78"/>
+<polygon fill="#ff00bf" stroke="#ff00bf" points="949.74,-152.28 939.69,-155.64 949.64,-159.28 949.74,-152.28"/>
+</g>
+<!-- interface~to_unicode -->
+<g id="proc~~json_parse_file~~CallsGraph_node17" class="node">
+<title>interface~to_unicode</title>
+<g id="a_proc~~json_parse_file~~CallsGraph_node17"><a xlink:href="../interface/to_unicode.html" xlink:title="to_unicode">
+<polygon fill="#a7506f" stroke="#a7506f" points="1296.12,-161.27 1226.1,-161.27 1226.1,-137 1296.12,-137 1296.12,-161.27"/>
+<text xml:space="preserve" text-anchor="middle" x="1261.11" y="-145.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">to_unicode</text>
+</a>
+</g>
+</g>
+<!-- proc~wrap_json_throw_exception&#45;&gt;interface~to_unicode -->
+<g id="proc~~json_parse_file~~CallsGraph_edge20" class="edge">
+<title>proc~wrap_json_throw_exception&#45;&gt;interface~to_unicode</title>
+<path fill="none" stroke="#ff00bf" d="M1190.35,-149.13C1198.74,-149.13 1206.9,-149.13 1214.5,-149.13"/>
+<polygon fill="#ff00bf" stroke="#ff00bf" points="1214.42,-152.64 1224.42,-149.14 1214.42,-145.64 1214.42,-152.64"/>
+</g>
+<!-- proc~to_uni -->
+<g id="proc~~json_parse_file~~CallsGraph_node18" class="node">
+<title>proc~to_uni</title>
+<g id="a_proc~~json_parse_file~~CallsGraph_node18"><a xlink:href="../proc/to_uni.html" xlink:title="to_uni">
+<polygon fill="#d94e8f" stroke="#d94e8f" points="1393.01,-182.27 1339.01,-182.27 1339.01,-158 1393.01,-158 1393.01,-182.27"/>
+<text xml:space="preserve" text-anchor="middle" x="1366.01" y="-166.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">to_uni</text>
+</a>
+</g>
+</g>
+<!-- interface~to_unicode&#45;&gt;proc~to_uni -->
+<g id="proc~~json_parse_file~~CallsGraph_edge22" class="edge">
+<title>interface~to_unicode&#45;&gt;proc~to_uni</title>
+<path fill="none" stroke="#ff0000" stroke-dasharray="5,2" d="M1296.37,-156.13C1306.4,-158.17 1317.4,-160.42 1327.61,-162.5"/>
+<polygon fill="#ff0000" stroke="#ff0000" points="1326.72,-165.89 1337.22,-164.46 1328.12,-159.04 1326.72,-165.89"/>
+</g>
+<!-- proc~to_uni_vec -->
+<g id="proc~~json_parse_file~~CallsGraph_node19" class="node">
+<title>proc~to_uni_vec</title>
+<g id="a_proc~~json_parse_file~~CallsGraph_node19"><a xlink:href="../proc/to_uni_vec.html" xlink:title="to_uni_vec">
+<polygon fill="#d94e8f" stroke="#d94e8f" points="1399.89,-140.27 1332.12,-140.27 1332.12,-116 1399.89,-116 1399.89,-140.27"/>
+<text xml:space="preserve" text-anchor="middle" x="1366.01" y="-124.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">to_uni_vec</text>
+</a>
+</g>
+</g>
+<!-- interface~to_unicode&#45;&gt;proc~to_uni_vec -->
+<g id="proc~~json_parse_file~~CallsGraph_edge23" class="edge">
+<title>interface~to_unicode&#45;&gt;proc~to_uni_vec</title>
+<path fill="none" stroke="#ff0000" stroke-dasharray="5,2" d="M1296.37,-142.14C1304.16,-140.55 1312.54,-138.84 1320.68,-137.18"/>
+<polygon fill="#ff0000" stroke="#ff0000" points="1321.36,-140.62 1330.46,-135.19 1319.96,-133.76 1321.36,-140.62"/>
+</g>
+</g>
+</svg>
+</div>                <script>
+                  var panprocjson_parse_fileCallsGraph = svgPanZoom('#procjson_parse_fileCallsGraph',
+                    {zoomEnabled: true, controlIconsEnabled: true, fit: true, center: true,}
+                  );
+                </script>          <div>
+            <a type="button" class="graph-help" data-bs-toggle="modal" href="#CallsGraph-help-text">Help</a>
+          </div>
+          <div class="modal fade" id="CallsGraph-help-text" tabindex="-1" role="dialog">
+            <div class="modal-dialog modal-lg" role="document">
+              <div class="modal-content">
+                <div class="modal-header">
+                  <h4 class="modal-title" id="-graph-help-label">Graph Key</h4>
+                  <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+<p>Nodes of different colours represent the following: </p>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 14.1.2 (20260126.1125)
+ -->
+<!-- Title: Graph Key Pages: 1 -->
+<svg width="641pt" height="28pt"
+ viewBox="0.00 0.00 641.00 28.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(0.873868 0.873868) rotate(0) translate(4 28.27)">
+<title>Graph Key</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-28.27 729.52,-28.27 729.52,4 -4,4"/>
+<!-- Subroutine -->
+<g id="node1" class="node">
+<title>Subroutine</title>
+<polygon fill="#d9534f" stroke="#d9534f" points="69.27,-24.27 0,-24.27 0,0 69.27,0 69.27,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="34.63" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Subroutine</text>
+</g>
+<!-- Function -->
+<g id="node2" class="node">
+<title>Function</title>
+<polygon fill="#d94e8f" stroke="#d94e8f" points="143.89,-24.27 87.38,-24.27 87.38,0 143.89,0 143.89,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="115.63" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Function</text>
+</g>
+<!-- Interface -->
+<g id="node3" class="node">
+<title>Interface</title>
+<polygon fill="#a7506f" stroke="#a7506f" points="221.39,-24.27 161.88,-24.27 161.88,0 221.39,0 221.39,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="191.63" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Interface</text>
+</g>
+<!-- Type Bound Procedure -->
+<g id="node4" class="node">
+<title>Type Bound Procedure</title>
+<polygon fill="#a7506f" stroke="#a7506f" points="368.27,-24.27 239,-24.27 239,0 368.27,0 368.27,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="303.63" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Type Bound Procedure</text>
+</g>
+<!-- Unknown Procedure Type -->
+<g id="node5" class="node">
+<title>Unknown Procedure Type</title>
+<polygon fill="#777777" stroke="#777777" points="529.39,-24.27 385.88,-24.27 385.88,0 529.39,0 529.39,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="457.63" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Unknown Procedure Type</text>
+</g>
+<!-- Program -->
+<g id="node6" class="node">
+<title>Program</title>
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="603.89,-24.27 547.38,-24.27 547.38,0 603.89,0 603.89,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="575.63" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Program</text>
+</g>
+<!-- This Page&#39;s Entity -->
+<g id="node7" class="node">
+<title>This Page&#39;s Entity</title>
+<polygon fill="none" stroke="black" points="725.52,-24.27 621.75,-24.27 621.75,0 725.52,0 725.52,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="673.63" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50">This Page&#39;s Entity</text>
+</g>
+</g>
+</svg>
+
+<p>Solid arrows point from a procedure to one which it calls. Dashed 
+arrows point from an interface to procedures which implement that interface.
+This could include the module procedures in a generic interface or the
+implementation in a submodule of an interface in a parent module.
+</p>
+ Where possible, edges connecting nodes are
+given different colours to make them easier to distinguish in
+large graphs.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-header">
+  <h3 class="card-title">Called by</h3>
+      </div>
+      <div class="card-body">
+  <div class="depgraph"><?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 14.1.2 (20260126.1125)
+ -->
+<!-- Title: proc~~json_parse_file~~CalledByGraph Pages: 1 -->
+<svg id="procjson_parse_fileCalledByGraph" width="462pt" height="32pt"
+ viewBox="0.00 0.00 462.00 32.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="proc~~json_parse_file~~CalledByGraph" class="graph" transform="scale(1 1) rotate(0) translate(4 28.27)">
+<title>proc~~json_parse_file~~CalledByGraph</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-28.27 457.81,-28.27 457.81,4 -4,4"/>
+<!-- proc~json_parse_file -->
+<g id="proc~~json_parse_file~~CalledByGraph_node1" class="node">
+<title>proc~json_parse_file</title>
+<polygon fill="none" stroke="black" points="453.81,-24.27 303.54,-24.27 303.54,0 453.81,0 453.81,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="378.68" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50">json_core%json_parse_file</text>
+</g>
+<!-- none~load~2 -->
+<g id="proc~~json_parse_file~~CalledByGraph_node2" class="node">
+<title>none~load~2</title>
+<g id="a_proc~~json_parse_file~~CalledByGraph_node2"><a xlink:href="../type/json_core.html#boundprocedure-load~2" xlink:title="json_core%load">
+<polygon fill="#a7506f" stroke="#a7506f" points="267.54,-24.27 172.77,-24.27 172.77,0 267.54,0 267.54,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="220.16" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">json_core%load</text>
+</a>
+</g>
+</g>
+<!-- none~load~2&#45;&gt;proc~json_parse_file -->
+<g id="proc~~json_parse_file~~CalledByGraph_edge1" class="edge">
+<title>none~load~2&#45;&gt;proc~json_parse_file</title>
+<path fill="none" stroke="#ff0000" d="M267.69,-12.13C275.37,-12.13 283.55,-12.13 291.84,-12.13"/>
+<polygon fill="#ff0000" stroke="#ff0000" points="291.66,-15.64 301.66,-12.14 291.66,-8.64 291.66,-15.64"/>
+</g>
+<!-- proc~json_file_load -->
+<g id="proc~~json_parse_file~~CalledByGraph_node3" class="node">
+<title>proc~json_file_load</title>
+<g id="a_proc~~json_parse_file~~CalledByGraph_node3"><a xlink:href="../proc/json_file_load.html" xlink:title="json_file%json_file_load">
+<polygon fill="#d9534f" stroke="#d9534f" points="136.77,-24.27 0,-24.27 0,0 136.77,0 136.77,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="68.38" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">json_file%json_file_load</text>
+</a>
+</g>
+</g>
+<!-- proc~json_file_load&#45;&gt;none~load~2 -->
+<g id="proc~~json_parse_file~~CalledByGraph_edge2" class="edge">
+<title>proc~json_file_load&#45;&gt;none~load~2</title>
+<path fill="none" stroke="#ff0000" d="M137.26,-12.13C145.27,-12.13 153.38,-12.13 161.24,-12.13"/>
+<polygon fill="#ff0000" stroke="#ff0000" points="161,-15.64 171,-12.14 161,-8.64 161,-15.64"/>
+</g>
+</g>
+</svg>
+</div>          <div>
+            <a type="button" class="graph-help" data-bs-toggle="modal" href="#CalledByGraph-help-text">Help</a>
+          </div>
+          <div class="modal fade" id="CalledByGraph-help-text" tabindex="-1" role="dialog">
+            <div class="modal-dialog modal-lg" role="document">
+              <div class="modal-content">
+                <div class="modal-header">
+                  <h4 class="modal-title" id="-graph-help-label">Graph Key</h4>
+                  <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+<p>Nodes of different colours represent the following: </p>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 14.1.2 (20260126.1125)
+ -->
+<!-- Title: Graph Key Pages: 1 -->
+<svg width="641pt" height="28pt"
+ viewBox="0.00 0.00 641.00 28.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(0.873868 0.873868) rotate(0) translate(4 28.27)">
+<title>Graph Key</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-28.27 729.52,-28.27 729.52,4 -4,4"/>
+<!-- Subroutine -->
+<g id="node1" class="node">
+<title>Subroutine</title>
+<polygon fill="#d9534f" stroke="#d9534f" points="69.27,-24.27 0,-24.27 0,0 69.27,0 69.27,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="34.63" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Subroutine</text>
+</g>
+<!-- Function -->
+<g id="node2" class="node">
+<title>Function</title>
+<polygon fill="#d94e8f" stroke="#d94e8f" points="143.89,-24.27 87.38,-24.27 87.38,0 143.89,0 143.89,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="115.63" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Function</text>
+</g>
+<!-- Interface -->
+<g id="node3" class="node">
+<title>Interface</title>
+<polygon fill="#a7506f" stroke="#a7506f" points="221.39,-24.27 161.88,-24.27 161.88,0 221.39,0 221.39,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="191.63" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Interface</text>
+</g>
+<!-- Type Bound Procedure -->
+<g id="node4" class="node">
+<title>Type Bound Procedure</title>
+<polygon fill="#a7506f" stroke="#a7506f" points="368.27,-24.27 239,-24.27 239,0 368.27,0 368.27,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="303.63" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Type Bound Procedure</text>
+</g>
+<!-- Unknown Procedure Type -->
+<g id="node5" class="node">
+<title>Unknown Procedure Type</title>
+<polygon fill="#777777" stroke="#777777" points="529.39,-24.27 385.88,-24.27 385.88,0 529.39,0 529.39,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="457.63" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Unknown Procedure Type</text>
+</g>
+<!-- Program -->
+<g id="node6" class="node">
+<title>Program</title>
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="603.89,-24.27 547.38,-24.27 547.38,0 603.89,0 603.89,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="575.63" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Program</text>
+</g>
+<!-- This Page&#39;s Entity -->
+<g id="node7" class="node">
+<title>This Page&#39;s Entity</title>
+<polygon fill="none" stroke="black" points="725.52,-24.27 621.75,-24.27 621.75,0 725.52,0 725.52,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="673.63" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50">This Page&#39;s Entity</text>
+</g>
+</g>
+</svg>
+
+<p>Solid arrows point from a procedure to one which it calls. Dashed 
+arrows point from an interface to procedures which implement that interface.
+This could include the module procedures in a generic interface or the
+implementation in a submodule of an interface in a parent module.
+</p>
+ Where possible, edges connecting nodes are
+given different colours to make them easier to distinguish in
+large graphs.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <br>
+
+
+    
+    
+
+    
+    
+
+
+
+    
+    <section>
+    <h2><span class="anchor" id="src"></span>Source Code</h2>
+    <div class="hl codehilite"><pre><span></span><span class="w">    </span><span class="k">subroutine </span><span class="n">json_parse_file</span><span class="p">(</span><span class="n">json</span><span class="p">,</span><span class="w"> </span><span class="k">file</span><span class="p">,</span><span class="w"> </span><span class="n">p</span><span class="p">,</span><span class="w"> </span><span class="n">unit</span><span class="p">,</span><span class="w"> </span><span class="n">close_unit_if_open</span><span class="p">)</span><span class="w"></span>
+
+<span class="w">    </span><span class="k">implicit none</span>
+
+<span class="k">    class</span><span class="p">(</span><span class="n">json_core</span><span class="p">),</span><span class="k">intent</span><span class="p">(</span><span class="n">inout</span><span class="p">)</span><span class="w">       </span><span class="kd">::</span><span class="w"> </span><span class="n">json</span><span class="w"></span>
+<span class="w">    </span><span class="kt">character</span><span class="p">(</span><span class="nb">kind</span><span class="o">=</span><span class="n">CDK</span><span class="p">,</span><span class="nb">len</span><span class="o">=*</span><span class="p">),</span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="k">file</span><span class="w">  </span><span class="c">!! JSON file name</span>
+<span class="w">    </span><span class="k">type</span><span class="p">(</span><span class="n">json_value</span><span class="p">),</span><span class="k">pointer</span><span class="w">             </span><span class="kd">::</span><span class="w"> </span><span class="n">p</span><span class="w">     </span><span class="c">!! output structure</span>
+<span class="w">    </span><span class="kt">integer</span><span class="p">(</span><span class="n">IK</span><span class="p">),</span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">),</span><span class="k">optional</span><span class="w">      </span><span class="kd">::</span><span class="w"> </span><span class="n">unit</span><span class="w">  </span><span class="c">!! file unit number (/= 0)</span>
+<span class="w">    </span><span class="kt">logical</span><span class="p">(</span><span class="n">LK</span><span class="p">),</span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">),</span><span class="k">optional</span><span class="w">      </span><span class="kd">::</span><span class="w"> </span><span class="n">close_unit_if_open</span><span class="w"> </span><span class="c">!! if true, close unit if it was already open [defaults to true]</span>
+
+<span class="w">    </span><span class="kt">integer</span><span class="p">(</span><span class="n">IK</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">iunit</span><span class="w">   </span><span class="c">!! file unit actually used</span>
+<span class="w">    </span><span class="kt">integer</span><span class="p">(</span><span class="n">IK</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">istat</span><span class="w">   </span><span class="c">!! iostat flag</span>
+<span class="w">    </span><span class="kt">logical</span><span class="p">(</span><span class="n">LK</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">is_open</span><span class="w"> </span><span class="c">!! if the file is already open</span>
+<span class="w">    </span><span class="kt">logical</span><span class="p">(</span><span class="n">LK</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">has_duplicate</span><span class="w">  </span><span class="c">!! if checking for duplicate keys</span>
+<span class="w">    </span><span class="kt">character</span><span class="p">(</span><span class="nb">kind</span><span class="o">=</span><span class="n">CK</span><span class="p">,</span><span class="nb">len</span><span class="o">=</span><span class="p">:),</span><span class="k">allocatable</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">path</span><span class="w"> </span><span class="c">!! path to any duplicate key</span>
+<span class="w">    </span><span class="kt">logical</span><span class="p">(</span><span class="n">LK</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">unit_was_open</span><span class="w">  </span><span class="c">!! track if unit was already open</span>
+<span class="w">    </span><span class="kt">logical</span><span class="p">(</span><span class="n">LK</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">close_if_open</span><span class="w">  </span><span class="c">!! local copy of `close_unit_if_open`</span>
+<span class="w">    </span><span class="kt">character</span><span class="p">(</span><span class="nb">len</span><span class="o">=</span><span class="n">iomsg_len</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">msg</span><span class="w">  </span><span class="c">!! `iomsg` for `open` statement</span>
+
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nb">present</span><span class="p">(</span><span class="n">close_unit_if_open</span><span class="p">))</span><span class="w"> </span><span class="k">then</span>
+<span class="k">        </span><span class="n">close_if_open</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">close_unit_if_open</span><span class="w"></span>
+<span class="w">    </span><span class="k">else</span>
+<span class="k">        </span><span class="n">close_if_open</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">.</span><span class="n">true</span><span class="p">.</span><span class="w">  </span><span class="c">! default (original) behavior</span>
+<span class="w">    </span><span class="k">end if</span><span class="w"></span>
+
+<span class="w">    </span><span class="c">! clear any exceptions and initialize:</span>
+<span class="w">    </span><span class="k">call </span><span class="n">json</span><span class="p">%</span><span class="n">initialize</span><span class="p">()</span><span class="w"></span>
+<span class="w">    </span><span class="k">call </span><span class="n">json</span><span class="p">%</span><span class="n">prepare_parser</span><span class="p">()</span><span class="w"></span>
+
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="w"> </span><span class="nb">present</span><span class="p">(</span><span class="n">unit</span><span class="p">)</span><span class="w"> </span><span class="p">)</span><span class="w"> </span><span class="k">then</span>
+
+<span class="k">        if</span><span class="w"> </span><span class="p">(</span><span class="n">unit</span><span class="o">==</span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">then</span>
+<span class="k">            call </span><span class="n">json</span><span class="p">%</span><span class="n">throw_exception</span><span class="p">(</span><span class="s1">&#39;Error in json_parse_file: unit number must not be 0.&#39;</span><span class="p">)</span><span class="w"></span>
+<span class="w">            </span><span class="k">return</span>
+<span class="k">        end if</span>
+
+<span class="k">        </span><span class="n">iunit</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">unit</span><span class="w"></span>
+
+<span class="w">        </span><span class="c">! check to see if the file is already open</span>
+<span class="w">        </span><span class="c">! if it is, then use it, otherwise open the file with the name given.</span>
+<span class="w">        </span><span class="k">inquire</span><span class="p">(</span><span class="n">unit</span><span class="o">=</span><span class="n">iunit</span><span class="p">,</span><span class="w"> </span><span class="n">opened</span><span class="o">=</span><span class="n">is_open</span><span class="p">,</span><span class="w"> </span><span class="n">iostat</span><span class="o">=</span><span class="n">istat</span><span class="p">)</span><span class="w"></span>
+<span class="w">        </span><span class="n">unit_was_open</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">istat</span><span class="o">==</span><span class="mi">0</span><span class="w"> </span><span class="p">.</span><span class="nb">and</span><span class="p">.</span><span class="w"> </span><span class="n">is_open</span><span class="p">)</span><span class="w"></span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(.</span><span class="nb">not</span><span class="p">.</span><span class="w"> </span><span class="n">unit_was_open</span><span class="p">)</span><span class="w"> </span><span class="k">then</span><span class="w"></span>
+<span class="w">           </span><span class="c">! open the file</span>
+<span class="w">            </span><span class="k">open</span><span class="w"> </span><span class="p">(</span><span class="w">  </span><span class="n">unit</span><span class="w">        </span><span class="o">=</span><span class="w"> </span><span class="n">iunit</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span><span class="w"></span>
+<span class="w">                    </span><span class="k">file</span><span class="w">        </span><span class="o">=</span><span class="w"> </span><span class="k">file</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span><span class="w"></span>
+<span class="w">                    </span><span class="n">status</span><span class="w">      </span><span class="o">=</span><span class="w"> </span><span class="s1">&#39;OLD&#39;</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span><span class="w"></span>
+<span class="w">                    </span><span class="n">action</span><span class="w">      </span><span class="o">=</span><span class="w"> </span><span class="s1">&#39;READ&#39;</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span><span class="w"></span>
+<span class="w">                    </span><span class="n">form</span><span class="w">        </span><span class="o">=</span><span class="w"> </span><span class="n">form_spec</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span><span class="w"></span>
+<span class="w">                    </span><span class="nb">access</span><span class="w">      </span><span class="o">=</span><span class="w"> </span><span class="n">access_spec</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span><span class="w"></span>
+<span class="w">                    </span><span class="n">iomsg</span><span class="w">       </span><span class="o">=</span><span class="w"> </span><span class="n">msg</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span><span class="w"></span>
+<span class="w">                    </span><span class="n">iostat</span><span class="w">      </span><span class="o">=</span><span class="w"> </span><span class="n">istat</span><span class="w"> </span><span class="p">&amp;</span><span class="w"></span>
+<span class="w">                    </span><span class="n">FILE_ENCODING</span><span class="w"> </span><span class="p">)</span><span class="w"></span>
+<span class="w">            </span><span class="n">close_if_open</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">.</span><span class="n">true</span><span class="p">.</span><span class="w">  </span><span class="c">! we opened it, so we should close it later</span>
+<span class="w">        </span><span class="k">else</span><span class="w"></span>
+<span class="w">            </span><span class="c">! if the file is already open, then we need to make sure</span>
+<span class="w">            </span><span class="c">! that it is open with the correct form/access/etc...</span>
+<span class="w">        </span><span class="k">end if</span>
+
+<span class="k">    else</span><span class="w"></span>
+
+<span class="w">        </span><span class="c">! open the file with a new unit number:</span>
+<span class="w">        </span><span class="n">unit_was_open</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">.</span><span class="n">false</span><span class="p">.</span><span class="w"></span>
+<span class="w">        </span><span class="k">open</span><span class="w"> </span><span class="p">(</span><span class="w">  </span><span class="n">newunit</span><span class="w">     </span><span class="o">=</span><span class="w"> </span><span class="n">iunit</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span><span class="w"></span>
+<span class="w">                </span><span class="k">file</span><span class="w">        </span><span class="o">=</span><span class="w"> </span><span class="k">file</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span><span class="w"></span>
+<span class="w">                </span><span class="n">status</span><span class="w">      </span><span class="o">=</span><span class="w"> </span><span class="s1">&#39;OLD&#39;</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span><span class="w"></span>
+<span class="w">                </span><span class="n">action</span><span class="w">      </span><span class="o">=</span><span class="w"> </span><span class="s1">&#39;READ&#39;</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span><span class="w"></span>
+<span class="w">                </span><span class="n">form</span><span class="w">        </span><span class="o">=</span><span class="w"> </span><span class="n">form_spec</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span><span class="w"></span>
+<span class="w">                </span><span class="nb">access</span><span class="w">      </span><span class="o">=</span><span class="w"> </span><span class="n">access_spec</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span><span class="w"></span>
+<span class="w">                </span><span class="n">iomsg</span><span class="w">       </span><span class="o">=</span><span class="w"> </span><span class="n">msg</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span><span class="w"></span>
+<span class="w">                </span><span class="n">iostat</span><span class="w">      </span><span class="o">=</span><span class="w"> </span><span class="n">istat</span><span class="w"> </span><span class="p">&amp;</span><span class="w"></span>
+<span class="w">                </span><span class="n">FILE_ENCODING</span><span class="w"> </span><span class="p">)</span><span class="w"></span>
+<span class="w">        </span><span class="n">close_if_open</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">.</span><span class="n">true</span><span class="p">.</span><span class="w">  </span><span class="c">! we opened it, so we should close it later</span>
+
+<span class="w">    </span><span class="k">end if</span>
+
+<span class="k">    if</span><span class="w"> </span><span class="p">(</span><span class="n">istat</span><span class="o">==</span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">then</span>
+
+<span class="k">        if</span><span class="w"> </span><span class="p">(</span><span class="n">use_unformatted_stream</span><span class="p">)</span><span class="w"> </span><span class="k">then</span><span class="w"></span>
+<span class="w">            </span><span class="c">! save the file size to be read:</span>
+<span class="w">            </span><span class="k">inquire</span><span class="p">(</span><span class="n">unit</span><span class="o">=</span><span class="n">iunit</span><span class="p">,</span><span class="w"> </span><span class="n">size</span><span class="o">=</span><span class="n">json</span><span class="p">%</span><span class="n">filesize</span><span class="p">,</span><span class="w"> </span><span class="n">iostat</span><span class="o">=</span><span class="n">istat</span><span class="p">)</span><span class="w"></span>
+<span class="w">        </span><span class="k">end if</span><span class="w"></span>
+
+<span class="w">        </span><span class="c">! create the value and associate the pointer</span>
+<span class="w">        </span><span class="k">call </span><span class="n">json_value_create</span><span class="p">(</span><span class="n">p</span><span class="p">)</span><span class="w"></span>
+
+<span class="w">        </span><span class="c">! Note: the name of the root json_value doesn&#39;t really matter,</span>
+<span class="w">        </span><span class="c">!  but we&#39;ll allocate something here just in case.</span>
+<span class="w">        </span><span class="n">p</span><span class="p">%</span><span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">trim</span><span class="p">(</span><span class="k">file</span><span class="p">)</span><span class="w">  </span><span class="c">!use the file name</span>
+
+<span class="w">        </span><span class="c">! parse as a value</span>
+<span class="w">        </span><span class="k">call </span><span class="n">json</span><span class="p">%</span><span class="n">parse_value</span><span class="p">(</span><span class="n">unit</span><span class="o">=</span><span class="n">iunit</span><span class="p">,</span><span class="w"> </span><span class="n">str</span><span class="o">=</span><span class="n">CK_</span><span class="s1">&#39;&#39;</span><span class="p">,</span><span class="w"> </span><span class="k">value</span><span class="o">=</span><span class="n">p</span><span class="p">)</span><span class="w"></span>
+<span class="w">        </span><span class="k">call </span><span class="n">json</span><span class="p">%</span><span class="n">parse_end</span><span class="p">(</span><span class="n">unit</span><span class="o">=</span><span class="n">iunit</span><span class="p">,</span><span class="w"> </span><span class="n">str</span><span class="o">=</span><span class="n">CK_</span><span class="s1">&#39;&#39;</span><span class="p">)</span><span class="w"></span>
+
+<span class="w">        </span><span class="c">! check for errors:</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">json</span><span class="p">%</span><span class="n">exception_thrown</span><span class="p">)</span><span class="w"> </span><span class="k">then</span>
+<span class="k">            call </span><span class="n">json</span><span class="p">%</span><span class="n">annotate_invalid_json</span><span class="p">(</span><span class="n">iunit</span><span class="p">,</span><span class="n">CK_</span><span class="s1">&#39;&#39;</span><span class="p">)</span><span class="w"></span>
+<span class="w">        </span><span class="k">else</span>
+<span class="k">            if</span><span class="w"> </span><span class="p">(.</span><span class="nb">not</span><span class="p">.</span><span class="w"> </span><span class="n">json</span><span class="p">%</span><span class="n">allow_duplicate_keys</span><span class="p">)</span><span class="w"> </span><span class="k">then</span>
+<span class="k">                call </span><span class="n">json</span><span class="p">%</span><span class="n">check_for_duplicate_keys</span><span class="p">(</span><span class="n">p</span><span class="p">,</span><span class="n">has_duplicate</span><span class="p">,</span><span class="n">path</span><span class="o">=</span><span class="n">path</span><span class="p">)</span><span class="w"></span>
+<span class="w">                </span><span class="k">if</span><span class="w"> </span><span class="p">(.</span><span class="nb">not</span><span class="p">.</span><span class="w"> </span><span class="n">json</span><span class="p">%</span><span class="n">exception_thrown</span><span class="p">)</span><span class="w"> </span><span class="k">then</span>
+<span class="k">                    if</span><span class="w"> </span><span class="p">(</span><span class="n">has_duplicate</span><span class="p">)</span><span class="w"> </span><span class="k">then</span>
+<span class="k">                        call </span><span class="n">json</span><span class="p">%</span><span class="n">throw_exception</span><span class="p">(</span><span class="s1">&#39;Error in json_parse_file: &#39;</span><span class="o">//</span><span class="p">&amp;</span><span class="w"></span>
+<span class="w">                                                  </span><span class="s1">&#39;Duplicate key found: &#39;</span><span class="o">//</span><span class="n">path</span><span class="p">)</span><span class="w"></span>
+<span class="w">                    </span><span class="k">end if</span>
+<span class="k">                end if</span>
+<span class="k">            end if</span>
+<span class="k">        end if</span><span class="w"></span>
+
+<span class="w">        </span><span class="c">! close the file only if we opened it, or if user specified to close it</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(.</span><span class="nb">not</span><span class="p">.</span><span class="w"> </span><span class="n">unit_was_open</span><span class="w"> </span><span class="p">.</span><span class="nb">or</span><span class="p">.</span><span class="w"> </span><span class="n">close_if_open</span><span class="p">)</span><span class="w"> </span><span class="k">then</span>
+<span class="k">            close</span><span class="p">(</span><span class="n">unit</span><span class="o">=</span><span class="n">iunit</span><span class="p">,</span><span class="w"> </span><span class="n">iostat</span><span class="o">=</span><span class="n">istat</span><span class="p">,</span><span class="w"> </span><span class="n">iomsg</span><span class="o">=</span><span class="n">msg</span><span class="p">)</span><span class="w"></span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">istat</span><span class="w"> </span><span class="o">/=</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">.</span><span class="nb">and</span><span class="p">.</span><span class="w"> </span><span class="p">.</span><span class="nb">not</span><span class="p">.</span><span class="w"> </span><span class="n">json</span><span class="p">%</span><span class="n">exception_thrown</span><span class="p">)</span><span class="w"> </span><span class="k">then</span>
+<span class="k">                call </span><span class="n">json</span><span class="p">%</span><span class="n">throw_exception</span><span class="p">(</span><span class="s1">&#39;Error closing file : &#39;</span><span class="o">//</span><span class="nb">trim</span><span class="p">(</span><span class="n">msg</span><span class="p">))</span><span class="w"></span>
+<span class="w">            </span><span class="k">end if</span>
+<span class="k">        end if</span>
+
+<span class="k">    else</span>
+
+<span class="k">        call </span><span class="n">json</span><span class="p">%</span><span class="n">throw_exception</span><span class="p">(</span><span class="s1">&#39;Error in json_parse_file: Error opening file: &#39;</span><span class="o">//</span><span class="p">&amp;</span><span class="w"></span>
+<span class="w">                                  </span><span class="nb">trim</span><span class="p">(</span><span class="k">file</span><span class="p">)</span><span class="o">//</span><span class="s1">&#39; : &#39;</span><span class="o">//</span><span class="nb">trim</span><span class="p">(</span><span class="n">msg</span><span class="p">))</span><span class="w"></span>
+<span class="w">        </span><span class="k">nullify</span><span class="p">(</span><span class="n">p</span><span class="p">)</span><span class="w"></span>
+
+<span class="w">    </span><span class="k">end if</span>
+
+<span class="k">    end subroutine </span><span class="n">json_parse_file</span><span class="w"></span>
+</pre></div>
+
+    </section>
+    <br>
+    
+    </div>
+  </div>
+
+      <hr>
+    </div> <!-- /container -->
+    <footer>
+      <div class="container">
+        <div class="row justify-content-between">
+          <div class="col">
+            <p>
+              JSON-Fortran
+ was developed by Jacob Williams<br>              &copy; 2026 
+</p>
+          </div>
+          <div class="col">
+            <p class="text-end">
+              Documentation generated by
+              <a href="https://github.com/Fortran-FOSS-Programmers/ford">FORD</a>
+ on 2026-12-15 02:01 +0000             </p>
+          </div>
+        </div>
+        <br>
+      </div> <!-- /container -->
+    </footer>
+  </body>
+</html>

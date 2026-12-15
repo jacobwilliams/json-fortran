@@ -1,0 +1,829 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+      <meta name="description" content="JSON-Fortran – A Modern Fortran JSON API">
+    <meta name="author" content="Jacob Williams" >
+    <link rel="icon" href="./favicon.png">
+
+    <title> JSON-Fortran </title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+          integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+            integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    <!-- Font Awesome -->
+    <link href="./css/fontawesome.min.css" rel="stylesheet">
+    <link href="./css/brands.min.css" rel="stylesheet">
+    <link href="./css/regular.min.css" rel="stylesheet">
+    <link href="./css/solid.min.css" rel="stylesheet">
+    <link href="./css/v4-font-face.min.css" rel="stylesheet">
+    <link href="./css/v4-shims.min.css" rel="stylesheet">
+    <!-- MathJax -->
+    <script type="text/x-mathjax-config">
+      MathJax.Hub.Config({
+        TeX: { equationNumbers: { autoNumber: "AMS" } }
+      });
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@2.7.9/MathJax.js?config=TeX-AMS-MML_HTMLorMML" async
+            integrity="sha256-DViIOMYdwlM/axqoGDPeUyf0urLoHMN4QACBKyB58Uw=" crossorigin="anonymous"></script>
+    <!-- Other scripts and stylesheets -->
+    <link href="./css/local.css" rel="stylesheet">
+    <link href="./css/pygments.css" rel="stylesheet">
+    <script src="./js/svg-pan-zoom.min.js"></script>
+  </head>
+
+  <body>
+
+    <!-- Fixed navbar -->
+    <div class="container-fluid mb-sm-4 mb-xl-2">
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+        <div class="container">
+          <a class="navbar-brand" href="./index.html">JSON-Fortran </a>
+          <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbar"
+                  aria-expanded="false" aria-controls="navbar" aria-label="Toggle navigation">
+                  <span class="navbar-toggler-icon">
+          </button>
+
+          <div id="navbar" class="navbar-collapse collapse">
+            <ul class="navbar-nav">
+                <li class="nav-item"><a class="nav-link" href="page/index.html">Other Docs</a></li>
+                  <li class="nav-item">
+                    <a class="nav-link" href="./lists/files.html">Source Files</a>
+                  </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="./lists/modules.html">Modules</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="./lists/procedures.html">Procedures</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="./lists/absint.html">Abstract Interfaces</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="./lists/types.html">Derived Types</a>
+                </li>
+            </ul>
+              <div class="d-flex align-items-end flex-grow-1">
+                <form action="./search.html" role="search" class="ms-auto">
+                  <input type="text" class="form-control" aria-label="Search" placeholder="Search" name="q" id="tipue_search_input" autocomplete="off" required>
+                </form>
+              </div>
+          </div><!--/.nav-collapse -->
+        </div>
+      </nav>
+    </div>
+
+    <div class="container">
+  <!-- Main component for a primary marketing message or call to action -->
+    <div class="p-5 mb-4 bg-light border rounded-3" id="jumbotron">
+      <p><abbr title="JavaScript Object Notation: A human friendly syntax for storing and exchanging data">JSON</abbr>-Fortran &ndash; A Modern Fortran <abbr title="JavaScript Object Notation: A human friendly syntax for storing and exchanging data">JSON</abbr> <abbr title="Application Programming Interface: a set of routines, protocols, and tools for building software applications">API</abbr></p>
+        <p> Find us on&hellip;</p>
+      <p>
+        <a class="btn btn-lg btn-primary" href="https://github.com/jacobwilliams/json-fortran" role="button">GitHub</a>
+        
+        
+        
+        
+        <a class="btn btn-lg btn-danger" style="float:right" href="https://github.com/jacobwilliams/json-fortran/releases/latest" role="button">Download the Source</a>
+      </p>
+    </div>
+
+      <div class="row" id='text'>
+        <div class=col-md-8>
+          <h1>JSON-Fortran</h1>
+          <hr>
+<p><img alt="json-fortran" src="media/json-fortran-logo-2.png"></p>
+<p><strong><abbr title="JavaScript Object Notation: A human friendly syntax for storing and exchanging data">JSON</abbr>-Fortran</strong> is a user-friendly, thread-safe, and object-oriented
+<abbr title="Application Programming Interface: a set of routines, protocols, and tools for building software applications">API</abbr> for reading and writing <a href="https://www.json.org"><abbr title="JavaScript Object Notation: A human friendly syntax for storing and exchanging data">JSON</abbr></a> files, written
+in modern Fortran.</p>
+<div class="toc">
+<ul>
+<li><a href="#features">Features</a></li>
+<li><a href="#installation">Installation</a><ul>
+<li><a href="#fortran-package-manager-fpm">Fortran Package Manager (fpm)</a></li>
+<li><a href="#cmake">CMake</a></li>
+<li><a href="#package-managers">Package managers</a></li>
+<li><a href="#compiler-requirements">Compiler requirements</a></li>
+</ul>
+</li>
+<li><a href="#quick-start">Quick start</a><ul>
+<li><a href="#reading-a-json-file">Reading a JSON file</a></li>
+<li><a href="#writing-a-json-file">Writing a JSON file</a></li>
+</ul>
+</li>
+<li><a href="#path-syntax">Path syntax</a></li>
+<li><a href="#working-with-the-json-tree">Working with the JSON tree</a><ul>
+<li><a href="#building-a-structure">Building a structure</a></li>
+<li><a href="#reading-and-looping-over-elements">Reading and looping over elements</a></li>
+<li><a href="#checking-the-type-of-a-value">Checking the type of a value</a></li>
+<li><a href="#arrays-of-mixed-types">Arrays of mixed types</a></li>
+<li><a href="#moving-between-the-two-apis">Moving between the two APIs</a></li>
+<li><a href="#reading-and-writing-derived-types">Reading and writing derived types</a></li>
+</ul>
+</li>
+<li><a href="#error-handling">Error handling</a></li>
+<li><a href="#settings">Settings</a></li>
+<li><a href="#kinds-and-unicode">Kinds and Unicode</a></li>
+<li><a href="#thread-safety">Thread safety</a></li>
+<li><a href="#more-examples-and-documentation">More examples and documentation</a></li>
+<li><a href="#releases">Releases</a></li>
+<li><a href="#license">License</a></li>
+</ul>
+</div>
+<h2 id="features">Features</h2>
+<ul>
+<li>Read <abbr title="JavaScript Object Notation: A human friendly syntax for storing and exchanging data">JSON</abbr> from files or strings and write it to files, strings, or the console.</li>
+<li>Get and set values using simple path strings such as <code>'data.points(2).x'</code>.</li>
+<li>Supports all <abbr title="JavaScript Object Notation: A human friendly syntax for storing and exchanging data">JSON</abbr> types: objects, arrays, strings, numbers, logicals, and <code>null</code>.</li>
+<li>Scalar and vector getters and setters for <code>integer</code>, <code>real</code>, <code>logical</code>, and <code>character</code> data.</li>
+<li>Two levels of <abbr title="Application Programming Interface: a set of routines, protocols, and tools for building software applications">API</abbr>: the high-level <a href="type/json_file.html">json_file</a> class for everyday
+  use, and the low-level <a href="type/json_core.html">json_core</a>/<a href="type/json_value.html">json_value</a> classes for full
+  control over the <abbr title="JavaScript Object Notation: A human friendly syntax for storing and exchanging data">JSON</abbr> tree.</li>
+<li>No global state: each <a href="type/json_core.html">json_core</a> instance has its own settings and
+  error status, so the library is thread-safe.</li>
+<li>Errors are reported via status flags rather than stopping the program.</li>
+<li>Many options for parsing and printing (see <a href="#settings">Settings</a>).</li>
+<li>Optional Unicode (UCS-4) support, and selectable real and integer kinds.</li>
+<li>Builds with fpm, CMake, and Visual Studio; also available from
+  conda-forge and Homebrew.</li>
+</ul>
+<h2 id="installation">Installation</h2>
+<h3 id="fortran-package-manager-fpm">Fortran Package Manager (fpm)</h3>
+<p>The easiest way to use <abbr title="JavaScript Object Notation: A human friendly syntax for storing and exchanging data">JSON</abbr>-Fortran in your own project is with
+<a href="https://fpm.fortran-lang.org">fpm</a>. Add it to the dependencies in your
+<code>fpm.toml</code>:</p>
+<div class="codehilite"><pre><span></span><code><span class="k">[dependencies]</span><span class="w"></span>
+<span class="n">json-fortran</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">git</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;https://github.com/jacobwilliams/json-fortran.git&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">tag</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;10.2.0&quot;</span><span class="w"> </span><span class="p">}</span><span class="w"></span>
+</code></pre></div>
+
+<p>To use different integer or real kinds (see <a href="#kinds-and-unicode">Kinds and Unicode</a>),
+add the corresponding features, for example <code>features = ["int64", "real128"]</code>.
+Features require fpm 0.14 or later.</p>
+<h3 id="cmake">CMake</h3>
+<div class="codehilite"><pre><span></span><code>mkdir build <span class="o">&amp;&amp;</span> <span class="nb">cd</span> build
+cmake ..
+make
+make install
+</code></pre></div>
+
+<p><code>make check</code> builds and runs the unit tests. Once installed, other CMake
+projects can find the library with
+<code>find_package(jsonfortran-${CMAKE_Fortran_COMPILER_ID})</code> and link to the
+<code>jsonfortran::jsonfortran</code> (shared) or
+<code>jsonfortran::jsonfortran-static</code> targets.</p>
+<h3 id="package-managers">Package managers</h3>
+<div class="codehilite"><pre><span></span><code>conda install --channel conda-forge json-fortran   <span class="c1"># conda (macOS and Linux)</span>
+brew install json-fortran                          <span class="c1"># Homebrew (macOS)</span>
+</code></pre></div>
+
+<p>Other build options (Visual Studio, pixi) are described in the
+<a href="page/README.html">README</a>.</p>
+<h3 id="compiler-requirements">Compiler requirements</h3>
+<p><abbr title="JavaScript Object Notation: A human friendly syntax for storing and exchanging data">JSON</abbr>-Fortran uses Fortran 2003/2008 features such as allocatable
+character strings, type-bound procedures, and <code>newunit</code>. It is tested with
+recent versions of GNU gfortran and Intel Fortran.</p>
+<h2 id="quick-start">Quick start</h2>
+<p>Everything is available by using a single module:</p>
+<div class="codehilite"><pre><span></span><code><span class="k">use </span><span class="n">json_module</span><span class="w"></span>
+</code></pre></div>
+
+<h3 id="reading-a-json-file">Reading a <abbr title="JavaScript Object Notation: A human friendly syntax for storing and exchanging data">JSON</abbr> file</h3>
+<p>Suppose the file <code>config.json</code> contains:</p>
+<div class="codehilite"><pre><span></span><code><span class="p">{</span><span class="w"></span>
+<span class="w">  </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;example&quot;</span><span class="p">,</span><span class="w"></span>
+<span class="w">  </span><span class="nt">&quot;version&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"></span>
+<span class="w">  </span><span class="nt">&quot;data&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"></span>
+<span class="w">    </span><span class="nt">&quot;tolerance&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">1.0e-6</span><span class="p">,</span><span class="w"></span>
+<span class="w">    </span><span class="nt">&quot;values&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="mf">1.0</span><span class="p">,</span><span class="w"> </span><span class="mf">2.0</span><span class="p">,</span><span class="w"> </span><span class="mf">3.0</span><span class="p">],</span><span class="w"></span>
+<span class="w">    </span><span class="nt">&quot;enabled&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="w"></span>
+<span class="w">  </span><span class="p">}</span><span class="w"></span>
+<span class="p">}</span><span class="w"></span>
+</code></pre></div>
+
+<p>It can be read with the <a href="type/json_file.html">json_file</a> class:</p>
+<div class="codehilite"><pre><span></span><code><span class="k">program </span><span class="n">read_example</span><span class="w"></span>
+
+<span class="w">  </span><span class="k">use </span><span class="n">json_module</span><span class="p">,</span><span class="w"> </span><span class="n">rk</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">json_rk</span><span class="p">,</span><span class="w"> </span><span class="n">ik</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">json_ik</span><span class="w"></span>
+
+<span class="w">  </span><span class="k">implicit none</span>
+
+<span class="k">  type</span><span class="p">(</span><span class="n">json_file</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">json</span><span class="w"></span>
+<span class="w">  </span><span class="kt">character</span><span class="p">(</span><span class="nb">len</span><span class="o">=</span><span class="p">:),</span><span class="w"> </span><span class="k">allocatable</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">name</span><span class="w"></span>
+<span class="w">  </span><span class="kt">integer</span><span class="p">(</span><span class="n">ik</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">version</span><span class="p">,</span><span class="w"> </span><span class="n">max_iter</span><span class="w"></span>
+<span class="w">  </span><span class="kt">real</span><span class="p">(</span><span class="n">rk</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">tol</span><span class="w"></span>
+<span class="w">  </span><span class="kt">real</span><span class="p">(</span><span class="n">rk</span><span class="p">),</span><span class="w"> </span><span class="k">dimension</span><span class="p">(:),</span><span class="w"> </span><span class="k">allocatable</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">values</span><span class="w"></span>
+<span class="w">  </span><span class="kt">logical</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">enabled</span><span class="p">,</span><span class="w"> </span><span class="n">found</span><span class="w"></span>
+
+<span class="w">  </span><span class="k">call </span><span class="n">json</span><span class="p">%</span><span class="n">load</span><span class="p">(</span><span class="n">filename</span><span class="o">=</span><span class="s1">&#39;config.json&#39;</span><span class="p">)</span><span class="w"></span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">json</span><span class="p">%</span><span class="n">failed</span><span class="p">())</span><span class="w"> </span><span class="k">then</span>
+<span class="k">    call </span><span class="n">json</span><span class="p">%</span><span class="n">print_error_message</span><span class="p">()</span><span class="w"></span>
+<span class="w">    </span><span class="k">error stop</span>
+<span class="k">  end if</span>
+
+<span class="k">  call </span><span class="n">json</span><span class="p">%</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;name&#39;</span><span class="p">,</span><span class="w">             </span><span class="n">name</span><span class="p">,</span><span class="w">    </span><span class="n">found</span><span class="p">)</span><span class="w"></span>
+<span class="w">  </span><span class="k">call </span><span class="n">json</span><span class="p">%</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;version&#39;</span><span class="p">,</span><span class="w">          </span><span class="n">version</span><span class="p">,</span><span class="w"> </span><span class="n">found</span><span class="p">)</span><span class="w"></span>
+<span class="w">  </span><span class="k">call </span><span class="n">json</span><span class="p">%</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;data.tolerance&#39;</span><span class="p">,</span><span class="w">   </span><span class="n">tol</span><span class="p">,</span><span class="w">     </span><span class="n">found</span><span class="p">)</span><span class="w"></span>
+<span class="w">  </span><span class="k">call </span><span class="n">json</span><span class="p">%</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;data.values&#39;</span><span class="p">,</span><span class="w">      </span><span class="n">values</span><span class="p">,</span><span class="w">  </span><span class="n">found</span><span class="p">)</span><span class="w"></span>
+<span class="w">  </span><span class="k">call </span><span class="n">json</span><span class="p">%</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;data.enabled&#39;</span><span class="p">,</span><span class="w">     </span><span class="n">enabled</span><span class="p">,</span><span class="w"> </span><span class="n">found</span><span class="p">)</span><span class="w"></span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(.</span><span class="nb">not</span><span class="p">.</span><span class="w"> </span><span class="n">found</span><span class="p">)</span><span class="w"> </span><span class="k">error stop</span><span class="w"> </span><span class="s1">&#39;data.enabled not found&#39;</span><span class="w"></span>
+
+<span class="w">  </span><span class="c">! a default can be supplied for a value that may be missing:</span>
+<span class="w">  </span><span class="k">call </span><span class="n">json</span><span class="p">%</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;data.max_iter&#39;</span><span class="p">,</span><span class="w"> </span><span class="n">max_iter</span><span class="p">,</span><span class="w"> </span><span class="n">found</span><span class="p">,</span><span class="w"> </span><span class="n">default</span><span class="o">=</span><span class="mi">100_ik</span><span class="p">)</span><span class="w"></span>
+
+<span class="w">  </span><span class="k">write</span><span class="p">(</span><span class="o">*</span><span class="p">,</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="n">name</span><span class="p">,</span><span class="w"> </span><span class="n">version</span><span class="p">,</span><span class="w"> </span><span class="n">tol</span><span class="p">,</span><span class="w"> </span><span class="n">values</span><span class="p">,</span><span class="w"> </span><span class="n">enabled</span><span class="p">,</span><span class="w"> </span><span class="n">max_iter</span><span class="w"></span>
+
+<span class="w">  </span><span class="k">call </span><span class="n">json</span><span class="p">%</span><span class="n">destroy</span><span class="p">()</span><span class="w"></span>
+
+<span class="k">end program </span><span class="n">read_example</span><span class="w"></span>
+</code></pre></div>
+
+<p>Each <code>get</code> returns <code>found=.false.</code> if the variable is not present (or has
+the wrong type); in that case an exception is also set, which can be
+checked with <code>json%failed()</code>. If <code>found</code> is present the exception is
+cleared automatically, so it is safe to keep going.</p>
+<p><abbr title="JavaScript Object Notation: A human friendly syntax for storing and exchanging data">JSON</abbr> can also be read from a string:</p>
+<div class="codehilite"><pre><span></span><code><span class="k">call </span><span class="n">json</span><span class="p">%</span><span class="n">deserialize</span><span class="p">(</span><span class="s1">&#39;{&quot;a&quot;: 1, &quot;b&quot;: [true, false]}&#39;</span><span class="p">)</span><span class="w"></span>
+</code></pre></div>
+
+<h3 id="writing-a-json-file">Writing a <abbr title="JavaScript Object Notation: A human friendly syntax for storing and exchanging data">JSON</abbr> file</h3>
+<div class="codehilite"><pre><span></span><code><span class="k">program </span><span class="n">write_example</span><span class="w"></span>
+
+<span class="w">  </span><span class="k">use </span><span class="n">json_module</span><span class="p">,</span><span class="w"> </span><span class="n">rk</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">json_rk</span><span class="w"></span>
+
+<span class="w">  </span><span class="k">implicit none</span>
+
+<span class="k">  type</span><span class="p">(</span><span class="n">json_file</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">json</span><span class="w"></span>
+
+<span class="w">  </span><span class="k">call </span><span class="n">json</span><span class="p">%</span><span class="n">initialize</span><span class="p">(</span><span class="n">compress_vectors</span><span class="o">=</span><span class="p">.</span><span class="n">true</span><span class="p">.)</span><span class="w"></span>
+
+<span class="w">  </span><span class="k">call </span><span class="n">json</span><span class="p">%</span><span class="n">add</span><span class="p">(</span><span class="s1">&#39;name&#39;</span><span class="p">,</span><span class="w">          </span><span class="s1">&#39;example&#39;</span><span class="p">)</span><span class="w"></span>
+<span class="w">  </span><span class="k">call </span><span class="n">json</span><span class="p">%</span><span class="n">add</span><span class="p">(</span><span class="s1">&#39;version&#39;</span><span class="p">,</span><span class="w">       </span><span class="mi">2</span><span class="p">)</span><span class="w"></span>
+<span class="w">  </span><span class="k">call </span><span class="n">json</span><span class="p">%</span><span class="n">add</span><span class="p">(</span><span class="s1">&#39;data.tolerance&#39;</span><span class="p">,</span><span class="w"> </span><span class="mf">1.0e-6_rk</span><span class="p">)</span><span class="w"></span>
+<span class="w">  </span><span class="k">call </span><span class="n">json</span><span class="p">%</span><span class="n">add</span><span class="p">(</span><span class="s1">&#39;data.values&#39;</span><span class="p">,</span><span class="w">   </span><span class="p">[</span><span class="mf">1.0_rk</span><span class="p">,</span><span class="w"> </span><span class="mf">2.0_rk</span><span class="p">,</span><span class="w"> </span><span class="mf">3.0_rk</span><span class="p">])</span><span class="w"></span>
+<span class="w">  </span><span class="k">call </span><span class="n">json</span><span class="p">%</span><span class="n">add</span><span class="p">(</span><span class="s1">&#39;data.enabled&#39;</span><span class="p">,</span><span class="w">  </span><span class="p">.</span><span class="n">true</span><span class="p">.)</span><span class="w"></span>
+
+<span class="w">  </span><span class="k">call </span><span class="n">json</span><span class="p">%</span><span class="k">print</span><span class="p">(</span><span class="s1">&#39;output.json&#39;</span><span class="p">)</span><span class="w">   </span><span class="c">! write to a file</span>
+<span class="w">  </span><span class="k">call </span><span class="n">json</span><span class="p">%</span><span class="k">print</span><span class="p">()</span><span class="w">                </span><span class="c">! write to the console</span>
+
+<span class="w">  </span><span class="k">call </span><span class="n">json</span><span class="p">%</span><span class="n">destroy</span><span class="p">()</span><span class="w"></span>
+
+<span class="k">end program </span><span class="n">write_example</span><span class="w"></span>
+</code></pre></div>
+
+<p><code>add</code> creates any objects in the path that do not already exist. To
+change a value that is already present, use <code>update</code> (which adds the
+variable if it is not there):</p>
+<div class="codehilite"><pre><span></span><code><span class="k">call </span><span class="n">json</span><span class="p">%</span><span class="n">update</span><span class="p">(</span><span class="s1">&#39;version&#39;</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="n">found</span><span class="p">)</span><span class="w"></span>
+</code></pre></div>
+
+<p>To serialize to a string instead of a file:</p>
+<div class="codehilite"><pre><span></span><code><span class="kt">character</span><span class="p">(</span><span class="nb">len</span><span class="o">=</span><span class="p">:),</span><span class="w"> </span><span class="k">allocatable</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">str</span><span class="w"></span>
+<span class="k">call </span><span class="n">json</span><span class="p">%</span><span class="n">serialize</span><span class="p">(</span><span class="n">str</span><span class="p">)</span><span class="w"></span>
+</code></pre></div>
+
+<h2 id="path-syntax">Path syntax</h2>
+<p>Values are located using a path string. By default (<code>path_mode=1</code>), the
+syntax is a subset of JSONPath &ldquo;dot-notation&rdquo;:</p>
+<table>
+<thead>
+<tr>
+<th>Path</th>
+<th>Refers to</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code></td>
+<td>the <code>name</code> member of the root object</td>
+</tr>
+<tr>
+<td><code>data.tolerance</code></td>
+<td>the <code>tolerance</code> member of the <code>data</code> object</td>
+</tr>
+<tr>
+<td><code>data.values(2)</code></td>
+<td>the second element of the <code>values</code> array</td>
+</tr>
+<tr>
+<td><code>data.values[2]</code></td>
+<td>same as above</td>
+</tr>
+<tr>
+<td><code>$</code></td>
+<td>the root</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Array indices are 1-based</strong>, as is usual in Fortran. Two other path
+styles can be selected with <code>initialize</code>:</p>
+<ul>
+<li><code>path_mode=2</code>: <a href="https://tools.ietf.org/html/rfc6901">RFC 6901</a>
+  &ldquo;<abbr title="JavaScript Object Notation: A human friendly syntax for storing and exchanging data">JSON</abbr> Pointer&rdquo; paths, such as <code>/data/values/1</code> (0-based).</li>
+<li><code>path_mode=3</code>: JSONPath &ldquo;bracket-notation&rdquo;, such as
+  <code>$['data']['values'][2]</code>.</li>
+</ul>
+<p>The separator used in the default mode can be changed with
+<code>path_separator</code> (for example to <code>%</code>, if your keys contain a <code>.</code>).
+See <a href="proc/json_get_by_path_default.html">json_get_by_path_default</a>, <a href="proc/json_get_by_path_rfc6901.html">json_get_by_path_rfc6901</a>, and
+<a href="proc/json_get_by_path_jsonpath_bracket.html">json_get_by_path_jsonpath_bracket</a> for the details.</p>
+<h2 id="working-with-the-json-tree">Working with the <abbr title="JavaScript Object Notation: A human friendly syntax for storing and exchanging data">JSON</abbr> tree</h2>
+<p>The <a href="type/json_file.html">json_file</a> class is a convenient wrapper. For full control, use
+the lower-level <a href="type/json_core.html">json_core</a> class, which operates on pointers to
+<a href="type/json_value.html">json_value</a> nodes of the <abbr title="JavaScript Object Notation: A human friendly syntax for storing and exchanging data">JSON</abbr> tree. This is the best choice for
+building complex structures, looping over arrays or object members, or
+when the keys are not known in advance.</p>
+<h3 id="building-a-structure">Building a structure</h3>
+<div class="codehilite"><pre><span></span><code><span class="k">program </span><span class="n">build_example</span><span class="w"></span>
+
+<span class="w">  </span><span class="k">use </span><span class="n">json_module</span><span class="p">,</span><span class="w"> </span><span class="n">rk</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">json_rk</span><span class="p">,</span><span class="w"> </span><span class="n">ik</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">json_ik</span><span class="w"></span>
+
+<span class="w">  </span><span class="k">implicit none</span>
+
+<span class="k">  type</span><span class="p">(</span><span class="n">json_core</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">json</span><span class="w"></span>
+<span class="w">  </span><span class="k">type</span><span class="p">(</span><span class="n">json_value</span><span class="p">),</span><span class="w"> </span><span class="k">pointer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">root</span><span class="p">,</span><span class="w"> </span><span class="n">inp</span><span class="p">,</span><span class="w"> </span><span class="n">arr</span><span class="p">,</span><span class="w"> </span><span class="n">item</span><span class="w"></span>
+<span class="w">  </span><span class="kt">integer</span><span class="p">(</span><span class="n">ik</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">i</span><span class="w"></span>
+
+<span class="w">  </span><span class="k">call </span><span class="n">json</span><span class="p">%</span><span class="n">initialize</span><span class="p">()</span><span class="w"></span>
+
+<span class="w">  </span><span class="k">call </span><span class="n">json</span><span class="p">%</span><span class="n">create_object</span><span class="p">(</span><span class="n">root</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;&#39;</span><span class="p">)</span><span class="w">        </span><span class="c">! the root object</span>
+
+<span class="w">  </span><span class="k">call </span><span class="n">json</span><span class="p">%</span><span class="n">create_object</span><span class="p">(</span><span class="n">inp</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;inputs&#39;</span><span class="p">)</span><span class="w">   </span><span class="c">! a nested object</span>
+<span class="w">  </span><span class="k">call </span><span class="n">json</span><span class="p">%</span><span class="n">add</span><span class="p">(</span><span class="n">root</span><span class="p">,</span><span class="w"> </span><span class="n">inp</span><span class="p">)</span><span class="w"></span>
+<span class="w">  </span><span class="k">call </span><span class="n">json</span><span class="p">%</span><span class="n">add</span><span class="p">(</span><span class="n">inp</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;t0&#39;</span><span class="p">,</span><span class="w"> </span><span class="mf">0.1_rk</span><span class="p">)</span><span class="w"></span>
+<span class="w">  </span><span class="k">call </span><span class="n">json</span><span class="p">%</span><span class="n">add</span><span class="p">(</span><span class="n">inp</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;tf&#39;</span><span class="p">,</span><span class="w"> </span><span class="mf">1.1_rk</span><span class="p">)</span><span class="w"></span>
+<span class="w">  </span><span class="k">call </span><span class="n">json</span><span class="p">%</span><span class="n">add</span><span class="p">(</span><span class="n">inp</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;max_iter&#39;</span><span class="p">,</span><span class="w"> </span><span class="mi">100_ik</span><span class="p">)</span><span class="w"></span>
+
+<span class="w">  </span><span class="k">call </span><span class="n">json</span><span class="p">%</span><span class="n">create_array</span><span class="p">(</span><span class="n">arr</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;points&#39;</span><span class="p">)</span><span class="w">    </span><span class="c">! an array of objects</span>
+<span class="w">  </span><span class="k">call </span><span class="n">json</span><span class="p">%</span><span class="n">add</span><span class="p">(</span><span class="n">root</span><span class="p">,</span><span class="w"> </span><span class="n">arr</span><span class="p">)</span><span class="w"></span>
+<span class="w">  </span><span class="k">do </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="w"></span>
+<span class="w">    </span><span class="k">call </span><span class="n">json</span><span class="p">%</span><span class="n">create_object</span><span class="p">(</span><span class="n">item</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;&#39;</span><span class="p">)</span><span class="w"></span>
+<span class="w">    </span><span class="k">call </span><span class="n">json</span><span class="p">%</span><span class="n">add</span><span class="p">(</span><span class="n">item</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;x&#39;</span><span class="p">,</span><span class="w"> </span><span class="kt">real</span><span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">rk</span><span class="p">))</span><span class="w"></span>
+<span class="w">    </span><span class="k">call </span><span class="n">json</span><span class="p">%</span><span class="n">add</span><span class="p">(</span><span class="n">item</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;y&#39;</span><span class="p">,</span><span class="w"> </span><span class="kt">real</span><span class="p">(</span><span class="n">i</span><span class="o">*</span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">rk</span><span class="p">))</span><span class="w"></span>
+<span class="w">    </span><span class="k">call </span><span class="n">json</span><span class="p">%</span><span class="n">add</span><span class="p">(</span><span class="n">arr</span><span class="p">,</span><span class="w"> </span><span class="n">item</span><span class="p">)</span><span class="w"></span>
+<span class="w">  </span><span class="k">end do</span>
+
+<span class="k">  call </span><span class="n">json</span><span class="p">%</span><span class="k">print</span><span class="p">(</span><span class="n">root</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;build.json&#39;</span><span class="p">)</span><span class="w"></span>
+
+<span class="w">  </span><span class="k">call </span><span class="n">json</span><span class="p">%</span><span class="n">destroy</span><span class="p">(</span><span class="n">root</span><span class="p">)</span><span class="w">   </span><span class="c">! free the memory</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">json</span><span class="p">%</span><span class="n">failed</span><span class="p">())</span><span class="w"> </span><span class="k">call </span><span class="n">json</span><span class="p">%</span><span class="n">print_error_message</span><span class="p">()</span><span class="w"></span>
+
+<span class="k">end program </span><span class="n">build_example</span><span class="w"></span>
+</code></pre></div>
+
+<p>Once a node is added to a parent with <code>add</code>, the parent owns it, so only
+the root needs to be destroyed.</p>
+<h3 id="reading-and-looping-over-elements">Reading and looping over elements</h3>
+<div class="codehilite"><pre><span></span><code><span class="k">program </span><span class="n">loop_example</span><span class="w"></span>
+
+<span class="w">  </span><span class="k">use </span><span class="n">json_module</span><span class="p">,</span><span class="w"> </span><span class="n">rk</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">json_rk</span><span class="p">,</span><span class="w"> </span><span class="n">ik</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">json_ik</span><span class="w"></span>
+
+<span class="w">  </span><span class="k">implicit none</span>
+
+<span class="k">  type</span><span class="p">(</span><span class="n">json_core</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">json</span><span class="w"></span>
+<span class="w">  </span><span class="k">type</span><span class="p">(</span><span class="n">json_value</span><span class="p">),</span><span class="w"> </span><span class="k">pointer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">root</span><span class="p">,</span><span class="w"> </span><span class="n">arr</span><span class="p">,</span><span class="w"> </span><span class="n">item</span><span class="w"></span>
+<span class="w">  </span><span class="kt">real</span><span class="p">(</span><span class="n">rk</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">x</span><span class="w"></span>
+<span class="w">  </span><span class="kt">integer</span><span class="p">(</span><span class="n">ik</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="w"></span>
+<span class="w">  </span><span class="kt">logical</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">found</span><span class="w"></span>
+
+<span class="w">  </span><span class="k">call </span><span class="n">json</span><span class="p">%</span><span class="n">load</span><span class="p">(</span><span class="k">file</span><span class="o">=</span><span class="s1">&#39;build.json&#39;</span><span class="p">,</span><span class="w"> </span><span class="n">p</span><span class="o">=</span><span class="n">root</span><span class="p">)</span><span class="w"></span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">json</span><span class="p">%</span><span class="n">failed</span><span class="p">())</span><span class="w"> </span><span class="k">error stop</span><span class="w"> </span><span class="s1">&#39;error reading file&#39;</span><span class="w"></span>
+
+<span class="w">  </span><span class="k">call </span><span class="n">json</span><span class="p">%</span><span class="n">get</span><span class="p">(</span><span class="n">root</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;points&#39;</span><span class="p">,</span><span class="w"> </span><span class="n">arr</span><span class="p">,</span><span class="w"> </span><span class="n">found</span><span class="p">)</span><span class="w">   </span><span class="c">! pointer to the array</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">found</span><span class="p">)</span><span class="w"> </span><span class="k">then</span>
+<span class="k">    </span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">json</span><span class="p">%</span><span class="nb">count</span><span class="p">(</span><span class="n">arr</span><span class="p">)</span><span class="w">                       </span><span class="c">! number of elements</span>
+<span class="w">    </span><span class="k">do </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="w"></span>
+<span class="w">      </span><span class="k">call </span><span class="n">json</span><span class="p">%</span><span class="n">get_child</span><span class="p">(</span><span class="n">arr</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">item</span><span class="p">)</span><span class="w"></span>
+<span class="w">      </span><span class="k">call </span><span class="n">json</span><span class="p">%</span><span class="n">get</span><span class="p">(</span><span class="n">item</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;x&#39;</span><span class="p">,</span><span class="w"> </span><span class="n">x</span><span class="p">)</span><span class="w"></span>
+<span class="w">      </span><span class="k">write</span><span class="p">(</span><span class="o">*</span><span class="p">,</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">x</span><span class="w"></span>
+<span class="w">    </span><span class="k">end do</span>
+<span class="k">  end if</span>
+
+<span class="k">  call </span><span class="n">json</span><span class="p">%</span><span class="n">destroy</span><span class="p">(</span><span class="n">root</span><span class="p">)</span><span class="w"></span>
+
+<span class="k">end program </span><span class="n">loop_example</span><span class="w"></span>
+</code></pre></div>
+
+<p>Other useful <a href="type/json_core.html">json_core</a> methods include <code>info</code> (type, number of
+children, and name of a node), <code>get_child</code> by name, <code>get_next</code>,
+<code>get_parent</code>, <code>remove</code>, <code>rename</code>, <code>clone</code>, and <code>traverse</code> (which calls a
+user routine for every node in the tree).</p>
+<h3 id="checking-the-type-of-a-value">Checking the type of a value</h3>
+<p>Since <code>get</code> is a generic interface, the type of the value returned is
+determined by the type of the variable passed to it. By default, a value
+is converted to that type if possible (for example, an integer can be
+retrieved as a real, or the string <code>"1"</code> as an integer); use
+<code>strict_type_checking=.true.</code> to prevent this. To find out what type a
+value actually is, use <code>info</code>, which returns one of the type parameters
+<code>json_null</code>, <code>json_object</code>, <code>json_array</code>, <code>json_logical</code>, <code>json_integer</code>,
+<code>json_real</code>, or <code>json_string</code>, along with the number of children (for an
+object or array):</p>
+<div class="codehilite"><pre><span></span><code><span class="kt">integer</span><span class="p">(</span><span class="n">ik</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">var_type</span><span class="p">,</span><span class="w"> </span><span class="n">n_children</span><span class="w"></span>
+<span class="kt">logical</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">found</span><span class="w"></span>
+
+<span class="k">call </span><span class="n">json</span><span class="p">%</span><span class="n">info</span><span class="p">(</span><span class="s1">&#39;data.values&#39;</span><span class="p">,</span><span class="w"> </span><span class="n">found</span><span class="p">,</span><span class="w"> </span><span class="n">var_type</span><span class="p">,</span><span class="w"> </span><span class="n">n_children</span><span class="p">)</span><span class="w"></span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">found</span><span class="p">)</span><span class="w"> </span><span class="k">then</span>
+<span class="k">  select case</span><span class="w"> </span><span class="p">(</span><span class="n">var_type</span><span class="p">)</span><span class="w"></span>
+<span class="w">  </span><span class="k">case</span><span class="w"> </span><span class="p">(</span><span class="n">json_array</span><span class="p">)</span><span class="w"></span>
+<span class="w">    </span><span class="k">write</span><span class="p">(</span><span class="o">*</span><span class="p">,</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="s1">&#39;an array with &#39;</span><span class="p">,</span><span class="w"> </span><span class="n">n_children</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39; elements&#39;</span><span class="w"></span>
+<span class="w">  </span><span class="k">case</span><span class="w"> </span><span class="p">(</span><span class="n">json_object</span><span class="p">)</span><span class="w"></span>
+<span class="w">    </span><span class="k">write</span><span class="p">(</span><span class="o">*</span><span class="p">,</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="s1">&#39;an object with &#39;</span><span class="p">,</span><span class="w"> </span><span class="n">n_children</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39; members&#39;</span><span class="w"></span>
+<span class="w">  </span><span class="k">case</span><span class="w"> </span><span class="p">(</span><span class="n">json_real</span><span class="p">,</span><span class="w"> </span><span class="n">json_integer</span><span class="p">)</span><span class="w"></span>
+<span class="w">    </span><span class="k">write</span><span class="p">(</span><span class="o">*</span><span class="p">,</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="s1">&#39;a number&#39;</span><span class="w"></span>
+<span class="w">  </span><span class="k">case </span><span class="n">default</span><span class="w"></span>
+<span class="w">    </span><span class="k">write</span><span class="p">(</span><span class="o">*</span><span class="p">,</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="s1">&#39;something else&#39;</span><span class="w"></span>
+<span class="w">  </span><span class="k">end select</span>
+<span class="k">end if</span><span class="w"></span>
+</code></pre></div>
+
+<p>This uses a <a href="type/json_file.html">json_file</a>; for a <a href="type/json_core.html">json_core</a>, call
+<code>json%info(p, var_type, n_children)</code> for a <a href="type/json_value.html">json_value</a> pointer, or
+<code>json%info(p, path, found, var_type, n_children)</code> for a path relative to it.</p>
+<h3 id="arrays-of-mixed-types">Arrays of mixed types</h3>
+<p>The vector versions of <code>get</code> (e.g., for <code>real(rk), dimension(:)</code>) require
+all the elements of the array to be of the same type. To read an array
+whose elements are of different types, loop over the elements and check
+the type of each one:</p>
+<div class="codehilite"><pre><span></span><code><span class="k">program </span><span class="n">mixed_example</span><span class="w"></span>
+
+<span class="w">  </span><span class="k">use </span><span class="n">json_module</span><span class="p">,</span><span class="w"> </span><span class="n">rk</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">json_rk</span><span class="p">,</span><span class="w"> </span><span class="n">ik</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">json_ik</span><span class="w"></span>
+
+<span class="w">  </span><span class="k">implicit none</span>
+
+<span class="k">  type</span><span class="p">(</span><span class="n">json_core</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">json</span><span class="w"></span>
+<span class="w">  </span><span class="k">type</span><span class="p">(</span><span class="n">json_value</span><span class="p">),</span><span class="w"> </span><span class="k">pointer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">root</span><span class="p">,</span><span class="w"> </span><span class="n">item</span><span class="w"></span>
+<span class="w">  </span><span class="kt">integer</span><span class="p">(</span><span class="n">ik</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">var_type</span><span class="p">,</span><span class="w"> </span><span class="n">n_children</span><span class="p">,</span><span class="w"> </span><span class="n">ival</span><span class="w"></span>
+<span class="w">  </span><span class="kt">real</span><span class="p">(</span><span class="n">rk</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">rval</span><span class="w"></span>
+<span class="w">  </span><span class="kt">logical</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">lval</span><span class="w"></span>
+<span class="w">  </span><span class="kt">character</span><span class="p">(</span><span class="nb">len</span><span class="o">=</span><span class="p">:),</span><span class="w"> </span><span class="k">allocatable</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">cval</span><span class="w"></span>
+
+<span class="w">  </span><span class="k">call </span><span class="n">json</span><span class="p">%</span><span class="n">deserialize</span><span class="p">(</span><span class="n">root</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;[1, 2.5, &quot;three&quot;, true, null, [4, 5], {&quot;six&quot;: 6}]&#39;</span><span class="p">)</span><span class="w"></span>
+
+<span class="w">  </span><span class="k">do </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">json</span><span class="p">%</span><span class="nb">count</span><span class="p">(</span><span class="n">root</span><span class="p">)</span><span class="w"></span>
+<span class="w">    </span><span class="k">call </span><span class="n">json</span><span class="p">%</span><span class="n">get_child</span><span class="p">(</span><span class="n">root</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">item</span><span class="p">)</span><span class="w"></span>
+<span class="w">    </span><span class="k">call </span><span class="n">json</span><span class="p">%</span><span class="n">info</span><span class="p">(</span><span class="n">item</span><span class="p">,</span><span class="w"> </span><span class="n">var_type</span><span class="p">,</span><span class="w"> </span><span class="n">n_children</span><span class="p">)</span><span class="w"></span>
+<span class="w">    </span><span class="k">select case</span><span class="w"> </span><span class="p">(</span><span class="n">var_type</span><span class="p">)</span><span class="w"></span>
+<span class="w">    </span><span class="k">case</span><span class="w"> </span><span class="p">(</span><span class="n">json_integer</span><span class="p">)</span><span class="w"></span>
+<span class="w">      </span><span class="k">call </span><span class="n">json</span><span class="p">%</span><span class="n">get</span><span class="p">(</span><span class="n">item</span><span class="p">,</span><span class="w"> </span><span class="n">ival</span><span class="p">)</span><span class="w"></span>
+<span class="w">      </span><span class="k">write</span><span class="p">(</span><span class="o">*</span><span class="p">,</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="s1">&#39;integer: &#39;</span><span class="p">,</span><span class="w"> </span><span class="n">ival</span><span class="w"></span>
+<span class="w">    </span><span class="k">case</span><span class="w"> </span><span class="p">(</span><span class="n">json_real</span><span class="p">)</span><span class="w"></span>
+<span class="w">      </span><span class="k">call </span><span class="n">json</span><span class="p">%</span><span class="n">get</span><span class="p">(</span><span class="n">item</span><span class="p">,</span><span class="w"> </span><span class="n">rval</span><span class="p">)</span><span class="w"></span>
+<span class="w">      </span><span class="k">write</span><span class="p">(</span><span class="o">*</span><span class="p">,</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="s1">&#39;real:    &#39;</span><span class="p">,</span><span class="w"> </span><span class="n">rval</span><span class="w"></span>
+<span class="w">    </span><span class="k">case</span><span class="w"> </span><span class="p">(</span><span class="n">json_string</span><span class="p">)</span><span class="w"></span>
+<span class="w">      </span><span class="k">call </span><span class="n">json</span><span class="p">%</span><span class="n">get</span><span class="p">(</span><span class="n">item</span><span class="p">,</span><span class="w"> </span><span class="n">cval</span><span class="p">)</span><span class="w"></span>
+<span class="w">      </span><span class="k">write</span><span class="p">(</span><span class="o">*</span><span class="p">,</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="s1">&#39;string:  &#39;</span><span class="p">,</span><span class="w"> </span><span class="n">cval</span><span class="w"></span>
+<span class="w">    </span><span class="k">case</span><span class="w"> </span><span class="p">(</span><span class="n">json_logical</span><span class="p">)</span><span class="w"></span>
+<span class="w">      </span><span class="k">call </span><span class="n">json</span><span class="p">%</span><span class="n">get</span><span class="p">(</span><span class="n">item</span><span class="p">,</span><span class="w"> </span><span class="n">lval</span><span class="p">)</span><span class="w"></span>
+<span class="w">      </span><span class="k">write</span><span class="p">(</span><span class="o">*</span><span class="p">,</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="s1">&#39;logical: &#39;</span><span class="p">,</span><span class="w"> </span><span class="n">lval</span><span class="w"></span>
+<span class="w">    </span><span class="k">case</span><span class="w"> </span><span class="p">(</span><span class="n">json_null</span><span class="p">)</span><span class="w"></span>
+<span class="w">      </span><span class="k">write</span><span class="p">(</span><span class="o">*</span><span class="p">,</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="s1">&#39;null&#39;</span><span class="w"></span>
+<span class="w">    </span><span class="k">case</span><span class="w"> </span><span class="p">(</span><span class="n">json_array</span><span class="p">)</span><span class="w"></span>
+<span class="w">      </span><span class="k">write</span><span class="p">(</span><span class="o">*</span><span class="p">,</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="s1">&#39;array with &#39;</span><span class="p">,</span><span class="w"> </span><span class="n">n_children</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39; elements&#39;</span><span class="w"></span>
+<span class="w">    </span><span class="k">case</span><span class="w"> </span><span class="p">(</span><span class="n">json_object</span><span class="p">)</span><span class="w"></span>
+<span class="w">      </span><span class="k">write</span><span class="p">(</span><span class="o">*</span><span class="p">,</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="s1">&#39;object with &#39;</span><span class="p">,</span><span class="w"> </span><span class="n">n_children</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39; members&#39;</span><span class="w"></span>
+<span class="w">    </span><span class="k">end select</span>
+<span class="k">  end do</span>
+
+<span class="k">  call </span><span class="n">json</span><span class="p">%</span><span class="n">destroy</span><span class="p">(</span><span class="n">root</span><span class="p">)</span><span class="w"></span>
+
+<span class="k">end program </span><span class="n">mixed_example</span><span class="w"></span>
+</code></pre></div>
+
+<p>An array can be built the same way, by adding elements of different
+types to it with <code>add</code> (see <a href="#building-a-structure">Building a structure</a>).</p>
+<h3 id="moving-between-the-two-apis">Moving between the two APIs</h3>
+<p>A <a href="type/json_file.html">json_file</a> can be created from an existing tree, and the root of a
+<a href="type/json_file.html">json_file</a> can be retrieved as a <a href="type/json_value.html">json_value</a> pointer:</p>
+<div class="codehilite"><pre><span></span><code><span class="k">type</span><span class="p">(</span><span class="n">json_file</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">f</span><span class="w"></span>
+<span class="k">type</span><span class="p">(</span><span class="n">json_core</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">core</span><span class="w"></span>
+<span class="k">type</span><span class="p">(</span><span class="n">json_value</span><span class="p">),</span><span class="w"> </span><span class="k">pointer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">p</span><span class="w"></span>
+
+<span class="n">f</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">json_file</span><span class="p">(</span><span class="n">root</span><span class="p">)</span><span class="w">    </span><span class="c">! wrap an existing structure (f now owns it)</span>
+
+<span class="k">call </span><span class="n">f</span><span class="p">%</span><span class="n">get</span><span class="p">(</span><span class="n">p</span><span class="p">)</span><span class="w">          </span><span class="c">! pointer to the root of the file</span>
+<span class="k">call </span><span class="n">f</span><span class="p">%</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;a.b&#39;</span><span class="p">,</span><span class="w"> </span><span class="n">p</span><span class="p">)</span><span class="w">   </span><span class="c">! pointer to any value in the file</span>
+<span class="k">call </span><span class="n">f</span><span class="p">%</span><span class="n">get_core</span><span class="p">(</span><span class="n">core</span><span class="p">)</span><span class="w">  </span><span class="c">! the json_core used by the file</span>
+</code></pre></div>
+
+<h3 id="reading-and-writing-derived-types">Reading and writing derived types</h3>
+<p>A <a href="type/json_value.html">json_value</a> pointer can refer to any part of the tree, which makes
+it easy to read and write nested derived types. A good pattern is to give
+each type its own <code>from_json</code> and <code>to_json</code> methods, which read it from
+(or write it to) a <abbr title="JavaScript Object Notation: A human friendly syntax for storing and exchanging data">JSON</abbr> object, and which call the methods of the
+type&rsquo;s components for the nested objects. For example, for this file:</p>
+<div class="codehilite"><pre><span></span><code><span class="p">{</span><span class="w"></span>
+<span class="w">  </span><span class="nt">&quot;line&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"></span>
+<span class="w">    </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;diagonal&quot;</span><span class="p">,</span><span class="w"></span>
+<span class="w">    </span><span class="nt">&quot;start&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">&quot;x&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">0.0</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;y&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">0.0</span><span class="p">},</span><span class="w"></span>
+<span class="w">    </span><span class="nt">&quot;end&quot;</span><span class="p">:</span><span class="w">   </span><span class="p">{</span><span class="nt">&quot;x&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">1.0</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;y&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">1.0</span><span class="p">}</span><span class="w"></span>
+<span class="w">  </span><span class="p">}</span><span class="w"></span>
+<span class="p">}</span><span class="w"></span>
+</code></pre></div>
+
+<p>the types could be:</p>
+<div class="codehilite"><pre><span></span><code><span class="k">module </span><span class="n">geometry</span><span class="w"></span>
+
+<span class="w">  </span><span class="k">use </span><span class="n">json_module</span><span class="p">,</span><span class="w"> </span><span class="n">rk</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">json_rk</span><span class="w"></span>
+
+<span class="w">  </span><span class="k">implicit none</span>
+
+<span class="k">  private</span>
+
+<span class="k">  type</span><span class="p">,</span><span class="w"> </span><span class="k">public</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">point_t</span><span class="w"></span>
+<span class="w">    </span><span class="kt">real</span><span class="p">(</span><span class="n">rk</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0_rk</span><span class="w"></span>
+<span class="w">    </span><span class="kt">real</span><span class="p">(</span><span class="n">rk</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0_rk</span><span class="w"></span>
+<span class="w">  </span><span class="k">contains</span>
+<span class="k">    procedure</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">from_json</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">point_from_json</span><span class="w"></span>
+<span class="w">    </span><span class="k">procedure</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">to_json</span><span class="w">   </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">point_to_json</span><span class="w"></span>
+<span class="w">  </span><span class="k">end type </span><span class="n">point_t</span><span class="w"></span>
+
+<span class="w">  </span><span class="k">type</span><span class="p">,</span><span class="w"> </span><span class="k">public</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">line_t</span><span class="w"></span>
+<span class="w">    </span><span class="kt">character</span><span class="p">(</span><span class="nb">len</span><span class="o">=</span><span class="p">:),</span><span class="w"> </span><span class="k">allocatable</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">name</span><span class="w"></span>
+<span class="w">    </span><span class="k">type</span><span class="p">(</span><span class="n">point_t</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">start</span><span class="w"></span>
+<span class="w">    </span><span class="k">type</span><span class="p">(</span><span class="n">point_t</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">finish</span><span class="w"></span>
+<span class="w">  </span><span class="k">contains</span>
+<span class="k">    procedure</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">from_json</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">line_from_json</span><span class="w"></span>
+<span class="w">    </span><span class="k">procedure</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">to_json</span><span class="w">   </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">line_to_json</span><span class="w"></span>
+<span class="w">  </span><span class="k">end type </span><span class="n">line_t</span><span class="w"></span>
+
+<span class="k">contains</span>
+
+<span class="k">  subroutine </span><span class="n">point_from_json</span><span class="p">(</span><span class="n">me</span><span class="p">,</span><span class="w"> </span><span class="n">json</span><span class="p">,</span><span class="w"> </span><span class="n">p</span><span class="p">)</span><span class="w"></span>
+<span class="w">    </span><span class="c">!! read a point from the JSON object `p`</span>
+<span class="w">    </span><span class="k">class</span><span class="p">(</span><span class="n">point_t</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">out</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">me</span><span class="w"></span>
+<span class="w">    </span><span class="k">type</span><span class="p">(</span><span class="n">json_core</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">inout</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">json</span><span class="w"></span>
+<span class="w">    </span><span class="k">type</span><span class="p">(</span><span class="n">json_value</span><span class="p">),</span><span class="w"> </span><span class="k">pointer</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">p</span><span class="w"></span>
+<span class="w">    </span><span class="k">call </span><span class="n">json</span><span class="p">%</span><span class="n">get</span><span class="p">(</span><span class="n">p</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;x&#39;</span><span class="p">,</span><span class="w"> </span><span class="n">me</span><span class="p">%</span><span class="n">x</span><span class="p">)</span><span class="w"></span>
+<span class="w">    </span><span class="k">call </span><span class="n">json</span><span class="p">%</span><span class="n">get</span><span class="p">(</span><span class="n">p</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;y&#39;</span><span class="p">,</span><span class="w"> </span><span class="n">me</span><span class="p">%</span><span class="n">y</span><span class="p">)</span><span class="w"></span>
+<span class="w">  </span><span class="k">end subroutine </span><span class="n">point_from_json</span><span class="w"></span>
+
+<span class="w">  </span><span class="k">subroutine </span><span class="n">point_to_json</span><span class="p">(</span><span class="n">me</span><span class="p">,</span><span class="w"> </span><span class="n">json</span><span class="p">,</span><span class="w"> </span><span class="n">name</span><span class="p">,</span><span class="w"> </span><span class="n">p</span><span class="p">)</span><span class="w"></span>
+<span class="w">    </span><span class="c">!! create a JSON object `p` for the point</span>
+<span class="w">    </span><span class="k">class</span><span class="p">(</span><span class="n">point_t</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">me</span><span class="w"></span>
+<span class="w">    </span><span class="k">type</span><span class="p">(</span><span class="n">json_core</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">inout</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">json</span><span class="w"></span>
+<span class="w">    </span><span class="kt">character</span><span class="p">(</span><span class="nb">len</span><span class="o">=*</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">name</span><span class="w"></span>
+<span class="w">    </span><span class="k">type</span><span class="p">(</span><span class="n">json_value</span><span class="p">),</span><span class="w"> </span><span class="k">pointer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">p</span><span class="w"></span>
+<span class="w">    </span><span class="k">call </span><span class="n">json</span><span class="p">%</span><span class="n">create_object</span><span class="p">(</span><span class="n">p</span><span class="p">,</span><span class="w"> </span><span class="n">name</span><span class="p">)</span><span class="w"></span>
+<span class="w">    </span><span class="k">call </span><span class="n">json</span><span class="p">%</span><span class="n">add</span><span class="p">(</span><span class="n">p</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;x&#39;</span><span class="p">,</span><span class="w"> </span><span class="n">me</span><span class="p">%</span><span class="n">x</span><span class="p">)</span><span class="w"></span>
+<span class="w">    </span><span class="k">call </span><span class="n">json</span><span class="p">%</span><span class="n">add</span><span class="p">(</span><span class="n">p</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;y&#39;</span><span class="p">,</span><span class="w"> </span><span class="n">me</span><span class="p">%</span><span class="n">y</span><span class="p">)</span><span class="w"></span>
+<span class="w">  </span><span class="k">end subroutine </span><span class="n">point_to_json</span><span class="w"></span>
+
+<span class="w">  </span><span class="k">subroutine </span><span class="n">line_from_json</span><span class="p">(</span><span class="n">me</span><span class="p">,</span><span class="w"> </span><span class="n">json</span><span class="p">,</span><span class="w"> </span><span class="n">p</span><span class="p">)</span><span class="w"></span>
+<span class="w">    </span><span class="c">!! read a line from the JSON object `p`</span>
+<span class="w">    </span><span class="k">class</span><span class="p">(</span><span class="n">line_t</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">out</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">me</span><span class="w"></span>
+<span class="w">    </span><span class="k">type</span><span class="p">(</span><span class="n">json_core</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">inout</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">json</span><span class="w"></span>
+<span class="w">    </span><span class="k">type</span><span class="p">(</span><span class="n">json_value</span><span class="p">),</span><span class="w"> </span><span class="k">pointer</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">p</span><span class="w"></span>
+<span class="w">    </span><span class="k">type</span><span class="p">(</span><span class="n">json_value</span><span class="p">),</span><span class="w"> </span><span class="k">pointer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">child</span><span class="w"></span>
+<span class="w">    </span><span class="k">call </span><span class="n">json</span><span class="p">%</span><span class="n">get</span><span class="p">(</span><span class="n">p</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;name&#39;</span><span class="p">,</span><span class="w"> </span><span class="n">me</span><span class="p">%</span><span class="n">name</span><span class="p">)</span><span class="w"></span>
+<span class="w">    </span><span class="k">call </span><span class="n">json</span><span class="p">%</span><span class="n">get</span><span class="p">(</span><span class="n">p</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;start&#39;</span><span class="p">,</span><span class="w"> </span><span class="n">child</span><span class="p">)</span><span class="w">      </span><span class="c">! a pointer to the &quot;start&quot; object</span>
+<span class="w">    </span><span class="k">call </span><span class="n">me</span><span class="p">%</span><span class="n">start</span><span class="p">%</span><span class="n">from_json</span><span class="p">(</span><span class="n">json</span><span class="p">,</span><span class="w"> </span><span class="n">child</span><span class="p">)</span><span class="w">  </span><span class="c">! the point reads itself</span>
+<span class="w">    </span><span class="k">call </span><span class="n">json</span><span class="p">%</span><span class="n">get</span><span class="p">(</span><span class="n">p</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;end&#39;</span><span class="p">,</span><span class="w"> </span><span class="n">child</span><span class="p">)</span><span class="w"></span>
+<span class="w">    </span><span class="k">call </span><span class="n">me</span><span class="p">%</span><span class="n">finish</span><span class="p">%</span><span class="n">from_json</span><span class="p">(</span><span class="n">json</span><span class="p">,</span><span class="w"> </span><span class="n">child</span><span class="p">)</span><span class="w"></span>
+<span class="w">  </span><span class="k">end subroutine </span><span class="n">line_from_json</span><span class="w"></span>
+
+<span class="w">  </span><span class="k">subroutine </span><span class="n">line_to_json</span><span class="p">(</span><span class="n">me</span><span class="p">,</span><span class="w"> </span><span class="n">json</span><span class="p">,</span><span class="w"> </span><span class="n">name</span><span class="p">,</span><span class="w"> </span><span class="n">p</span><span class="p">)</span><span class="w"></span>
+<span class="w">    </span><span class="c">!! create a JSON object `p` for the line</span>
+<span class="w">    </span><span class="k">class</span><span class="p">(</span><span class="n">line_t</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">me</span><span class="w"></span>
+<span class="w">    </span><span class="k">type</span><span class="p">(</span><span class="n">json_core</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">inout</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">json</span><span class="w"></span>
+<span class="w">    </span><span class="kt">character</span><span class="p">(</span><span class="nb">len</span><span class="o">=*</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">name</span><span class="w"></span>
+<span class="w">    </span><span class="k">type</span><span class="p">(</span><span class="n">json_value</span><span class="p">),</span><span class="w"> </span><span class="k">pointer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">p</span><span class="w"></span>
+<span class="w">    </span><span class="k">type</span><span class="p">(</span><span class="n">json_value</span><span class="p">),</span><span class="w"> </span><span class="k">pointer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">child</span><span class="w"></span>
+<span class="w">    </span><span class="k">call </span><span class="n">json</span><span class="p">%</span><span class="n">create_object</span><span class="p">(</span><span class="n">p</span><span class="p">,</span><span class="w"> </span><span class="n">name</span><span class="p">)</span><span class="w"></span>
+<span class="w">    </span><span class="k">call </span><span class="n">json</span><span class="p">%</span><span class="n">add</span><span class="p">(</span><span class="n">p</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;name&#39;</span><span class="p">,</span><span class="w"> </span><span class="n">me</span><span class="p">%</span><span class="n">name</span><span class="p">)</span><span class="w"></span>
+<span class="w">    </span><span class="k">call </span><span class="n">me</span><span class="p">%</span><span class="n">start</span><span class="p">%</span><span class="n">to_json</span><span class="p">(</span><span class="n">json</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;start&#39;</span><span class="p">,</span><span class="w"> </span><span class="n">child</span><span class="p">)</span><span class="w">  </span><span class="c">! the point writes itself...</span>
+<span class="w">    </span><span class="k">call </span><span class="n">json</span><span class="p">%</span><span class="n">add</span><span class="p">(</span><span class="n">p</span><span class="p">,</span><span class="w"> </span><span class="n">child</span><span class="p">)</span><span class="w">                      </span><span class="c">! ...and is added to the line</span>
+<span class="w">    </span><span class="k">call </span><span class="n">me</span><span class="p">%</span><span class="n">finish</span><span class="p">%</span><span class="n">to_json</span><span class="p">(</span><span class="n">json</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;end&#39;</span><span class="p">,</span><span class="w"> </span><span class="n">child</span><span class="p">)</span><span class="w"></span>
+<span class="w">    </span><span class="k">call </span><span class="n">json</span><span class="p">%</span><span class="n">add</span><span class="p">(</span><span class="n">p</span><span class="p">,</span><span class="w"> </span><span class="n">child</span><span class="p">)</span><span class="w"></span>
+<span class="w">  </span><span class="k">end subroutine </span><span class="n">line_to_json</span><span class="w"></span>
+
+<span class="k">end module </span><span class="n">geometry</span><span class="w"></span>
+</code></pre></div>
+
+<p>and they can be read and written like this:</p>
+<div class="codehilite"><pre><span></span><code><span class="k">program </span><span class="n">derived_type_example</span><span class="w"></span>
+
+<span class="w">  </span><span class="k">use </span><span class="n">json_module</span><span class="w"></span>
+<span class="w">  </span><span class="k">use </span><span class="n">geometry</span><span class="w"></span>
+
+<span class="w">  </span><span class="k">implicit none</span>
+
+<span class="k">  type</span><span class="p">(</span><span class="n">json_file</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">f</span><span class="w"></span>
+<span class="w">  </span><span class="k">type</span><span class="p">(</span><span class="n">json_core</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">json</span><span class="w"></span>
+<span class="w">  </span><span class="k">type</span><span class="p">(</span><span class="n">json_value</span><span class="p">),</span><span class="w"> </span><span class="k">pointer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">p</span><span class="p">,</span><span class="w"> </span><span class="n">root</span><span class="w"></span>
+<span class="w">  </span><span class="k">type</span><span class="p">(</span><span class="n">line_t</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">line</span><span class="w"></span>
+<span class="w">  </span><span class="kt">logical</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">found</span><span class="w"></span>
+
+<span class="w">  </span><span class="c">! read:</span>
+<span class="w">  </span><span class="k">call </span><span class="n">f</span><span class="p">%</span><span class="n">load</span><span class="p">(</span><span class="n">filename</span><span class="o">=</span><span class="s1">&#39;line.json&#39;</span><span class="p">)</span><span class="w"></span>
+<span class="w">  </span><span class="k">call </span><span class="n">f</span><span class="p">%</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;line&#39;</span><span class="p">,</span><span class="w"> </span><span class="n">p</span><span class="p">,</span><span class="w"> </span><span class="n">found</span><span class="p">)</span><span class="w">    </span><span class="c">! pointer to the &quot;line&quot; object</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(.</span><span class="nb">not</span><span class="p">.</span><span class="w"> </span><span class="n">found</span><span class="p">)</span><span class="w"> </span><span class="k">error stop</span><span class="w"> </span><span class="s1">&#39;line not found&#39;</span><span class="w"></span>
+<span class="w">  </span><span class="k">call </span><span class="n">f</span><span class="p">%</span><span class="n">get_core</span><span class="p">(</span><span class="n">json</span><span class="p">)</span><span class="w">           </span><span class="c">! the json_core used by the file</span>
+<span class="w">  </span><span class="k">call </span><span class="n">line</span><span class="p">%</span><span class="n">from_json</span><span class="p">(</span><span class="n">json</span><span class="p">,</span><span class="w"> </span><span class="n">p</span><span class="p">)</span><span class="w"></span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">json</span><span class="p">%</span><span class="n">failed</span><span class="p">())</span><span class="w"> </span><span class="k">error stop</span><span class="w"> </span><span class="s1">&#39;error reading the line&#39;</span><span class="w"></span>
+
+<span class="w">  </span><span class="c">! write:</span>
+<span class="w">  </span><span class="k">call </span><span class="n">json</span><span class="p">%</span><span class="n">create_object</span><span class="p">(</span><span class="n">root</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;&#39;</span><span class="p">)</span><span class="w"></span>
+<span class="w">  </span><span class="k">call </span><span class="n">line</span><span class="p">%</span><span class="n">to_json</span><span class="p">(</span><span class="n">json</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;line&#39;</span><span class="p">,</span><span class="w"> </span><span class="n">p</span><span class="p">)</span><span class="w"></span>
+<span class="w">  </span><span class="k">call </span><span class="n">json</span><span class="p">%</span><span class="n">add</span><span class="p">(</span><span class="n">root</span><span class="p">,</span><span class="w"> </span><span class="n">p</span><span class="p">)</span><span class="w"></span>
+<span class="w">  </span><span class="k">call </span><span class="n">json</span><span class="p">%</span><span class="k">print</span><span class="p">(</span><span class="n">root</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;line_out.json&#39;</span><span class="p">)</span><span class="w"></span>
+<span class="w">  </span><span class="k">call </span><span class="n">json</span><span class="p">%</span><span class="n">destroy</span><span class="p">(</span><span class="n">root</span><span class="p">)</span><span class="w"></span>
+
+<span class="w">  </span><span class="k">call </span><span class="n">f</span><span class="p">%</span><span class="n">destroy</span><span class="p">()</span><span class="w"></span>
+
+<span class="k">end program </span><span class="n">derived_type_example</span><span class="w"></span>
+</code></pre></div>
+
+<p>The same methods can be used for a component that is an array of
+derived types, by looping over the elements of a <abbr title="JavaScript Object Notation: A human friendly syntax for storing and exchanging data">JSON</abbr> array (as in
+<a href="#reading-and-looping-over-elements">Reading and looping over elements</a>).</p>
+<h2 id="error-handling">Error handling</h2>
+<p><abbr title="JavaScript Object Notation: A human friendly syntax for storing and exchanging data">JSON</abbr>-Fortran does not stop the program when something goes wrong.
+Instead, an exception flag is set inside the <a href="type/json_core.html">json_core</a> (or
+<a href="type/json_file.html">json_file</a>) object, and subsequent operations are skipped until it is
+cleared. Check for errors with:</p>
+<div class="codehilite"><pre><span></span><code><span class="kt">logical</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">status_ok</span><span class="w"></span>
+<span class="kt">character</span><span class="p">(</span><span class="nb">len</span><span class="o">=</span><span class="p">:),</span><span class="w"> </span><span class="k">allocatable</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">error_msg</span><span class="w"></span>
+
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">json</span><span class="p">%</span><span class="n">failed</span><span class="p">())</span><span class="w"> </span><span class="k">then</span>
+<span class="k">  call </span><span class="n">json</span><span class="p">%</span><span class="n">check_for_errors</span><span class="p">(</span><span class="n">status_ok</span><span class="p">,</span><span class="w"> </span><span class="n">error_msg</span><span class="p">)</span><span class="w"></span>
+<span class="w">  </span><span class="k">write</span><span class="p">(</span><span class="o">*</span><span class="p">,</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="s1">&#39;Error: &#39;</span><span class="o">//</span><span class="n">error_msg</span><span class="w"></span>
+<span class="w">  </span><span class="k">call </span><span class="n">json</span><span class="p">%</span><span class="n">clear_exceptions</span><span class="p">()</span><span class="w"></span>
+<span class="k">end if</span><span class="w"></span>
+</code></pre></div>
+
+<p>or simply <code>call json%print_error_message()</code>. To stop immediately on any
+error instead, use <code>call json%initialize(stop_on_error=.true.)</code>.</p>
+<h2 id="settings">Settings</h2>
+<p>Both <a href="type/json_core.html">json_core</a> and <a href="type/json_file.html">json_file</a> have an <code>initialize</code> method that
+accepts optional arguments for controlling parsing and printing, for
+example:</p>
+<div class="codehilite"><pre><span></span><code><span class="k">call </span><span class="n">json</span><span class="p">%</span><span class="n">initialize</span><span class="p">(</span><span class="n">compact_reals</span><span class="o">=</span><span class="p">.</span><span class="n">true</span><span class="p">.,</span><span class="w">       </span><span class="p">&amp;</span><span class="w">  </span><span class="c">! print reals compactly</span>
+<span class="w">                     </span><span class="n">real_format</span><span class="o">=</span><span class="s1">&#39;*&#39;</span><span class="p">,</span><span class="w">            </span><span class="p">&amp;</span><span class="w">  </span><span class="c">! list-directed real format</span>
+<span class="w">                     </span><span class="n">spaces_per_tab</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span><span class="w">           </span><span class="p">&amp;</span><span class="w">  </span><span class="c">! indentation</span>
+<span class="w">                     </span><span class="n">case_sensitive_keys</span><span class="o">=</span><span class="p">.</span><span class="n">false</span><span class="p">.,&amp;</span><span class="w"></span>
+<span class="w">                     </span><span class="n">comment_char</span><span class="o">=</span><span class="s1">&#39;#&#39;</span><span class="p">,</span><span class="w">           </span><span class="p">&amp;</span><span class="w">  </span><span class="c">! allow comments in JSON files</span>
+<span class="w">                     </span><span class="n">allow_trailing_comma</span><span class="o">=</span><span class="p">.</span><span class="n">true</span><span class="p">.,&amp;</span><span class="w"></span>
+<span class="w">                     </span><span class="n">path_mode</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span><span class="w">                   </span><span class="c">! use RFC 6901 paths</span>
+</code></pre></div>
+
+<p>Some other useful settings are <code>no_whitespace</code> (minified output),
+<code>compress_vectors</code> (print numeric arrays on one line),
+<code>strict_type_checking</code> (do not convert between types when getting
+values), <code>allow_duplicate_keys</code>, and <code>parser_mode=2</code> (a non-recursive
+parser for very deeply nested files). See <a href="proc/json_initialize.html">json_initialize</a> for the
+complete list.</p>
+<h2 id="kinds-and-unicode">Kinds and Unicode</h2>
+<p>The library uses its own kind parameters, which are exported from
+<a href="module/json_module.html">json_module</a> as <code>json_RK</code> (reals), <code>json_IK</code> (integers), <code>json_LK</code>
+(logicals), <code>json_CK</code> (strings), and <code>json_CDK</code> (default character kind).
+The defaults are <code>real64</code> and <code>int32</code>. These can be changed when the
+library is compiled, using the preprocessor flags <code>-DREAL32</code>, <code>-DREAL128</code>,
+<code>-DINT8</code>, <code>-DINT16</code>, or <code>-DINT64</code>.</p>
+<p>When <abbr title="JavaScript Object Notation: A human friendly syntax for storing and exchanging data">JSON</abbr>-Fortran is an fpm dependency, the same kinds can be selected with
+the features <code>int16</code>, <code>int32</code>, <code>int64</code>, <code>real32</code>, <code>real64</code>, and
+<code>real128</code>. Choose at most one integer and one real feature:</p>
+<div class="codehilite"><pre><span></span><code><span class="k">[dependencies]</span><span class="w"></span>
+<span class="n">json-fortran</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">git</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;https://github.com/jacobwilliams/json-fortran.git&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">tag</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;10.2.0&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">features</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s">&quot;int64&quot;</span><span class="p">]</span><span class="w"> </span><span class="p">}</span><span class="w"></span>
+</code></pre></div>
+
+<p>To make sure the kind you need was selected, check it at compile
+time, e.g., <code>storage_size(0_json_IK)</code>, since another package in the
+build may also list <abbr title="JavaScript Object Notation: A human friendly syntax for storing and exchanging data">JSON</abbr>-Fortran with different features.</p>
+<p>To compile the library with Unicode (UCS-4) string support, use
+<code>-DUSE_UCS4</code> (gfortran only). In that case <code>json_CK</code> is the <code>ISO_10646</code>
+character kind, and string arguments may be passed as either kind.</p>
+<h2 id="thread-safety">Thread safety</h2>
+<p>There is no global data in the library. Each <a href="type/json_core.html">json_core</a> or
+<a href="type/json_file.html">json_file</a> instance holds its own settings and error state, so
+separate instances can safely be used in separate threads.</p>
+<h2 id="more-examples-and-documentation">More examples and documentation</h2>
+<ul>
+<li>The <a href="https://github.com/jacobwilliams/json-fortran/tree/master/test">unit tests</a>
+  are complete working programs that demonstrate nearly every feature
+  of the library.</li>
+<li>The <abbr title="Application Programming Interface: a set of routines, protocols, and tools for building software applications">API</abbr> documentation for the main classes: <a href="type/json_file.html">json_file</a>,
+  <a href="type/json_core.html">json_core</a>, and <a href="type/json_value.html">json_value</a>.</li>
+<li>More examples can be found on the
+  <a href="https://github.com/jacobwilliams/json-fortran/wiki/Example-Usage">wiki</a>.</li>
+<li>For more information about <abbr title="JavaScript Object Notation: A human friendly syntax for storing and exchanging data">JSON</abbr>, see <a href="https://www.json.org">https://www.json.org</a>.</li>
+</ul>
+<h2 id="releases">Releases</h2>
+<p>The <strong><abbr title="10.2.0">current stable release</abbr></strong> is <strong>10.2.0</strong> and can be <a href="https://github.com/jacobwilliams/json-fortran/releases/latest">downloaded
+on GitHub</a>.
+The documentation for the current version, <strong>10.2.0</strong>, can be
+found <a href="https://jacobwilliams.github.io/json-fortran/prev/10.2.0/index.html">here</a><sup id="fnref:1"><a class="footnote-ref" href="#fn:1">1</a></sup>,
+and a list of changes from the previous version are
+<a href="https://jacobwilliams.github.io/json-fortran/page/releases/index.html#change-log">here</a>.</p>
+<p>A list of all past releases, links to their documentation, and the
+change log can be found on the
+<a href="https://jacobwilliams.github.io/json-fortran/page/releases/index.html">releases page</a>.</p>
+<h2 id="license">License</h2>
+<p>The <abbr title="JavaScript Object Notation: A human friendly syntax for storing and exchanging data">JSON</abbr>-Fortran source code and related files and documentation are
+distributed under a permissive free software license (BSD-style).  See
+the
+<a href="https://jacobwilliams.github.io/json-fortran/page/development-resources/LICENSE.html">LICENSE</a>
+file for more details.</p>
+<div class="footnote">
+<hr>
+<ol>
+<li id="fn:1">
+<p>Documentation for a particular release does not contain links
+back to <em>general</em> documentation; use the browser&rsquo;s back button to
+navigate back to <a href="https://jacobwilliams.github.io/json-fortran/">https://jacobwilliams.github.io/json-fortran/</a>&#160;<a class="footnote-backref" href="#fnref:1" title="Jump back to footnote 1 in the text">&#8617;</a></p>
+</li>
+</ol>
+</div>
+        </div>
+          <div class="col-md-4">
+            <div class="card card-body bg-light">
+              <h2 class="card-title">Developer Info</h2>
+              <h4 class="card-text">Jacob Williams</h4>
+              <p class="card-text"></p>
+                <div class="text-center"><div class="btn-group" role="group">
+                    <a class="btn btn-lg btn-primary" href="http://degenerateconic.com"><i class="fa fa-globe fa-lg"></i></a>
+                    <a class="btn btn-lg btn-primary" href="https://github.com/jacobwilliams"><i class="fa fa-github fa-lg"></i></a>
+                    
+                    
+                    
+                    
+                    
+                    <a class="btn btn-lg btn-primary" href="https://twitter.com/degenerateconic"><i class="fa fa-twitter fa-lg"></i></a>
+                </div></div>
+            </div>
+          </div>
+      </div>
+        <div class="row">
+          <hr>
+          <div class="col-xs-6 col-sm-3">
+            <div>
+              <h3>Source Files</h3>
+              <ul><li><a href='sourcefile/json_file_module.f90.html'>json_file_module.F90</a></li><li><a href='sourcefile/json_hash_module.f90.html'>json_hash_module.f90</a></li><li><a href='sourcefile/json_kinds.f90.html'>json_kinds.F90</a></li><li><a href='sourcefile/json_module.f90.html'>json_module.F90</a></li><li><a href='sourcefile/json_parameters.f90.html'>json_parameters.F90</a></li><li><a href='sourcefile/json_string_utilities.f90.html'>json_string_utilities.F90</a></li><li><a href='sourcefile/json_value_module.f90.html'>json_value_module.F90</a></li></ul>
+            </div>
+            <div>
+              <ul>
+                <li><a href="./lists/files.html"><em>All source files&hellip;</em></a></li>
+              </ul>
+            </div>
+          </div>
+          <div class="col-xs-6 col-sm-3">
+            <div>
+              <h3>Modules</h3>
+              <ul><li><a href='module/json_file_module.html'>json_file_module</a></li><li><a href='module/json_hash_module.html'>json_hash_module</a></li><li><a href='module/json_kinds.html'>json_kinds</a></li><li><a href='module/json_module.html'>json_module</a></li><li><a href='module/json_parameters.html'>json_parameters</a></li><li><a href='module/json_string_utilities.html'>json_string_utilities</a></li><li><a href='module/json_value_module.html'>json_value_module</a></li></ul>
+            </div>
+            <div>
+              <ul>
+                <li><a href="./lists/modules.html"><em>All modules&hellip;</em></a></li>
+              </ul>
+            </div>
+          </div>
+          <div class="col-xs-6 col-sm-3">
+            <div>
+              <h3>Procedures</h3>
+              <ul><li><a href='proc/annotate_invalid_json.html'>annotate_invalid_json</a></li><li><a href='proc/assign_json_file.html'>assign_json_file</a></li><li><a href='proc/assign_json_file_to_string.html'>assign_json_file_to_string</a></li><li><a href='proc/assign_string_to_json_file.html'>assign_string_to_json_file</a></li><li><a href='proc/compact_real_string.html'>compact_real_string</a></li><li><a href='proc/convert.html'>convert</a></li><li><a href='proc/decode_rfc6901.html'>decode_rfc6901</a></li><li><a href='proc/default_comp_ucs4.html'>default_comp_ucs4</a></li><li><a href='proc/default_join_ucs4.html'>default_join_ucs4</a></li><li><a href='proc/default_neq_ucs4.html'>default_neq_ucs4</a></li></ul>
+            </div>
+            <div>
+              <ul>
+                <li><a href="./lists/procedures.html"><em>All procedures&hellip;</em></a></li>
+              </ul>
+            </div>
+          </div>
+          <div class="col-xs-6 col-sm-3">
+            <div>
+              <h3>Derived Types</h3>
+              <ul><li><a href='type/hash_node_t.html'>hash_node_t</a></li><li><a href='type/json_core.html'>json_core</a></li><li><a href='type/json_file.html'>json_file</a></li><li><a href='type/json_hash_table.html'>json_hash_table</a></li><li><a href='type/json_value.html'>json_value</a></li></ul>
+            </div>
+            <div>
+              <ul>
+                <li><a href="./lists/types.html"><em>All derived types&hellip;</em></a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      <hr>
+    </div> <!-- /container -->
+    <footer>
+      <div class="container">
+        <div class="row justify-content-between">
+          <div class="col">
+            <p>
+              JSON-Fortran
+ was developed by Jacob Williams<br>              &copy; 2026 
+</p>
+          </div>
+          <div class="col">
+            <p class="text-end">
+              Documentation generated by
+              <a href="https://github.com/Fortran-FOSS-Programmers/ford">FORD</a>
+ on 2026-12-15 01:46 +0000             </p>
+          </div>
+        </div>
+        <br>
+      </div> <!-- /container -->
+    </footer>
+  </body>
+</html>

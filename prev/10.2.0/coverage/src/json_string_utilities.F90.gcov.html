@@ -1,0 +1,1193 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html lang="en">
+
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <title>LCOV - json-fortran - src/json_string_utilities.F90</title>
+  <link rel="stylesheet" type="text/css" href="../gcov.css">
+</head>
+
+<body>
+
+          <table width="100%" border=0 cellspacing=0 cellpadding=0>
+            <tr><td class="title">LCOV - code coverage report</td></tr>
+            <tr><td class="ruler"><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+
+            <tr>
+              <td width="100%">
+                <table cellpadding=1 border=0 width="100%">
+          <tr>
+            <td width="10%" class="headerItem">Current view:</td>
+            <td width="10%" class="headerValue"><a href="../index.html" title="Click to go to top-level">top level</a> - <a href="index.html" title="Click to go to directory src">src</a> - json_string_utilities.F90<span style="font-size: 80%;"> (source / <a href="json_string_utilities.F90.func-c.html" title="Click to go to function table">functions</a>)</span></td>
+            <td width="5%"></td>
+            <td width="5%"></td>
+            <td width="5%" class="headerCovTableHead">Coverage</td>
+            <td width="5%" class="headerCovTableHead" title="Covered + Uncovered code">Total</td>
+            <td width="5%" class="headerCovTableHead" title="Exercised code only">Hit</td>
+          </tr>
+          <tr>
+            <td class="headerItem">Test:</td>
+            <td class="headerValue">json-fortran</td>
+            <td></td>
+            <td class="headerItem">Lines:</td>
+            <td class="headerCovTableEntryHi">94.4&nbsp;%</td>
+            <td class="headerCovTableEntry">286</td>
+            <td class="headerCovTableEntry">270</td>
+          </tr>
+          <tr>
+            <td class="headerItem">Test Date:</td>
+            <td class="headerValue">2026-12-15 02:02:27</td>
+            <td></td>
+            <td class="headerItem">Functions:</td>
+            <td class="headerCovTableEntryHi">100.0&nbsp;%</td>
+            <td class="headerCovTableEntry">22</td>
+            <td class="headerCovTableEntry">22</td>
+          </tr>
+                  <tr><td><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+                </table>
+              </td>
+            </tr>
+
+            <tr><td class="ruler"><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+          </table>
+
+          <table cellpadding=0 cellspacing=0 border=0>
+            <tr>
+              <td><br></td>
+            </tr>
+            <tr>
+              <td>
+<pre class="sourceHeading">            Line data    Source code</pre>
+<pre class="source">
+<span id="L1"><span class="lineNum">       1</span>              : !*****************************************************************************************</span>
+<span id="L2"><span class="lineNum">       2</span>              : !&gt; author: Jacob Williams</span>
+<span id="L3"><span class="lineNum">       3</span>              : !  license: BSD</span>
+<span id="L4"><span class="lineNum">       4</span>              : !</span>
+<span id="L5"><span class="lineNum">       5</span>              : !  JSON-Fortran support module for string manipulation.</span>
+<span id="L6"><span class="lineNum">       6</span>              : !</span>
+<span id="L7"><span class="lineNum">       7</span>              : !### License</span>
+<span id="L8"><span class="lineNum">       8</span>              : !  * JSON-Fortran is released under a BSD-style license.</span>
+<span id="L9"><span class="lineNum">       9</span>              : !    See the [LICENSE](https://github.com/jacobwilliams/json-fortran/blob/master/LICENSE)</span>
+<span id="L10"><span class="lineNum">      10</span>              : !    file for details.</span>
+<span id="L11"><span class="lineNum">      11</span>              : </span>
+<span id="L12"><span class="lineNum">      12</span>              :     module json_string_utilities</span>
+<span id="L13"><span class="lineNum">      13</span>              : </span>
+<span id="L14"><span class="lineNum">      14</span>              :     use,intrinsic :: ieee_arithmetic</span>
+<span id="L15"><span class="lineNum">      15</span>              :     use,intrinsic :: iso_c_binding, only: c_double, c_float, &amp;</span>
+<span id="L16"><span class="lineNum">      16</span>              :                                           c_char, c_ptr, c_null_ptr, c_long, &amp;</span>
+<span id="L17"><span class="lineNum">      17</span>              :                                           c_null_char, c_loc, c_associated</span>
+<span id="L18"><span class="lineNum">      18</span>              : #ifdef REAL128</span>
+<span id="L19"><span class="lineNum">      19</span>              :     use,intrinsic :: iso_c_binding, only: c_long_double</span>
+<span id="L20"><span class="lineNum">      20</span>              : #endif</span>
+<span id="L21"><span class="lineNum">      21</span>              :     use json_kinds</span>
+<span id="L22"><span class="lineNum">      22</span>              :     use json_parameters</span>
+<span id="L23"><span class="lineNum">      23</span>              : </span>
+<span id="L24"><span class="lineNum">      24</span>              :     implicit none</span>
+<span id="L25"><span class="lineNum">      25</span>              : </span>
+<span id="L26"><span class="lineNum">      26</span>              :     private</span>
+<span id="L27"><span class="lineNum">      27</span>              : </span>
+<span id="L28"><span class="lineNum">      28</span>              :     !******************************************************</span>
+<span id="L29"><span class="lineNum">      29</span>              :     !&gt;</span>
+<span id="L30"><span class="lineNum">      30</span>              :     !  Convert a 'DEFAULT' kind character input to</span>
+<span id="L31"><span class="lineNum">      31</span>              :     !  'ISO_10646' kind and return it</span>
+<span id="L32"><span class="lineNum">      32</span>              :     interface to_unicode</span>
+<span id="L33"><span class="lineNum">      33</span>              :         module procedure to_uni, to_uni_vec</span>
+<span id="L34"><span class="lineNum">      34</span>              :     end interface</span>
+<span id="L35"><span class="lineNum">      35</span>              :     !******************************************************</span>
+<span id="L36"><span class="lineNum">      36</span>              : </span>
+<span id="L37"><span class="lineNum">      37</span>              : #ifdef USE_UCS4</span>
+<span id="L38"><span class="lineNum">      38</span>              :     !******************************************************</span>
+<span id="L39"><span class="lineNum">      39</span>              :     !&gt;</span>
+<span id="L40"><span class="lineNum">      40</span>              :     ! Provide a means to convert to UCS4 while</span>
+<span id="L41"><span class="lineNum">      41</span>              :     ! concatenating UCS4 and default strings</span>
+<span id="L42"><span class="lineNum">      42</span>              :     interface operator(//)</span>
+<span id="L43"><span class="lineNum">      43</span>              :        module procedure ucs4_join_default, default_join_ucs4</span>
+<span id="L44"><span class="lineNum">      44</span>              :     end interface</span>
+<span id="L45"><span class="lineNum">      45</span>              :     public :: operator(//)</span>
+<span id="L46"><span class="lineNum">      46</span>              :     !******************************************************</span>
+<span id="L47"><span class="lineNum">      47</span>              : </span>
+<span id="L48"><span class="lineNum">      48</span>              :     !******************************************************</span>
+<span id="L49"><span class="lineNum">      49</span>              :     !&gt;</span>
+<span id="L50"><span class="lineNum">      50</span>              :     ! Provide a string `==` operator that works</span>
+<span id="L51"><span class="lineNum">      51</span>              :     ! with mixed kinds</span>
+<span id="L52"><span class="lineNum">      52</span>              :     interface operator(==)</span>
+<span id="L53"><span class="lineNum">      53</span>              :        module procedure ucs4_comp_default, default_comp_ucs4</span>
+<span id="L54"><span class="lineNum">      54</span>              :     end interface</span>
+<span id="L55"><span class="lineNum">      55</span>              :     public :: operator(==)</span>
+<span id="L56"><span class="lineNum">      56</span>              :     !******************************************************</span>
+<span id="L57"><span class="lineNum">      57</span>              : </span>
+<span id="L58"><span class="lineNum">      58</span>              :     !******************************************************</span>
+<span id="L59"><span class="lineNum">      59</span>              :     !&gt;</span>
+<span id="L60"><span class="lineNum">      60</span>              :     ! Provide a string `/=` operator that works</span>
+<span id="L61"><span class="lineNum">      61</span>              :     ! with mixed kinds</span>
+<span id="L62"><span class="lineNum">      62</span>              :     interface operator(/=)</span>
+<span id="L63"><span class="lineNum">      63</span>              :        module procedure ucs4_neq_default, default_neq_ucs4</span>
+<span id="L64"><span class="lineNum">      64</span>              :     end interface</span>
+<span id="L65"><span class="lineNum">      65</span>              :     public :: operator(/=)</span>
+<span id="L66"><span class="lineNum">      66</span>              :     !******************************************************</span>
+<span id="L67"><span class="lineNum">      67</span>              : #endif</span>
+<span id="L68"><span class="lineNum">      68</span>              : </span>
+<span id="L69"><span class="lineNum">      69</span>              :     public :: integer_to_string</span>
+<span id="L70"><span class="lineNum">      70</span>              :     public :: real_to_string</span>
+<span id="L71"><span class="lineNum">      71</span>              :     public :: string_to_integer</span>
+<span id="L72"><span class="lineNum">      72</span>              :     public :: string_to_real</span>
+<span id="L73"><span class="lineNum">      73</span>              :     public :: string_to_real_c</span>
+<span id="L74"><span class="lineNum">      74</span>              :     public :: valid_json_hex</span>
+<span id="L75"><span class="lineNum">      75</span>              :     public :: to_unicode</span>
+<span id="L76"><span class="lineNum">      76</span>              :     public :: escape_string</span>
+<span id="L77"><span class="lineNum">      77</span>              :     public :: unescape_string</span>
+<span id="L78"><span class="lineNum">      78</span>              :     public :: lowercase_string</span>
+<span id="L79"><span class="lineNum">      79</span>              :     public :: replace_string</span>
+<span id="L80"><span class="lineNum">      80</span>              :     public :: decode_rfc6901</span>
+<span id="L81"><span class="lineNum">      81</span>              :     public :: encode_rfc6901</span>
+<span id="L82"><span class="lineNum">      82</span>              : </span>
+<span id="L83"><span class="lineNum">      83</span>              :     contains</span>
+<span id="L84"><span class="lineNum">      84</span>              : !*****************************************************************************************</span>
+<span id="L85"><span class="lineNum">      85</span>              : </span>
+<span id="L86"><span class="lineNum">      86</span>              : !*****************************************************************************************</span>
+<span id="L87"><span class="lineNum">      87</span>              : !&gt; author: Jacob Williams</span>
+<span id="L88"><span class="lineNum">      88</span>              : !  date: 12/4/2013</span>
+<span id="L89"><span class="lineNum">      89</span>              : !</span>
+<span id="L90"><span class="lineNum">      90</span>              : !  Convert an integer to a string.</span>
+<span id="L91"><span class="lineNum">      91</span>              : </span>
+<span id="L92"><span class="lineNum">      92</span> <span class="tlaGNC">      135780 :     pure subroutine integer_to_string(ival,int_fmt,str)</span></span>
+<span id="L93"><span class="lineNum">      93</span>              : </span>
+<span id="L94"><span class="lineNum">      94</span>              :     implicit none</span>
+<span id="L95"><span class="lineNum">      95</span>              : </span>
+<span id="L96"><span class="lineNum">      96</span>              :     integer(IK),intent(in)               :: ival    !! integer value.</span>
+<span id="L97"><span class="lineNum">      97</span>              :     character(kind=CDK,len=*),intent(in) :: int_fmt !! format for integers</span>
+<span id="L98"><span class="lineNum">      98</span>              :     character(kind=CK,len=*),intent(out) :: str     !! `ival` converted to a string.</span>
+<span id="L99"><span class="lineNum">      99</span>              : </span>
+<span id="L100"><span class="lineNum">     100</span>              :     integer(IK) :: istat</span>
+<span id="L101"><span class="lineNum">     101</span>              : </span>
+<span id="L102"><span class="lineNum">     102</span> <span class="tlaGNC">      135780 :     write(str,fmt=int_fmt,iostat=istat) ival</span></span>
+<span id="L103"><span class="lineNum">     103</span>              : </span>
+<span id="L104"><span class="lineNum">     104</span> <span class="tlaGNC">      135780 :     if (istat==0) then</span></span>
+<span id="L105"><span class="lineNum">     105</span> <span class="tlaGNC">      135780 :         str = adjustl(str)</span></span>
+<span id="L106"><span class="lineNum">     106</span>              :     else</span>
+<span id="L107"><span class="lineNum">     107</span> <span class="tlaUNC">           0 :         str = repeat(star,len(str))</span></span>
+<span id="L108"><span class="lineNum">     108</span>              :     end if</span>
+<span id="L109"><span class="lineNum">     109</span>              : </span>
+<span id="L110"><span class="lineNum">     110</span> <span class="tlaGNC">      135780 :     end subroutine integer_to_string</span></span>
+<span id="L111"><span class="lineNum">     111</span>              : !*****************************************************************************************</span>
+<span id="L112"><span class="lineNum">     112</span>              : </span>
+<span id="L113"><span class="lineNum">     113</span>              : !*****************************************************************************************</span>
+<span id="L114"><span class="lineNum">     114</span>              : !&gt;</span>
+<span id="L115"><span class="lineNum">     115</span>              : !  Convert a string into an integer.</span>
+<span id="L116"><span class="lineNum">     116</span>              : !</span>
+<span id="L117"><span class="lineNum">     117</span>              : !  The string may have leading and trailing blanks and an optional</span>
+<span id="L118"><span class="lineNum">     118</span>              : !  leading `+` or `-` sign; everything else must be decimal digits.</span>
+<span id="L119"><span class="lineNum">     119</span>              : !  `status_ok` is false if the string is not of this form, or if the</span>
+<span id="L120"><span class="lineNum">     120</span>              : !  value is too large to be represented by an `integer(IK)`.</span>
+<span id="L121"><span class="lineNum">     121</span>              : !</span>
+<span id="L122"><span class="lineNum">     122</span>              : !# History</span>
+<span id="L123"><span class="lineNum">     123</span>              : !  * Jacob Williams : 12/10/2013 : Rewrote original `parse_integer` routine.</span>
+<span id="L124"><span class="lineNum">     124</span>              : !    Added error checking.</span>
+<span id="L125"><span class="lineNum">     125</span>              : !  * Modified by Izaak Beekman</span>
+<span id="L126"><span class="lineNum">     126</span>              : !  * Jacob Williams : 2/4/2017 : moved core logic to this routine.</span>
+<span id="L127"><span class="lineNum">     127</span>              : !  * Jacob Williams : 12/13/2026 : convert the digits directly rather than</span>
+<span id="L128"><span class="lineNum">     128</span>              : !    with an internal read (faster, and overflow is detected with all compilers).</span>
+<span id="L129"><span class="lineNum">     129</span>              : </span>
+<span id="L130"><span class="lineNum">     130</span> <span class="tlaGNC">      275862 :     subroutine string_to_integer(str,ival,status_ok)</span></span>
+<span id="L131"><span class="lineNum">     131</span>              : </span>
+<span id="L132"><span class="lineNum">     132</span>              :     implicit none</span>
+<span id="L133"><span class="lineNum">     133</span>              : </span>
+<span id="L134"><span class="lineNum">     134</span>              :     character(kind=CK,len=*),intent(in) :: str        !! the string to convert to an integer</span>
+<span id="L135"><span class="lineNum">     135</span>              :     integer(IK),intent(out)             :: ival       !! the integer value</span>
+<span id="L136"><span class="lineNum">     136</span>              :     logical(LK),intent(out)             :: status_ok  !! true if there were no errors</span>
+<span id="L137"><span class="lineNum">     137</span>              : </span>
+<span id="L138"><span class="lineNum">     138</span>              :     integer(IK) :: i        !! counter</span>
+<span id="L139"><span class="lineNum">     139</span>              :     integer(IK) :: istart   !! index of the first digit</span>
+<span id="L140"><span class="lineNum">     140</span>              :     integer(IK) :: iend     !! index of the last non-blank character</span>
+<span id="L141"><span class="lineNum">     141</span>              :     integer(IK) :: idigit   !! value of the current digit</span>
+<span id="L142"><span class="lineNum">     142</span>              :     integer(IK) :: limit    !! the most negative value allowed</span>
+<span id="L143"><span class="lineNum">     143</span>              :     logical(LK) :: negative !! if the number has a leading `-`</span>
+<span id="L144"><span class="lineNum">     144</span>              : </span>
+<span id="L145"><span class="lineNum">     145</span> <span class="tlaGNC">      275862 :     ival = 0_IK</span></span>
+<span id="L146"><span class="lineNum">     146</span> <span class="tlaGNC">      275862 :     status_ok = .false.</span></span>
+<span id="L147"><span class="lineNum">     147</span>              : </span>
+<span id="L148"><span class="lineNum">     148</span> <span class="tlaGNC">      275862 :     iend = len_trim(str)</span></span>
+<span id="L149"><span class="lineNum">     149</span> <span class="tlaUNC">           0 :     if (iend==0) return  ! blank string</span></span>
+<span id="L150"><span class="lineNum">     150</span> <span class="tlaGNC">      275862 :     istart = verify(str,space)</span></span>
+<span id="L151"><span class="lineNum">     151</span>              : </span>
+<span id="L152"><span class="lineNum">     152</span> <span class="tlaGNC">      275862 :     negative = str(istart:istart)==CK_'-'</span></span>
+<span id="L153"><span class="lineNum">     153</span> <span class="tlaGNC">      275862 :     if (negative .or. str(istart:istart)==CK_'+') istart = istart + 1</span></span>
+<span id="L154"><span class="lineNum">     154</span> <span class="tlaGNC">      275862 :     if (istart&gt;iend) return  ! only a sign</span></span>
+<span id="L155"><span class="lineNum">     155</span>              : </span>
+<span id="L156"><span class="lineNum">     156</span>              :     ! the value is accumulated as a negative number, so that the most</span>
+<span id="L157"><span class="lineNum">     157</span>              :     ! negative integer (-huge-1) can be read [this assumes a two's</span>
+<span id="L158"><span class="lineNum">     158</span>              :     ! complement representation, which the Fortran integer model does</span>
+<span id="L159"><span class="lineNum">     159</span>              :     ! not require, but which all current compilers use]:</span>
+<span id="L160"><span class="lineNum">     160</span> <span class="tlaGNC">      275852 :     if (negative) then</span></span>
+<span id="L161"><span class="lineNum">     161</span> <span class="tlaGNC">           6 :         limit = -huge(ival) - 1_IK</span></span>
+<span id="L162"><span class="lineNum">     162</span>              :     else</span>
+<span id="L163"><span class="lineNum">     163</span> <span class="tlaGNC">      275846 :         limit = -huge(ival)</span></span>
+<span id="L164"><span class="lineNum">     164</span>              :     end if</span>
+<span id="L165"><span class="lineNum">     165</span>              : </span>
+<span id="L166"><span class="lineNum">     166</span> <span class="tlaGNC">      758866 :     do i = istart, iend</span></span>
+<span id="L167"><span class="lineNum">     167</span> <span class="tlaGNC">      483040 :         select case (str(i:i))</span></span>
+<span id="L168"><span class="lineNum">     168</span>              :         case (CK_'0':CK_'9')</span>
+<span id="L169"><span class="lineNum">     169</span> <span class="tlaGNC">      483022 :             idigit = ichar(str(i:i),IK) - ichar(CK_'0',IK)</span></span>
+<span id="L170"><span class="lineNum">     170</span>              :         case default</span>
+<span id="L171"><span class="lineNum">     171</span> <span class="tlaGNC">          18 :             ival = 0_IK</span></span>
+<span id="L172"><span class="lineNum">     172</span> <span class="tlaGNC">      483040 :             return  ! not a digit</span></span>
+<span id="L173"><span class="lineNum">     173</span>              :         end select</span>
+<span id="L174"><span class="lineNum">     174</span>              :         ! ival*10 - idigit &lt; limit would overflow:</span>
+<span id="L175"><span class="lineNum">     175</span>              :         ! [integer division rounds toward zero, which is the ceiling here]</span>
+<span id="L176"><span class="lineNum">     176</span> <span class="tlaGNC">      483022 :         if (ival &lt; (limit+idigit)/10_IK) then</span></span>
+<span id="L177"><span class="lineNum">     177</span> <span class="tlaGNC">           8 :             ival = 0_IK</span></span>
+<span id="L178"><span class="lineNum">     178</span> <span class="tlaGNC">           8 :             return</span></span>
+<span id="L179"><span class="lineNum">     179</span>              :         end if</span>
+<span id="L180"><span class="lineNum">     180</span> <span class="tlaGNC">      483014 :         ival = ival*10_IK - idigit</span></span>
+<span id="L181"><span class="lineNum">     181</span>              :     end do</span>
+<span id="L182"><span class="lineNum">     182</span>              : </span>
+<span id="L183"><span class="lineNum">     183</span> <span class="tlaGNC">      275826 :     if (.not. negative) ival = -ival</span></span>
+<span id="L184"><span class="lineNum">     184</span> <span class="tlaGNC">      275826 :     status_ok = .true.</span></span>
+<span id="L185"><span class="lineNum">     185</span>              : </span>
+<span id="L186"><span class="lineNum">     186</span> <span class="tlaGNC">      275862 :     end subroutine string_to_integer</span></span>
+<span id="L187"><span class="lineNum">     187</span>              : !*****************************************************************************************</span>
+<span id="L188"><span class="lineNum">     188</span>              : </span>
+<span id="L189"><span class="lineNum">     189</span>              : !*****************************************************************************************</span>
+<span id="L190"><span class="lineNum">     190</span>              : !&gt; author: Jacob Williams</span>
+<span id="L191"><span class="lineNum">     191</span>              : !  date: 12/4/2013</span>
+<span id="L192"><span class="lineNum">     192</span>              : !</span>
+<span id="L193"><span class="lineNum">     193</span>              : !  Convert a real value to a string.</span>
+<span id="L194"><span class="lineNum">     194</span>              : !</span>
+<span id="L195"><span class="lineNum">     195</span>              : !### Modified</span>
+<span id="L196"><span class="lineNum">     196</span>              : !  * Izaak Beekman  : 02/24/2015 : added the compact option.</span>
+<span id="L197"><span class="lineNum">     197</span>              : !  * Jacob Williams : 10/27/2015 : added the star option.</span>
+<span id="L198"><span class="lineNum">     198</span>              : !  * Jacob Williams : 07/07/2019 : added null and ieee options.</span>
+<span id="L199"><span class="lineNum">     199</span>              : </span>
+<span id="L200"><span class="lineNum">     200</span> <span class="tlaGNC">       20464 :     subroutine real_to_string(rval,real_fmt,compact_real,non_normals_to_null,str)</span></span>
+<span id="L201"><span class="lineNum">     201</span>              : </span>
+<span id="L202"><span class="lineNum">     202</span>              :     implicit none</span>
+<span id="L203"><span class="lineNum">     203</span>              : </span>
+<span id="L204"><span class="lineNum">     204</span>              :     real(RK),intent(in)                  :: rval         !! real value.</span>
+<span id="L205"><span class="lineNum">     205</span>              :     character(kind=CDK,len=*),intent(in) :: real_fmt     !! format for real numbers</span>
+<span id="L206"><span class="lineNum">     206</span>              :     logical(LK),intent(in)               :: compact_real !! compact the string so that it is</span>
+<span id="L207"><span class="lineNum">     207</span>              :                                                          !! displayed with fewer characters</span>
+<span id="L208"><span class="lineNum">     208</span>              :     logical(LK),intent(in)               :: non_normals_to_null !! If True, NaN, Infinity, or -Infinity are returned as `null`.</span>
+<span id="L209"><span class="lineNum">     209</span>              :                                                                 !! If False, the string value will be returned in quotes</span>
+<span id="L210"><span class="lineNum">     210</span>              :                                                                 !! (e.g., &quot;NaN&quot;, &quot;Infinity&quot;, or &quot;-Infinity&quot; )</span>
+<span id="L211"><span class="lineNum">     211</span>              :     character(kind=CK,len=*),intent(out) :: str          !! `rval` converted to a string.</span>
+<span id="L212"><span class="lineNum">     212</span>              : </span>
+<span id="L213"><span class="lineNum">     213</span>              :     integer(IK) :: istat !! write `iostat` flag</span>
+<span id="L214"><span class="lineNum">     214</span>              : </span>
+<span id="L215"><span class="lineNum">     215</span> <span class="tlaGNC">       20464 :     if (ieee_is_finite(rval) .and. .not. ieee_is_nan(rval)) then</span></span>
+<span id="L216"><span class="lineNum">     216</span>              : </span>
+<span id="L217"><span class="lineNum">     217</span>              :         ! normal real numbers</span>
+<span id="L218"><span class="lineNum">     218</span>              : </span>
+<span id="L219"><span class="lineNum">     219</span> <span class="tlaGNC">       20442 :         if (real_fmt==star) then</span></span>
+<span id="L220"><span class="lineNum">     220</span> <span class="tlaGNC">           8 :             write(str,fmt=*,iostat=istat) rval</span></span>
+<span id="L221"><span class="lineNum">     221</span>              :         else</span>
+<span id="L222"><span class="lineNum">     222</span> <span class="tlaGNC">       20434 :             write(str,fmt=real_fmt,iostat=istat) rval</span></span>
+<span id="L223"><span class="lineNum">     223</span>              :         end if</span>
+<span id="L224"><span class="lineNum">     224</span>              : </span>
+<span id="L225"><span class="lineNum">     225</span> <span class="tlaGNC">       20442 :         if (istat==0) then</span></span>
+<span id="L226"><span class="lineNum">     226</span>              :             !in this case, the default string will be compacted,</span>
+<span id="L227"><span class="lineNum">     227</span>              :             ! so that the same value is displayed with fewer characters.</span>
+<span id="L228"><span class="lineNum">     228</span> <span class="tlaGNC">       20442 :             if (compact_real) call compact_real_string(str)</span></span>
+<span id="L229"><span class="lineNum">     229</span>              :         else</span>
+<span id="L230"><span class="lineNum">     230</span> <span class="tlaUNC">           0 :             str = repeat(star,len(str)) ! error</span></span>
+<span id="L231"><span class="lineNum">     231</span>              :         end if</span>
+<span id="L232"><span class="lineNum">     232</span>              : </span>
+<span id="L233"><span class="lineNum">     233</span>              :     else</span>
+<span id="L234"><span class="lineNum">     234</span>              :         ! special cases for NaN, Infinity, and -Infinity</span>
+<span id="L235"><span class="lineNum">     235</span>              : </span>
+<span id="L236"><span class="lineNum">     236</span> <span class="tlaGNC">          22 :         if (non_normals_to_null) then</span></span>
+<span id="L237"><span class="lineNum">     237</span>              :             ! return it as a JSON null value</span>
+<span id="L238"><span class="lineNum">     238</span> <span class="tlaGNC">         175 :             str = null_str</span></span>
+<span id="L239"><span class="lineNum">     239</span>              :         else</span>
+<span id="L240"><span class="lineNum">     240</span>              :             ! Let the compiler do the real to string conversion</span>
+<span id="L241"><span class="lineNum">     241</span>              :             ! like before, but put the result in quotes so it</span>
+<span id="L242"><span class="lineNum">     242</span>              :             ! gets printed as a string</span>
+<span id="L243"><span class="lineNum">     243</span> <span class="tlaGNC">           8 :             write(str,fmt=*,iostat=istat) rval</span></span>
+<span id="L244"><span class="lineNum">     244</span> <span class="tlaGNC">           8 :             if (istat==0) then</span></span>
+<span id="L245"><span class="lineNum">     245</span> <span class="tlaGNC">          89 :                 str = quotation_mark//trim(adjustl(str))//quotation_mark</span></span>
+<span id="L246"><span class="lineNum">     246</span>              :             else</span>
+<span id="L247"><span class="lineNum">     247</span> <span class="tlaUNC">           0 :                 str = repeat(star,len(str)) ! error</span></span>
+<span id="L248"><span class="lineNum">     248</span>              :             end if</span>
+<span id="L249"><span class="lineNum">     249</span>              :         end if</span>
+<span id="L250"><span class="lineNum">     250</span>              : </span>
+<span id="L251"><span class="lineNum">     251</span>              :     end if</span>
+<span id="L252"><span class="lineNum">     252</span>              : </span>
+<span id="L253"><span class="lineNum">     253</span> <span class="tlaGNC">       20464 :     end subroutine real_to_string</span></span>
+<span id="L254"><span class="lineNum">     254</span>              : !*****************************************************************************************</span>
+<span id="L255"><span class="lineNum">     255</span>              : </span>
+<span id="L256"><span class="lineNum">     256</span>              : !*****************************************************************************************</span>
+<span id="L257"><span class="lineNum">     257</span>              : !&gt; author: Jacob Williams</span>
+<span id="L258"><span class="lineNum">     258</span>              : !  date: 1/19/2014</span>
+<span id="L259"><span class="lineNum">     259</span>              : !</span>
+<span id="L260"><span class="lineNum">     260</span>              : !  Convert a string into a `real(RK)`.</span>
+<span id="L261"><span class="lineNum">     261</span>              : !</span>
+<span id="L262"><span class="lineNum">     262</span>              : !# History</span>
+<span id="L263"><span class="lineNum">     263</span>              : !  * Jacob Williams, 10/27/2015 : Now using `fmt=*`, rather than</span>
+<span id="L264"><span class="lineNum">     264</span>              : !    `fmt=real_fmt`, since it doesn't work for some unusual cases</span>
+<span id="L265"><span class="lineNum">     265</span>              : !    (e.g., when `str='1E-5'`).</span>
+<span id="L266"><span class="lineNum">     266</span>              : !  * Jacob Williams : 2/6/2017 : moved core logic to this routine.</span>
+<span id="L267"><span class="lineNum">     267</span>              : </span>
+<span id="L268"><span class="lineNum">     268</span> <span class="tlaGNC">      110000 :     subroutine string_to_real(str,use_quiet_nan,rval,status_ok)</span></span>
+<span id="L269"><span class="lineNum">     269</span>              : </span>
+<span id="L270"><span class="lineNum">     270</span>              :     implicit none</span>
+<span id="L271"><span class="lineNum">     271</span>              : </span>
+<span id="L272"><span class="lineNum">     272</span>              :     character(kind=CK,len=*),intent(in) :: str           !! the string to convert to a real</span>
+<span id="L273"><span class="lineNum">     273</span>              :     logical(LK),intent(in)              :: use_quiet_nan !! if true, return NaN's as `ieee_quiet_nan`.</span>
+<span id="L274"><span class="lineNum">     274</span>              :                                                          !! otherwise, use `ieee_signaling_nan`.</span>
+<span id="L275"><span class="lineNum">     275</span>              :     real(RK),intent(out)                :: rval          !! `str` converted to a real value</span>
+<span id="L276"><span class="lineNum">     276</span>              :     logical(LK),intent(out)             :: status_ok     !! true if there were no errors</span>
+<span id="L277"><span class="lineNum">     277</span>              : </span>
+<span id="L278"><span class="lineNum">     278</span>              :     integer(IK) :: ierr  !! read iostat error code</span>
+<span id="L279"><span class="lineNum">     279</span>              : </span>
+<span id="L280"><span class="lineNum">     280</span> <span class="tlaGNC">      110000 :     read(str,fmt=*,iostat=ierr) rval</span></span>
+<span id="L281"><span class="lineNum">     281</span>              : </span>
+<span id="L282"><span class="lineNum">     282</span> <span class="tlaGNC">      110000 :     status_ok = (ierr==0)</span></span>
+<span id="L283"><span class="lineNum">     283</span> <span class="tlaGNC">      110000 :     if (.not. status_ok) then</span></span>
+<span id="L284"><span class="lineNum">     284</span> <span class="tlaGNC">          16 :         rval = 0.0_RK</span></span>
+<span id="L285"><span class="lineNum">     285</span>              :     else</span>
+<span id="L286"><span class="lineNum">     286</span> <span class="tlaGNC">      109984 :         if (ieee_support_nan(rval)) then</span></span>
+<span id="L287"><span class="lineNum">     287</span> <span class="tlaGNC">      109984 :             if (ieee_is_nan(rval)) then</span></span>
+<span id="L288"><span class="lineNum">     288</span>              :                 ! make sure to return the correct NaN</span>
+<span id="L289"><span class="lineNum">     289</span> <span class="tlaGNC">           6 :                 if (use_quiet_nan) then</span></span>
+<span id="L290"><span class="lineNum">     290</span> <span class="tlaGNC">           2 :                     rval = ieee_value(rval,ieee_quiet_nan)</span></span>
+<span id="L291"><span class="lineNum">     291</span>              :                 else</span>
+<span id="L292"><span class="lineNum">     292</span> <span class="tlaGNC">           4 :                     rval = ieee_value(rval,ieee_signaling_nan)</span></span>
+<span id="L293"><span class="lineNum">     293</span>              :                 end if</span>
+<span id="L294"><span class="lineNum">     294</span>              :             end if</span>
+<span id="L295"><span class="lineNum">     295</span>              :         end if</span>
+<span id="L296"><span class="lineNum">     296</span>              :     end if</span>
+<span id="L297"><span class="lineNum">     297</span>              : </span>
+<span id="L298"><span class="lineNum">     298</span> <span class="tlaGNC">      110000 :     end subroutine string_to_real</span></span>
+<span id="L299"><span class="lineNum">     299</span>              : !*****************************************************************************************</span>
+<span id="L300"><span class="lineNum">     300</span>              : </span>
+<span id="L301"><span class="lineNum">     301</span>              : !*****************************************************************************************</span>
+<span id="L302"><span class="lineNum">     302</span>              : !&gt; author: Jacob Williams</span>
+<span id="L303"><span class="lineNum">     303</span>              : !  date: 11/05/2021</span>
+<span id="L304"><span class="lineNum">     304</span>              : !</span>
+<span id="L305"><span class="lineNum">     305</span>              : !  Convert a string into a `real(RK)`.</span>
+<span id="L306"><span class="lineNum">     306</span>              : !  This version uses `strtof`, `strtod`, or `strtold` from C.</span>
+<span id="L307"><span class="lineNum">     307</span>              : !  It will fall back to using `read(fmt=*)` if any errors.</span>
+<span id="L308"><span class="lineNum">     308</span>              : !</span>
+<span id="L309"><span class="lineNum">     309</span>              : !# History</span>
+<span id="L310"><span class="lineNum">     310</span>              : !  * Jacob Williams : 11/05/2021 : created by modification of [[string_to_real]].</span>
+<span id="L311"><span class="lineNum">     311</span>              : </span>
+<span id="L312"><span class="lineNum">     312</span> <span class="tlaGNC">           8 :     subroutine string_to_real_c(str,use_quiet_nan,rval,status_ok)</span></span>
+<span id="L313"><span class="lineNum">     313</span>              : </span>
+<span id="L314"><span class="lineNum">     314</span>              :     implicit none</span>
+<span id="L315"><span class="lineNum">     315</span>              : </span>
+<span id="L316"><span class="lineNum">     316</span>              :     character(kind=CK,len=*),intent(in) :: str           !! the string to convert to a real</span>
+<span id="L317"><span class="lineNum">     317</span>              :     logical(LK),intent(in)              :: use_quiet_nan !! if true, return NaN's as `ieee_quiet_nan`.</span>
+<span id="L318"><span class="lineNum">     318</span>              :                                                          !! otherwise, use `ieee_signaling_nan`.</span>
+<span id="L319"><span class="lineNum">     319</span>              :     real(RK),intent(out)                :: rval          !! `str` converted to a real value</span>
+<span id="L320"><span class="lineNum">     320</span>              :     logical(LK),intent(out)             :: status_ok     !! true if there were no errors</span>
+<span id="L321"><span class="lineNum">     321</span>              : </span>
+<span id="L322"><span class="lineNum">     322</span>              :     integer(IK) :: ierr  !! read iostat error code</span>
+<span id="L323"><span class="lineNum">     323</span>              :     type(c_ptr) :: endptr !! pointer arg to `strtof`, etc.</span>
+<span id="L324"><span class="lineNum">     324</span> <span class="tlaGNC">           8 :     character(kind=c_char,len=:),allocatable,target :: c_str !! for null-terminated C string</span></span>
+<span id="L325"><span class="lineNum">     325</span>              :     type(c_ptr) :: str_start !! pointer to start of string for comparison</span>
+<span id="L326"><span class="lineNum">     326</span>              :     logical :: done !! if the string has been processed</span>
+<span id="L327"><span class="lineNum">     327</span>              : </span>
+<span id="L328"><span class="lineNum">     328</span>              :     interface</span>
+<span id="L329"><span class="lineNum">     329</span>              :         function strtof( str, endptr ) result(d) bind(C, name=&quot;strtof&quot; )</span>
+<span id="L330"><span class="lineNum">     330</span>              :             !! &lt;stdlib.h&gt; :: float strtof(const char *str, char **endptr)</span>
+<span id="L331"><span class="lineNum">     331</span>              :             import</span>
+<span id="L332"><span class="lineNum">     332</span>              :             implicit none</span>
+<span id="L333"><span class="lineNum">     333</span>              :             character(kind=c_char,len=1),dimension(*),intent(in) :: str</span>
+<span id="L334"><span class="lineNum">     334</span>              :             type(c_ptr), intent(inout) :: endptr</span>
+<span id="L335"><span class="lineNum">     335</span>              :             real(c_float) :: d</span>
+<span id="L336"><span class="lineNum">     336</span>              :         end function strtof</span>
+<span id="L337"><span class="lineNum">     337</span>              :         function strtod( str, endptr ) result(d) bind(C, name=&quot;strtod&quot; )</span>
+<span id="L338"><span class="lineNum">     338</span>              :             !! &lt;stdlib.h&gt; :: double strtod(const char *str, char **endptr)</span>
+<span id="L339"><span class="lineNum">     339</span>              :             import</span>
+<span id="L340"><span class="lineNum">     340</span>              :             implicit none</span>
+<span id="L341"><span class="lineNum">     341</span>              :             character(kind=c_char,len=1),dimension(*),intent(in) :: str</span>
+<span id="L342"><span class="lineNum">     342</span>              :             type(c_ptr), intent(inout) :: endptr</span>
+<span id="L343"><span class="lineNum">     343</span>              :             real(c_double) :: d</span>
+<span id="L344"><span class="lineNum">     344</span>              :         end function strtod</span>
+<span id="L345"><span class="lineNum">     345</span>              : #ifdef REAL128</span>
+<span id="L346"><span class="lineNum">     346</span>              :         function strtold( str, endptr ) result(d) bind(C, name=&quot;strtold&quot; )</span>
+<span id="L347"><span class="lineNum">     347</span>              :             !! &lt;stdlib.h&gt; :: long double strtold(const char *str, char **endptr)</span>
+<span id="L348"><span class="lineNum">     348</span>              :             import</span>
+<span id="L349"><span class="lineNum">     349</span>              :             implicit none</span>
+<span id="L350"><span class="lineNum">     350</span>              :             character(kind=c_char,len=1),dimension(*),intent(in) :: str</span>
+<span id="L351"><span class="lineNum">     351</span>              :             type(c_ptr), intent(inout) :: endptr</span>
+<span id="L352"><span class="lineNum">     352</span>              :             real(c_long_double) :: d</span>
+<span id="L353"><span class="lineNum">     353</span>              :         end function strtold</span>
+<span id="L354"><span class="lineNum">     354</span>              : #endif</span>
+<span id="L355"><span class="lineNum">     355</span>              :     end interface</span>
+<span id="L356"><span class="lineNum">     356</span>              : </span>
+<span id="L357"><span class="lineNum">     357</span>              : #ifdef USE_UCS4</span>
+<span id="L358"><span class="lineNum">     358</span>              :     ! if using unicode, don't try to call the C routines</span>
+<span id="L359"><span class="lineNum">     359</span>              :     ! [not sure they will work? need to test this... what if c_char /= CK?]</span>
+<span id="L360"><span class="lineNum">     360</span> <span class="tlaGNC">           4 :     call string_to_real(str,use_quiet_nan,rval,status_ok)</span></span>
+<span id="L361"><span class="lineNum">     361</span> <span class="tlaGNC">           4 :     return</span></span>
+<span id="L362"><span class="lineNum">     362</span>              : #endif</span>
+<span id="L363"><span class="lineNum">     363</span>              : </span>
+<span id="L364"><span class="lineNum">     364</span>              :     ! Create null-terminated C string</span>
+<span id="L365"><span class="lineNum">     365</span> <span class="tlaGNC">           4 :     c_str = trim(str)//C_NULL_CHAR</span></span>
+<span id="L366"><span class="lineNum">     366</span> <span class="tlaGNC">           4 :     str_start = c_loc(c_str)</span></span>
+<span id="L367"><span class="lineNum">     367</span> <span class="tlaGNC">           4 :     endptr = c_null_ptr</span></span>
+<span id="L368"><span class="lineNum">     368</span> <span class="tlaGNC">           4 :     done = .false.</span></span>
+<span id="L369"><span class="lineNum">     369</span>              : </span>
+<span id="L370"><span class="lineNum">     370</span>              : #ifdef REAL32</span>
+<span id="L371"><span class="lineNum">     371</span>              : </span>
+<span id="L372"><span class="lineNum">     372</span>              :     ! single precision</span>
+<span id="L373"><span class="lineNum">     373</span>              : </span>
+<span id="L374"><span class="lineNum">     374</span>              :     if (RK == c_float) then</span>
+<span id="L375"><span class="lineNum">     375</span>              :         rval = strtof( c_str, endptr )</span>
+<span id="L376"><span class="lineNum">     376</span>              :         ! Check if conversion was successful:</span>
+<span id="L377"><span class="lineNum">     377</span>              :         ! endptr should not point to the start (no conversion) and should not be null</span>
+<span id="L378"><span class="lineNum">     378</span>              :         if (c_associated(endptr) .and. .not. c_associated(endptr, str_start)) then</span>
+<span id="L379"><span class="lineNum">     379</span>              :             ierr = 0</span>
+<span id="L380"><span class="lineNum">     380</span>              :             status_ok = .true.</span>
+<span id="L381"><span class="lineNum">     381</span>              :             done = .true.</span>
+<span id="L382"><span class="lineNum">     382</span>              :         end if</span>
+<span id="L383"><span class="lineNum">     383</span>              :     end if</span>
+<span id="L384"><span class="lineNum">     384</span>              : </span>
+<span id="L385"><span class="lineNum">     385</span>              : #elif REAL128</span>
+<span id="L386"><span class="lineNum">     386</span>              : </span>
+<span id="L387"><span class="lineNum">     387</span>              :     ! quad precision</span>
+<span id="L388"><span class="lineNum">     388</span>              : </span>
+<span id="L389"><span class="lineNum">     389</span>              :     if (RK == c_long_double) then</span>
+<span id="L390"><span class="lineNum">     390</span>              :         rval = strtold( c_str, endptr )</span>
+<span id="L391"><span class="lineNum">     391</span>              :         ! Check if conversion was successful:</span>
+<span id="L392"><span class="lineNum">     392</span>              :         if (c_associated(endptr) .and. .not. c_associated(endptr, str_start)) then</span>
+<span id="L393"><span class="lineNum">     393</span>              :             ierr = 0</span>
+<span id="L394"><span class="lineNum">     394</span>              :             status_ok = .true.</span>
+<span id="L395"><span class="lineNum">     395</span>              :             done = .true.</span>
+<span id="L396"><span class="lineNum">     396</span>              :         end if</span>
+<span id="L397"><span class="lineNum">     397</span>              :     end if</span>
+<span id="L398"><span class="lineNum">     398</span>              : </span>
+<span id="L399"><span class="lineNum">     399</span>              : #else</span>
+<span id="L400"><span class="lineNum">     400</span>              : </span>
+<span id="L401"><span class="lineNum">     401</span>              :     ! double precision</span>
+<span id="L402"><span class="lineNum">     402</span>              : </span>
+<span id="L403"><span class="lineNum">     403</span>              :     if (RK == c_double) then</span>
+<span id="L404"><span class="lineNum">     404</span> <span class="tlaGNC">           4 :         rval = strtod( c_str, endptr )</span></span>
+<span id="L405"><span class="lineNum">     405</span>              :         ! Check if conversion was successful:</span>
+<span id="L406"><span class="lineNum">     406</span> <span class="tlaGNC">           4 :         if (c_associated(endptr) .and. .not. c_associated(endptr, str_start)) then</span></span>
+<span id="L407"><span class="lineNum">     407</span> <span class="tlaGNC">           2 :             ierr = 0</span></span>
+<span id="L408"><span class="lineNum">     408</span> <span class="tlaGNC">           2 :             status_ok = .true.</span></span>
+<span id="L409"><span class="lineNum">     409</span> <span class="tlaGNC">           2 :             done = .true.</span></span>
+<span id="L410"><span class="lineNum">     410</span>              :         end if</span>
+<span id="L411"><span class="lineNum">     411</span>              :     end if</span>
+<span id="L412"><span class="lineNum">     412</span>              : </span>
+<span id="L413"><span class="lineNum">     413</span>              : #endif</span>
+<span id="L414"><span class="lineNum">     414</span>              : </span>
+<span id="L415"><span class="lineNum">     415</span> <span class="tlaGNC">           4 :     if (allocated(c_str)) deallocate(c_str)</span></span>
+<span id="L416"><span class="lineNum">     416</span>              : </span>
+<span id="L417"><span class="lineNum">     417</span> <span class="tlaGNC">           4 :     if (.not. done) then</span></span>
+<span id="L418"><span class="lineNum">     418</span>              :         ! the string was not processed, fallback to read:</span>
+<span id="L419"><span class="lineNum">     419</span> <span class="tlaGNC">           2 :         read(str,fmt=*,iostat=ierr) rval</span></span>
+<span id="L420"><span class="lineNum">     420</span> <span class="tlaGNC">           2 :         status_ok = (ierr==0)</span></span>
+<span id="L421"><span class="lineNum">     421</span>              :     end if</span>
+<span id="L422"><span class="lineNum">     422</span>              : </span>
+<span id="L423"><span class="lineNum">     423</span> <span class="tlaGNC">           4 :     if (.not. status_ok) then</span></span>
+<span id="L424"><span class="lineNum">     424</span> <span class="tlaGNC">           2 :         rval = 0.0_RK</span></span>
+<span id="L425"><span class="lineNum">     425</span>              :     else</span>
+<span id="L426"><span class="lineNum">     426</span> <span class="tlaGNC">           2 :         if (ieee_support_nan(rval)) then</span></span>
+<span id="L427"><span class="lineNum">     427</span> <span class="tlaGNC">           2 :             if (ieee_is_nan(rval)) then</span></span>
+<span id="L428"><span class="lineNum">     428</span>              :                 ! make sure to return the correct NaN</span>
+<span id="L429"><span class="lineNum">     429</span> <span class="tlaUNC">           0 :                 if (use_quiet_nan) then</span></span>
+<span id="L430"><span class="lineNum">     430</span> <span class="tlaUNC">           0 :                     rval = ieee_value(rval,ieee_quiet_nan)</span></span>
+<span id="L431"><span class="lineNum">     431</span>              :                 else</span>
+<span id="L432"><span class="lineNum">     432</span> <span class="tlaUNC">           0 :                     rval = ieee_value(rval,ieee_signaling_nan)</span></span>
+<span id="L433"><span class="lineNum">     433</span>              :                 end if</span>
+<span id="L434"><span class="lineNum">     434</span>              :             end if</span>
+<span id="L435"><span class="lineNum">     435</span>              :         end if</span>
+<span id="L436"><span class="lineNum">     436</span>              :     end if</span>
+<span id="L437"><span class="lineNum">     437</span>              : </span>
+<span id="L438"><span class="lineNum">     438</span> <span class="tlaGNC">          12 :     end subroutine string_to_real_c</span></span>
+<span id="L439"><span class="lineNum">     439</span>              : !*****************************************************************************************</span>
+<span id="L440"><span class="lineNum">     440</span>              : </span>
+<span id="L441"><span class="lineNum">     441</span>              : !*****************************************************************************************</span>
+<span id="L442"><span class="lineNum">     442</span>              : !&gt; author: Izaak Beekman</span>
+<span id="L443"><span class="lineNum">     443</span>              : !  date: 02/24/2015</span>
+<span id="L444"><span class="lineNum">     444</span>              : !</span>
+<span id="L445"><span class="lineNum">     445</span>              : !  Compact a string representing a real number, so that</span>
+<span id="L446"><span class="lineNum">     446</span>              : !  the same value is displayed with fewer characters.</span>
+<span id="L447"><span class="lineNum">     447</span>              : !</span>
+<span id="L448"><span class="lineNum">     448</span>              : !# See also</span>
+<span id="L449"><span class="lineNum">     449</span>              : !  * [[real_to_string]]</span>
+<span id="L450"><span class="lineNum">     450</span>              : </span>
+<span id="L451"><span class="lineNum">     451</span> <span class="tlaGNC">       20432 :     subroutine compact_real_string(str)</span></span>
+<span id="L452"><span class="lineNum">     452</span>              : </span>
+<span id="L453"><span class="lineNum">     453</span>              :     implicit none</span>
+<span id="L454"><span class="lineNum">     454</span>              : </span>
+<span id="L455"><span class="lineNum">     455</span>              :     character(kind=CK,len=*),intent(inout) :: str  !! string representation of a real number.</span>
+<span id="L456"><span class="lineNum">     456</span>              : </span>
+<span id="L457"><span class="lineNum">     457</span> <span class="tlaGNC">       20432 :     character(kind=CK,len=len(str)) :: significand</span></span>
+<span id="L458"><span class="lineNum">     458</span> <span class="tlaGNC">       20432 :     character(kind=CK,len=len(str)) :: expnt</span></span>
+<span id="L459"><span class="lineNum">     459</span>              :     character(kind=CK,len=2) :: separator</span>
+<span id="L460"><span class="lineNum">     460</span>              :     integer(IK) :: exp_start</span>
+<span id="L461"><span class="lineNum">     461</span>              :     integer(IK) :: decimal_pos</span>
+<span id="L462"><span class="lineNum">     462</span>              :     integer(IK) :: sig_trim</span>
+<span id="L463"><span class="lineNum">     463</span>              :     integer(IK) :: exp_trim</span>
+<span id="L464"><span class="lineNum">     464</span>              :     integer(IK) :: i  !! counter</span>
+<span id="L465"><span class="lineNum">     465</span>              : </span>
+<span id="L466"><span class="lineNum">     466</span> <span class="tlaGNC">       20432 :     str = adjustl(str)</span></span>
+<span id="L467"><span class="lineNum">     467</span> <span class="tlaGNC">       20432 :     exp_start = scan(str,CK_'eEdD')</span></span>
+<span id="L468"><span class="lineNum">     468</span> <span class="tlaGNC">       20432 :     if (exp_start == 0) exp_start = scan(str,CK_'-+',back=.true.)</span></span>
+<span id="L469"><span class="lineNum">     469</span> <span class="tlaGNC">       20432 :     decimal_pos = scan(str,CK_'.')</span></span>
+<span id="L470"><span class="lineNum">     470</span> <span class="tlaGNC">       30527 :     if (exp_start /= 0) separator = str(exp_start:exp_start)</span></span>
+<span id="L471"><span class="lineNum">     471</span>              : </span>
+<span id="L472"><span class="lineNum">     472</span> <span class="tlaGNC">       20432 :     if ( exp_start &lt; decimal_pos ) then !possibly signed, exponent-less float</span></span>
+<span id="L473"><span class="lineNum">     473</span>              : </span>
+<span id="L474"><span class="lineNum">     474</span> <span class="tlaGNC">         242 :         significand = str</span></span>
+<span id="L475"><span class="lineNum">     475</span> <span class="tlaGNC">         242 :         sig_trim = len(trim(significand))</span></span>
+<span id="L476"><span class="lineNum">     476</span> <span class="tlaGNC">        3654 :         do i = len(trim(significand)),decimal_pos+2,-1 !look from right to left at 0s</span></span>
+<span id="L477"><span class="lineNum">     477</span>              :                                                        !but save one after the decimal place</span>
+<span id="L478"><span class="lineNum">     478</span> <span class="tlaGNC">        3654 :             if (significand(i:i) == '0') then</span></span>
+<span id="L479"><span class="lineNum">     479</span> <span class="tlaGNC">        3412 :                 sig_trim = i-1</span></span>
+<span id="L480"><span class="lineNum">     480</span>              :             else</span>
+<span id="L481"><span class="lineNum">     481</span> <span class="tlaGNC">           2 :                 exit</span></span>
+<span id="L482"><span class="lineNum">     482</span>              :             end if</span>
+<span id="L483"><span class="lineNum">     483</span>              :         end do</span>
+<span id="L484"><span class="lineNum">     484</span> <span class="tlaGNC">        3158 :         str = trim(significand(1:sig_trim))</span></span>
+<span id="L485"><span class="lineNum">     485</span>              : </span>
+<span id="L486"><span class="lineNum">     486</span> <span class="tlaGNC">       20190 :     else if (exp_start &gt; decimal_pos) then !float has exponent</span></span>
+<span id="L487"><span class="lineNum">     487</span>              : </span>
+<span id="L488"><span class="lineNum">     488</span> <span class="tlaGNC">       96075 :         significand = str(1:exp_start-1)</span></span>
+<span id="L489"><span class="lineNum">     489</span> <span class="tlaGNC">       20190 :         sig_trim = len(trim(significand))</span></span>
+<span id="L490"><span class="lineNum">     490</span> <span class="tlaGNC">       65628 :         do i = len(trim(significand)),decimal_pos+2,-1 !look from right to left at 0s</span></span>
+<span id="L491"><span class="lineNum">     491</span> <span class="tlaGNC">       65628 :             if (significand(i:i) == '0') then</span></span>
+<span id="L492"><span class="lineNum">     492</span> <span class="tlaGNC">       45438 :                 sig_trim = i-1</span></span>
+<span id="L493"><span class="lineNum">     493</span>              :             else</span>
+<span id="L494"><span class="lineNum">     494</span> <span class="tlaGNC">       20008 :                 exit</span></span>
+<span id="L495"><span class="lineNum">     495</span>              :             end if</span>
+<span id="L496"><span class="lineNum">     496</span>              :         end do</span>
+<span id="L497"><span class="lineNum">     497</span> <span class="tlaGNC">      226965 :         expnt = adjustl(str(exp_start+1:))</span></span>
+<span id="L498"><span class="lineNum">     498</span> <span class="tlaGNC">       20190 :         if (expnt(1:1) == '+' .or. expnt(1:1) == '-') then</span></span>
+<span id="L499"><span class="lineNum">     499</span> <span class="tlaGNC">       20190 :             separator = trim(adjustl(separator))//expnt(1:1)</span></span>
+<span id="L500"><span class="lineNum">     500</span> <span class="tlaGNC">       20190 :             exp_start = exp_start + 1</span></span>
+<span id="L501"><span class="lineNum">     501</span> <span class="tlaGNC">      247155 :             expnt     = adjustl(str(exp_start+1:))</span></span>
+<span id="L502"><span class="lineNum">     502</span>              :         end if</span>
+<span id="L503"><span class="lineNum">     503</span> <span class="tlaGNC">       20190 :         exp_trim = 1</span></span>
+<span id="L504"><span class="lineNum">     504</span> <span class="tlaGNC">       80748 :         do i = 1,(len(trim(expnt))-1) !look at exponent leading zeros saving last</span></span>
+<span id="L505"><span class="lineNum">     505</span> <span class="tlaGNC">       80748 :             if (expnt(i:i) == '0') then</span></span>
+<span id="L506"><span class="lineNum">     506</span> <span class="tlaGNC">       60558 :                 exp_trim = i+1</span></span>
+<span id="L507"><span class="lineNum">     507</span>              :             else</span>
+<span id="L508"><span class="lineNum">     508</span> <span class="tlaGNC">           8 :                 exit</span></span>
+<span id="L509"><span class="lineNum">     509</span>              :             end if</span>
+<span id="L510"><span class="lineNum">     510</span>              :         end do</span>
+<span id="L511"><span class="lineNum">     511</span> <span class="tlaUNC">           0 :         str = trim(adjustl(significand(1:sig_trim)))// &amp;</span></span>
+<span id="L512"><span class="lineNum">     512</span>              :               trim(adjustl(separator))// &amp;</span>
+<span id="L513"><span class="lineNum">     513</span> <span class="tlaGNC">       98598 :               trim(adjustl(expnt(exp_trim:)))</span></span>
+<span id="L514"><span class="lineNum">     514</span>              : </span>
+<span id="L515"><span class="lineNum">     515</span>              :     !else ! mal-formed real, BUT this code should be unreachable</span>
+<span id="L516"><span class="lineNum">     516</span>              : </span>
+<span id="L517"><span class="lineNum">     517</span>              :     end if</span>
+<span id="L518"><span class="lineNum">     518</span>              : </span>
+<span id="L519"><span class="lineNum">     519</span> <span class="tlaGNC">       20432 :     end subroutine compact_real_string</span></span>
+<span id="L520"><span class="lineNum">     520</span>              : !*****************************************************************************************</span>
+<span id="L521"><span class="lineNum">     521</span>              : </span>
+<span id="L522"><span class="lineNum">     522</span>              : !*****************************************************************************************</span>
+<span id="L523"><span class="lineNum">     523</span>              : !&gt; author: Jacob Williams</span>
+<span id="L524"><span class="lineNum">     524</span>              : !  date: 1/21/2014</span>
+<span id="L525"><span class="lineNum">     525</span>              : !</span>
+<span id="L526"><span class="lineNum">     526</span>              : !  Add the escape characters to a string for adding to JSON.</span>
+<span id="L527"><span class="lineNum">     527</span>              : </span>
+<span id="L528"><span class="lineNum">     528</span> <span class="tlaUNC">           0 :     subroutine escape_string(str_in, str_out, escape_solidus)</span></span>
+<span id="L529"><span class="lineNum">     529</span>              : </span>
+<span id="L530"><span class="lineNum">     530</span>              :     implicit none</span>
+<span id="L531"><span class="lineNum">     531</span>              : </span>
+<span id="L532"><span class="lineNum">     532</span>              :     character(kind=CK,len=*),intent(in)              :: str_in</span>
+<span id="L533"><span class="lineNum">     533</span>              :     character(kind=CK,len=:),allocatable,intent(out) :: str_out</span>
+<span id="L534"><span class="lineNum">     534</span>              :     logical(LK),intent(in) :: escape_solidus  !! if the solidus (forward slash)</span>
+<span id="L535"><span class="lineNum">     535</span>              :                                               !! is also to be escaped</span>
+<span id="L536"><span class="lineNum">     536</span>              : </span>
+<span id="L537"><span class="lineNum">     537</span>              :     integer(IK) :: i    !! counter</span>
+<span id="L538"><span class="lineNum">     538</span>              :     integer(IK) :: ipos !! accumulated string size</span>
+<span id="L539"><span class="lineNum">     539</span>              :                         !! (so we can allocate it in chunks for</span>
+<span id="L540"><span class="lineNum">     540</span>              :                         !! greater runtime efficiency)</span>
+<span id="L541"><span class="lineNum">     541</span>              :     character(kind=CK,len=1) :: c  !! for reading `str_in` one character at a time.</span>
+<span id="L542"><span class="lineNum">     542</span>              : #if defined __GFORTRAN__</span>
+<span id="L543"><span class="lineNum">     543</span> <span class="tlaGNC">      932561 :     character(kind=CK,len=:),allocatable :: tmp !! workaround for bug in gfortran 6.1</span></span>
+<span id="L544"><span class="lineNum">     544</span>              : #endif</span>
+<span id="L545"><span class="lineNum">     545</span>              :     logical :: to_be_escaped !! if there are characters to be escaped</span>
+<span id="L546"><span class="lineNum">     546</span>              : </span>
+<span id="L547"><span class="lineNum">     547</span>              :     character(kind=CK,len=*),parameter :: specials_no_slash = quotation_mark//&amp;</span>
+<span id="L548"><span class="lineNum">     548</span>              :                                                      backslash//&amp;</span>
+<span id="L549"><span class="lineNum">     549</span>              :                                                      bspace//&amp;</span>
+<span id="L550"><span class="lineNum">     550</span>              :                                                      formfeed//&amp;</span>
+<span id="L551"><span class="lineNum">     551</span>              :                                                      newline//&amp;</span>
+<span id="L552"><span class="lineNum">     552</span>              :                                                      carriage_return//&amp;</span>
+<span id="L553"><span class="lineNum">     553</span>              :                                                      horizontal_tab</span>
+<span id="L554"><span class="lineNum">     554</span>              : </span>
+<span id="L555"><span class="lineNum">     555</span>              :     character(kind=CK,len=*),parameter :: specials = specials_no_slash//slash</span>
+<span id="L556"><span class="lineNum">     556</span>              : </span>
+<span id="L557"><span class="lineNum">     557</span>              :     !Do a quick scan for the special characters,</span>
+<span id="L558"><span class="lineNum">     558</span>              :     ! if any are present, then process the string,</span>
+<span id="L559"><span class="lineNum">     559</span>              :     ! otherwise, return the string as is.</span>
+<span id="L560"><span class="lineNum">     560</span> <span class="tlaGNC">      932561 :     if (escape_solidus) then</span></span>
+<span id="L561"><span class="lineNum">     561</span> <span class="tlaGNC">           8 :         to_be_escaped = scan(str_in,specials)&gt;0</span></span>
+<span id="L562"><span class="lineNum">     562</span>              :     else</span>
+<span id="L563"><span class="lineNum">     563</span> <span class="tlaGNC">      932553 :         to_be_escaped = scan(str_in,specials_no_slash)&gt;0</span></span>
+<span id="L564"><span class="lineNum">     564</span>              :     end if</span>
+<span id="L565"><span class="lineNum">     565</span>              : </span>
+<span id="L566"><span class="lineNum">     566</span> <span class="tlaGNC">      932561 :     if (to_be_escaped) then</span></span>
+<span id="L567"><span class="lineNum">     567</span>              : </span>
+<span id="L568"><span class="lineNum">     568</span> <span class="tlaGNC">       10210 :         str_out = repeat(space,chunk_size)</span></span>
+<span id="L569"><span class="lineNum">     569</span> <span class="tlaGNC">       10210 :         ipos = 1</span></span>
+<span id="L570"><span class="lineNum">     570</span>              : </span>
+<span id="L571"><span class="lineNum">     571</span>              :         !go through the string and look for special characters:</span>
+<span id="L572"><span class="lineNum">     572</span> <span class="tlaGNC">     3363386 :         do i=1,len(str_in)</span></span>
+<span id="L573"><span class="lineNum">     573</span>              : </span>
+<span id="L574"><span class="lineNum">     574</span> <span class="tlaGNC">     3353176 :             c = str_in(i:i)    !get next character in the input string</span></span>
+<span id="L575"><span class="lineNum">     575</span>              : </span>
+<span id="L576"><span class="lineNum">     576</span>              :             !if the string is not big enough, then add another chunk:</span>
+<span id="L577"><span class="lineNum">     577</span> <span class="tlaGNC">     3361092 :             if (ipos+3&gt;len(str_out)) str_out = str_out // blank_chunk</span></span>
+<span id="L578"><span class="lineNum">     578</span>              : </span>
+<span id="L579"><span class="lineNum">     579</span> <span class="tlaGNC">         992 :             select case(c)</span></span>
+<span id="L580"><span class="lineNum">     580</span>              :             case(backslash)</span>
+<span id="L581"><span class="lineNum">     581</span>              : </span>
+<span id="L582"><span class="lineNum">     582</span>              :                 !test for unicode sequence: '\uXXXX'</span>
+<span id="L583"><span class="lineNum">     583</span>              :                 ![don't add an extra '\' for those]</span>
+<span id="L584"><span class="lineNum">     584</span> <span class="tlaGNC">         992 :                 if (i+5&lt;=len(str_in)) then</span></span>
+<span id="L585"><span class="lineNum">     585</span> <span class="tlaGNC">        2820 :                     if (str_in(i+1:i+1)==CK_'u' .and. &amp;</span></span>
+<span id="L586"><span class="lineNum">     586</span> <span class="tlaGNC">        1880 :                         valid_json_hex(str_in(i+2:i+5))) then</span></span>
+<span id="L587"><span class="lineNum">     587</span> <span class="tlaGNC">         674 :                         str_out(ipos:ipos) = c</span></span>
+<span id="L588"><span class="lineNum">     588</span> <span class="tlaGNC">         674 :                         ipos = ipos + 1</span></span>
+<span id="L589"><span class="lineNum">     589</span> <span class="tlaGNC">         674 :                         cycle</span></span>
+<span id="L590"><span class="lineNum">     590</span>              :                     end if</span>
+<span id="L591"><span class="lineNum">     591</span>              :                 end if</span>
+<span id="L592"><span class="lineNum">     592</span>              : </span>
+<span id="L593"><span class="lineNum">     593</span> <span class="tlaGNC">         318 :                 str_out(ipos:ipos+1) = backslash//c</span></span>
+<span id="L594"><span class="lineNum">     594</span> <span class="tlaGNC">         318 :                 ipos = ipos + 2</span></span>
+<span id="L595"><span class="lineNum">     595</span>              : </span>
+<span id="L596"><span class="lineNum">     596</span>              :             case(quotation_mark)</span>
+<span id="L597"><span class="lineNum">     597</span> <span class="tlaGNC">          60 :                 str_out(ipos:ipos+1) = backslash//c</span></span>
+<span id="L598"><span class="lineNum">     598</span> <span class="tlaGNC">          60 :                 ipos = ipos + 2</span></span>
+<span id="L599"><span class="lineNum">     599</span>              :             case(slash)</span>
+<span id="L600"><span class="lineNum">     600</span> <span class="tlaGNC">          96 :                 if (escape_solidus) then</span></span>
+<span id="L601"><span class="lineNum">     601</span> <span class="tlaGNC">          10 :                     str_out(ipos:ipos+1) = backslash//c</span></span>
+<span id="L602"><span class="lineNum">     602</span> <span class="tlaGNC">          10 :                     ipos = ipos + 2</span></span>
+<span id="L603"><span class="lineNum">     603</span>              :                 else</span>
+<span id="L604"><span class="lineNum">     604</span> <span class="tlaGNC">          38 :                     str_out(ipos:ipos) = c</span></span>
+<span id="L605"><span class="lineNum">     605</span> <span class="tlaGNC">          38 :                     ipos = ipos + 1</span></span>
+<span id="L606"><span class="lineNum">     606</span>              :                 end if</span>
+<span id="L607"><span class="lineNum">     607</span>              :             case(bspace)</span>
+<span id="L608"><span class="lineNum">     608</span> <span class="tlaGNC">          24 :                 str_out(ipos:ipos+1) = '\b'</span></span>
+<span id="L609"><span class="lineNum">     609</span> <span class="tlaGNC">          24 :                 ipos = ipos + 2</span></span>
+<span id="L610"><span class="lineNum">     610</span>              :             case(formfeed)</span>
+<span id="L611"><span class="lineNum">     611</span> <span class="tlaGNC">          24 :                 str_out(ipos:ipos+1) = '\f'</span></span>
+<span id="L612"><span class="lineNum">     612</span> <span class="tlaGNC">          24 :                 ipos = ipos + 2</span></span>
+<span id="L613"><span class="lineNum">     613</span>              :             case(newline)</span>
+<span id="L614"><span class="lineNum">     614</span> <span class="tlaGNC">        9972 :                 str_out(ipos:ipos+1) = '\n'</span></span>
+<span id="L615"><span class="lineNum">     615</span> <span class="tlaGNC">        9972 :                 ipos = ipos + 2</span></span>
+<span id="L616"><span class="lineNum">     616</span>              :             case(carriage_return)</span>
+<span id="L617"><span class="lineNum">     617</span> <span class="tlaGNC">        9972 :                 str_out(ipos:ipos+1) = '\r'</span></span>
+<span id="L618"><span class="lineNum">     618</span> <span class="tlaGNC">        9972 :                 ipos = ipos + 2</span></span>
+<span id="L619"><span class="lineNum">     619</span>              :             case(horizontal_tab)</span>
+<span id="L620"><span class="lineNum">     620</span> <span class="tlaGNC">          24 :                 str_out(ipos:ipos+1) = '\t'</span></span>
+<span id="L621"><span class="lineNum">     621</span> <span class="tlaGNC">          24 :                 ipos = ipos + 2</span></span>
+<span id="L622"><span class="lineNum">     622</span>              :             case default</span>
+<span id="L623"><span class="lineNum">     623</span> <span class="tlaGNC">     3332060 :                 str_out(ipos:ipos) = c</span></span>
+<span id="L624"><span class="lineNum">     624</span> <span class="tlaGNC">     6685236 :                 ipos = ipos + 1</span></span>
+<span id="L625"><span class="lineNum">     625</span>              :             end select</span>
+<span id="L626"><span class="lineNum">     626</span>              : </span>
+<span id="L627"><span class="lineNum">     627</span>              :         end do</span>
+<span id="L628"><span class="lineNum">     628</span>              : </span>
+<span id="L629"><span class="lineNum">     629</span>              :         !trim the string if necessary:</span>
+<span id="L630"><span class="lineNum">     630</span> <span class="tlaGNC">       10210 :         if (ipos&lt;len(str_out)+1) then</span></span>
+<span id="L631"><span class="lineNum">     631</span> <span class="tlaGNC">       10210 :             if (ipos==1) then</span></span>
+<span id="L632"><span class="lineNum">     632</span> <span class="tlaUNC">           0 :                 str_out = CK_''</span></span>
+<span id="L633"><span class="lineNum">     633</span>              :             else</span>
+<span id="L634"><span class="lineNum">     634</span>              : #if defined __GFORTRAN__</span>
+<span id="L635"><span class="lineNum">     635</span> <span class="tlaGNC">       10210 :                 tmp = str_out(1:ipos-1)      !workaround for bug in gfortran 6.1</span></span>
+<span id="L636"><span class="lineNum">     636</span> <span class="tlaGNC">       10210 :                 str_out = tmp</span></span>
+<span id="L637"><span class="lineNum">     637</span>              : #else</span>
+<span id="L638"><span class="lineNum">     638</span>              :                 str_out = str_out(1:ipos-1)  !original</span>
+<span id="L639"><span class="lineNum">     639</span>              : #endif</span>
+<span id="L640"><span class="lineNum">     640</span>              :             end if</span>
+<span id="L641"><span class="lineNum">     641</span>              :         end if</span>
+<span id="L642"><span class="lineNum">     642</span>              : </span>
+<span id="L643"><span class="lineNum">     643</span>              :     else</span>
+<span id="L644"><span class="lineNum">     644</span>              : </span>
+<span id="L645"><span class="lineNum">     645</span> <span class="tlaGNC">      922351 :         str_out = str_in</span></span>
+<span id="L646"><span class="lineNum">     646</span>              : </span>
+<span id="L647"><span class="lineNum">     647</span>              :     end if</span>
+<span id="L648"><span class="lineNum">     648</span>              : </span>
+<span id="L649"><span class="lineNum">     649</span> <span class="tlaGNC">     1865122 :     end subroutine escape_string</span></span>
+<span id="L650"><span class="lineNum">     650</span>              : !*****************************************************************************************</span>
+<span id="L651"><span class="lineNum">     651</span>              : </span>
+<span id="L652"><span class="lineNum">     652</span>              : !*****************************************************************************************</span>
+<span id="L653"><span class="lineNum">     653</span>              : !&gt;</span>
+<span id="L654"><span class="lineNum">     654</span>              : !  Remove the escape characters from a JSON string and return it.</span>
+<span id="L655"><span class="lineNum">     655</span>              : !</span>
+<span id="L656"><span class="lineNum">     656</span>              : !  The escaped characters are denoted by the `\` character:</span>
+<span id="L657"><span class="lineNum">     657</span>              : !</span>
+<span id="L658"><span class="lineNum">     658</span>              : !  * `\&quot;`        - quotation mark</span>
+<span id="L659"><span class="lineNum">     659</span>              : !  * `\\`        - reverse solidus</span>
+<span id="L660"><span class="lineNum">     660</span>              : !  * `\/`        - solidus</span>
+<span id="L661"><span class="lineNum">     661</span>              : !  * `\b`        - backspace</span>
+<span id="L662"><span class="lineNum">     662</span>              : !  * `\f`        - formfeed</span>
+<span id="L663"><span class="lineNum">     663</span>              : !  * `\n`        - newline (LF)</span>
+<span id="L664"><span class="lineNum">     664</span>              : !  * `\r`        - carriage return (CR)</span>
+<span id="L665"><span class="lineNum">     665</span>              : !  * `\t`        - horizontal tab</span>
+<span id="L666"><span class="lineNum">     666</span>              : !  * `\uXXXX`    - 4 hexadecimal digits</span>
+<span id="L667"><span class="lineNum">     667</span>              : </span>
+<span id="L668"><span class="lineNum">     668</span> <span class="tlaUNC">           0 :     subroutine unescape_string(str, error_message)</span></span>
+<span id="L669"><span class="lineNum">     669</span>              : </span>
+<span id="L670"><span class="lineNum">     670</span>              :     implicit none</span>
+<span id="L671"><span class="lineNum">     671</span>              : </span>
+<span id="L672"><span class="lineNum">     672</span>              :     character(kind=CK,len=:),allocatable,intent(inout) :: str           !! * in: string as stored</span>
+<span id="L673"><span class="lineNum">     673</span>              :                                                                         !!   in a [[json_value]].</span>
+<span id="L674"><span class="lineNum">     674</span>              :                                                                         !! * out: decoded string.</span>
+<span id="L675"><span class="lineNum">     675</span>              :     character(kind=CK,len=:),allocatable,intent(out)   :: error_message !! will be allocated if</span>
+<span id="L676"><span class="lineNum">     676</span>              :                                                                         !! there was an error</span>
+<span id="L677"><span class="lineNum">     677</span>              : </span>
+<span id="L678"><span class="lineNum">     678</span>              :     integer :: i   !! counter</span>
+<span id="L679"><span class="lineNum">     679</span>              :     integer :: n   !! length of `str`</span>
+<span id="L680"><span class="lineNum">     680</span>              :     integer :: m   !! length of `str_tmp`</span>
+<span id="L681"><span class="lineNum">     681</span>              :     character(kind=CK,len=1) :: c  !! for scanning each character in string</span>
+<span id="L682"><span class="lineNum">     682</span> <span class="tlaGNC">     3712402 :     character(kind=CK,len=:),allocatable :: str_tmp !! temp decoded string (if the input</span></span>
+<span id="L683"><span class="lineNum">     683</span>              :                                                     !! string contains an escape character</span>
+<span id="L684"><span class="lineNum">     684</span>              :                                                     !! and needs to be decoded).</span>
+<span id="L685"><span class="lineNum">     685</span>              : </span>
+<span id="L686"><span class="lineNum">     686</span> <span class="tlaGNC">     3712402 :     if (scan(str,backslash)&gt;0) then</span></span>
+<span id="L687"><span class="lineNum">     687</span>              : </span>
+<span id="L688"><span class="lineNum">     688</span>              :         !there is at least one escape character, so process this string:</span>
+<span id="L689"><span class="lineNum">     689</span>              : </span>
+<span id="L690"><span class="lineNum">     690</span> <span class="tlaGNC">       55054 :         n = len(str)</span></span>
+<span id="L691"><span class="lineNum">     691</span> <span class="tlaGNC">    18590076 :         str_tmp = repeat(space,n) !size the output string (will be trimmed later)</span></span>
+<span id="L692"><span class="lineNum">     692</span> <span class="tlaGNC">       55054 :         m = 0  !counter in str_tmp</span></span>
+<span id="L693"><span class="lineNum">     693</span> <span class="tlaGNC">       55054 :         i = 0  !counter in str</span></span>
+<span id="L694"><span class="lineNum">     694</span>              : </span>
+<span id="L695"><span class="lineNum">     695</span> <span class="tlaGNC">    18423244 :         do</span></span>
+<span id="L696"><span class="lineNum">     696</span>              : </span>
+<span id="L697"><span class="lineNum">     697</span> <span class="tlaGNC">    18478298 :             i = i + 1</span></span>
+<span id="L698"><span class="lineNum">     698</span> <span class="tlaGNC">    18478298 :             if (i&gt;n) exit ! finished</span></span>
+<span id="L699"><span class="lineNum">     699</span> <span class="tlaGNC">    18423264 :             c = str(i:i) ! get next character in the string</span></span>
+<span id="L700"><span class="lineNum">     700</span>              : </span>
+<span id="L701"><span class="lineNum">     701</span> <span class="tlaGNC">    18423264 :             if (c == backslash) then</span></span>
+<span id="L702"><span class="lineNum">     702</span>              : </span>
+<span id="L703"><span class="lineNum">     703</span> <span class="tlaGNC">      110546 :                 if (i&lt;n) then</span></span>
+<span id="L704"><span class="lineNum">     704</span>              : </span>
+<span id="L705"><span class="lineNum">     705</span> <span class="tlaGNC">      110546 :                     i = i + 1</span></span>
+<span id="L706"><span class="lineNum">     706</span> <span class="tlaGNC">      110546 :                     c = str(i:i) !character after the escape</span></span>
+<span id="L707"><span class="lineNum">     707</span>              : </span>
+<span id="L708"><span class="lineNum">     708</span> <span class="tlaGNC">         632 :                     select case(c)</span></span>
+<span id="L709"><span class="lineNum">     709</span>              :                     case (quotation_mark,backslash,slash)</span>
+<span id="L710"><span class="lineNum">     710</span>              :                         !use d as is</span>
+<span id="L711"><span class="lineNum">     711</span> <span class="tlaGNC">         632 :                         m = m + 1</span></span>
+<span id="L712"><span class="lineNum">     712</span> <span class="tlaGNC">         632 :                         str_tmp(m:m) = c</span></span>
+<span id="L713"><span class="lineNum">     713</span>              :                     case (CK_'b')</span>
+<span id="L714"><span class="lineNum">     714</span> <span class="tlaGNC">          20 :                         c = bspace</span></span>
+<span id="L715"><span class="lineNum">     715</span> <span class="tlaGNC">          20 :                         m = m + 1</span></span>
+<span id="L716"><span class="lineNum">     716</span> <span class="tlaGNC">          20 :                         str_tmp(m:m) = c</span></span>
+<span id="L717"><span class="lineNum">     717</span>              :                     case (CK_'f')</span>
+<span id="L718"><span class="lineNum">     718</span> <span class="tlaGNC">          20 :                         c = formfeed</span></span>
+<span id="L719"><span class="lineNum">     719</span> <span class="tlaGNC">          20 :                         m = m + 1</span></span>
+<span id="L720"><span class="lineNum">     720</span> <span class="tlaGNC">          20 :                         str_tmp(m:m) = c</span></span>
+<span id="L721"><span class="lineNum">     721</span>              :                     case (CK_'n')</span>
+<span id="L722"><span class="lineNum">     722</span> <span class="tlaGNC">       54770 :                         c = newline</span></span>
+<span id="L723"><span class="lineNum">     723</span> <span class="tlaGNC">       54770 :                         m = m + 1</span></span>
+<span id="L724"><span class="lineNum">     724</span> <span class="tlaGNC">       54770 :                         str_tmp(m:m) = c</span></span>
+<span id="L725"><span class="lineNum">     725</span>              :                     case (CK_'r')</span>
+<span id="L726"><span class="lineNum">     726</span> <span class="tlaGNC">       54770 :                         c = carriage_return</span></span>
+<span id="L727"><span class="lineNum">     727</span> <span class="tlaGNC">       54770 :                         m = m + 1</span></span>
+<span id="L728"><span class="lineNum">     728</span> <span class="tlaGNC">       54770 :                         str_tmp(m:m) = c</span></span>
+<span id="L729"><span class="lineNum">     729</span>              :                     case (CK_'t')</span>
+<span id="L730"><span class="lineNum">     730</span> <span class="tlaGNC">          20 :                         c = horizontal_tab</span></span>
+<span id="L731"><span class="lineNum">     731</span> <span class="tlaGNC">          20 :                         m = m + 1</span></span>
+<span id="L732"><span class="lineNum">     732</span> <span class="tlaGNC">          20 :                         str_tmp(m:m) = c</span></span>
+<span id="L733"><span class="lineNum">     733</span>              : </span>
+<span id="L734"><span class="lineNum">     734</span>              :                     case (CK_'u') ! expecting 4 hexadecimal digits after</span>
+<span id="L735"><span class="lineNum">     735</span>              :                                   ! the escape character    [\uXXXX]</span>
+<span id="L736"><span class="lineNum">     736</span>              : </span>
+<span id="L737"><span class="lineNum">     737</span>              :                         !for now, we are just returning them as is</span>
+<span id="L738"><span class="lineNum">     738</span>              :                         ![not checking to see if it is a valid hex value]</span>
+<span id="L739"><span class="lineNum">     739</span>              :                         !</span>
+<span id="L740"><span class="lineNum">     740</span>              :                         ! Example:</span>
+<span id="L741"><span class="lineNum">     741</span>              :                         !   123456</span>
+<span id="L742"><span class="lineNum">     742</span>              :                         !   \uXXXX</span>
+<span id="L743"><span class="lineNum">     743</span>              : </span>
+<span id="L744"><span class="lineNum">     744</span> <span class="tlaGNC">         302 :                         if (i+4&lt;=n) then</span></span>
+<span id="L745"><span class="lineNum">     745</span>              : </span>
+<span id="L746"><span class="lineNum">     746</span>              :                             ! validate the hex string:</span>
+<span id="L747"><span class="lineNum">     747</span> <span class="tlaGNC">         298 :                             if (valid_json_hex(str(i+1:i+4))) then</span></span>
+<span id="L748"><span class="lineNum">     748</span> <span class="tlaGNC">         294 :                                 m = m + 1</span></span>
+<span id="L749"><span class="lineNum">     749</span> <span class="tlaGNC">         294 :                                 str_tmp(m:m+5) = str(i-1:i+4)</span></span>
+<span id="L750"><span class="lineNum">     750</span> <span class="tlaGNC">         294 :                                 i = i + 4</span></span>
+<span id="L751"><span class="lineNum">     751</span> <span class="tlaGNC">         294 :                                 m = m + 5</span></span>
+<span id="L752"><span class="lineNum">     752</span>              :                             else</span>
+<span id="L753"><span class="lineNum">     753</span>              :                                 error_message = 'Error in unescape_string:'//&amp;</span>
+<span id="L754"><span class="lineNum">     754</span>              :                                                 ' Invalid hexadecimal sequence in string &quot;'//&amp;</span>
+<span id="L755"><span class="lineNum">     755</span> <span class="tlaGNC">           4 :                                                 trim(str)//'&quot; ['//str(i-1:i+4)//']'</span></span>
+<span id="L756"><span class="lineNum">     756</span> <span class="tlaGNC">           4 :                                 if (allocated(str_tmp)) deallocate(str_tmp)</span></span>
+<span id="L757"><span class="lineNum">     757</span> <span class="tlaGNC">           4 :                                 return</span></span>
+<span id="L758"><span class="lineNum">     758</span>              :                             end if</span>
+<span id="L759"><span class="lineNum">     759</span>              :                         else</span>
+<span id="L760"><span class="lineNum">     760</span>              :                             error_message = 'Error in unescape_string:'//&amp;</span>
+<span id="L761"><span class="lineNum">     761</span>              :                                             ' Invalid hexadecimal sequence in string &quot;'//&amp;</span>
+<span id="L762"><span class="lineNum">     762</span> <span class="tlaGNC">           4 :                                             trim(str)//'&quot; ['//str(i-1:)//']'</span></span>
+<span id="L763"><span class="lineNum">     763</span> <span class="tlaGNC">           4 :                             if (allocated(str_tmp)) deallocate(str_tmp)</span></span>
+<span id="L764"><span class="lineNum">     764</span> <span class="tlaGNC">           4 :                             return</span></span>
+<span id="L765"><span class="lineNum">     765</span>              :                         end if</span>
+<span id="L766"><span class="lineNum">     766</span>              : </span>
+<span id="L767"><span class="lineNum">     767</span>              :                     case default</span>
+<span id="L768"><span class="lineNum">     768</span>              : </span>
+<span id="L769"><span class="lineNum">     769</span>              :                         !unknown escape character</span>
+<span id="L770"><span class="lineNum">     770</span>              :                         error_message = 'Error in unescape_string:'//&amp;</span>
+<span id="L771"><span class="lineNum">     771</span>              :                                         ' unknown escape sequence in string &quot;'//&amp;</span>
+<span id="L772"><span class="lineNum">     772</span> <span class="tlaGNC">          12 :                                         trim(str)//'&quot; ['//backslash//c//']'</span></span>
+<span id="L773"><span class="lineNum">     773</span> <span class="tlaGNC">          12 :                         if (allocated(str_tmp)) deallocate(str_tmp)</span></span>
+<span id="L774"><span class="lineNum">     774</span> <span class="tlaGNC">      110558 :                         return</span></span>
+<span id="L775"><span class="lineNum">     775</span>              : </span>
+<span id="L776"><span class="lineNum">     776</span>              :                     end select</span>
+<span id="L777"><span class="lineNum">     777</span>              : </span>
+<span id="L778"><span class="lineNum">     778</span>              :                 else</span>
+<span id="L779"><span class="lineNum">     779</span>              :                     ! an escape character is the last character in</span>
+<span id="L780"><span class="lineNum">     780</span>              :                     ! the string. This is an error.</span>
+<span id="L781"><span class="lineNum">     781</span>              :                     error_message = 'Error in unescape_string:'//&amp;</span>
+<span id="L782"><span class="lineNum">     782</span>              :                                     ' invalid escape character in string &quot;'//&amp;</span>
+<span id="L783"><span class="lineNum">     783</span> <span class="tlaUNC">           0 :                                     trim(str)//'&quot;'</span></span>
+<span id="L784"><span class="lineNum">     784</span> <span class="tlaUNC">           0 :                     if (allocated(str_tmp)) deallocate(str_tmp)</span></span>
+<span id="L785"><span class="lineNum">     785</span> <span class="tlaUNC">           0 :                     return</span></span>
+<span id="L786"><span class="lineNum">     786</span>              :                 end if</span>
+<span id="L787"><span class="lineNum">     787</span>              : </span>
+<span id="L788"><span class="lineNum">     788</span>              :             else</span>
+<span id="L789"><span class="lineNum">     789</span> <span class="tlaGNC">    18312718 :                 m = m + 1</span></span>
+<span id="L790"><span class="lineNum">     790</span> <span class="tlaGNC">    18312718 :                 str_tmp(m:m) = c</span></span>
+<span id="L791"><span class="lineNum">     791</span>              :             end if</span>
+<span id="L792"><span class="lineNum">     792</span>              : </span>
+<span id="L793"><span class="lineNum">     793</span>              :         end do</span>
+<span id="L794"><span class="lineNum">     794</span>              : </span>
+<span id="L795"><span class="lineNum">     795</span>              :         !trim trailing space:</span>
+<span id="L796"><span class="lineNum">     796</span> <span class="tlaGNC">       55034 :         str = str_tmp(1:m)</span></span>
+<span id="L797"><span class="lineNum">     797</span>              : </span>
+<span id="L798"><span class="lineNum">     798</span>              :     end if</span>
+<span id="L799"><span class="lineNum">     799</span>              : </span>
+<span id="L800"><span class="lineNum">     800</span> <span class="tlaGNC">     3712402 :     end subroutine unescape_string</span></span>
+<span id="L801"><span class="lineNum">     801</span>              : !*****************************************************************************************</span>
+<span id="L802"><span class="lineNum">     802</span>              : </span>
+<span id="L803"><span class="lineNum">     803</span>              : !*****************************************************************************************</span>
+<span id="L804"><span class="lineNum">     804</span>              : !&gt; author: Jacob Williams</span>
+<span id="L805"><span class="lineNum">     805</span>              : !  date: 6/14/2014</span>
+<span id="L806"><span class="lineNum">     806</span>              : !</span>
+<span id="L807"><span class="lineNum">     807</span>              : !  Returns true if the string is a valid 4-digit hex string.</span>
+<span id="L808"><span class="lineNum">     808</span>              : !</span>
+<span id="L809"><span class="lineNum">     809</span>              : !# Examples</span>
+<span id="L810"><span class="lineNum">     810</span>              : !```fortran</span>
+<span id="L811"><span class="lineNum">     811</span>              : !    valid_json_hex('0000')  !returns true</span>
+<span id="L812"><span class="lineNum">     812</span>              : !    valid_json_hex('ABC4')  !returns true</span>
+<span id="L813"><span class="lineNum">     813</span>              : !    valid_json_hex('AB')    !returns false (&lt; 4 characters)</span>
+<span id="L814"><span class="lineNum">     814</span>              : !    valid_json_hex('WXYZ')  !returns false (invalid characters)</span>
+<span id="L815"><span class="lineNum">     815</span>              : !```</span>
+<span id="L816"><span class="lineNum">     816</span>              : </span>
+<span id="L817"><span class="lineNum">     817</span> <span class="tlaGNC">        1238 :     pure function valid_json_hex(str) result(valid)</span></span>
+<span id="L818"><span class="lineNum">     818</span>              : </span>
+<span id="L819"><span class="lineNum">     819</span>              :     implicit none</span>
+<span id="L820"><span class="lineNum">     820</span>              : </span>
+<span id="L821"><span class="lineNum">     821</span>              :     logical(LK)                         :: valid  !! is str a value 4-digit hex string</span>
+<span id="L822"><span class="lineNum">     822</span>              :     character(kind=CK,len=*),intent(in) :: str    !! the string to check.</span>
+<span id="L823"><span class="lineNum">     823</span>              : </span>
+<span id="L824"><span class="lineNum">     824</span>              :     integer(IK) :: n  !! length of `str`</span>
+<span id="L825"><span class="lineNum">     825</span>              :     integer(IK) :: i  !! counter</span>
+<span id="L826"><span class="lineNum">     826</span>              : </span>
+<span id="L827"><span class="lineNum">     827</span>              :     !&gt; an array of the valid hex characters</span>
+<span id="L828"><span class="lineNum">     828</span>              :     character(kind=CK,len=1),dimension(22),parameter :: valid_chars = &amp;</span>
+<span id="L829"><span class="lineNum">     829</span>              :         [ (achar(i),i=48,57), &amp; ! decimal digits</span>
+<span id="L830"><span class="lineNum">     830</span>              :           (achar(i),i=65,70), &amp; ! capital A-F</span>
+<span id="L831"><span class="lineNum">     831</span>              :           (achar(i),i=97,102) ] ! lowercase a-f</span>
+<span id="L832"><span class="lineNum">     832</span>              : </span>
+<span id="L833"><span class="lineNum">     833</span>              :     !initialize</span>
+<span id="L834"><span class="lineNum">     834</span> <span class="tlaGNC">        1238 :     valid = .false.</span></span>
+<span id="L835"><span class="lineNum">     835</span>              : </span>
+<span id="L836"><span class="lineNum">     836</span>              :     !check all the characters in the string:</span>
+<span id="L837"><span class="lineNum">     837</span> <span class="tlaGNC">        1238 :     n = len(str)</span></span>
+<span id="L838"><span class="lineNum">     838</span> <span class="tlaGNC">        1238 :     if (n==4) then</span></span>
+<span id="L839"><span class="lineNum">     839</span> <span class="tlaGNC">        5174 :         do i=1,n</span></span>
+<span id="L840"><span class="lineNum">     840</span> <span class="tlaGNC">       37338 :             if (.not. any(str(i:i)==valid_chars)) return</span></span>
+<span id="L841"><span class="lineNum">     841</span>              :         end do</span>
+<span id="L842"><span class="lineNum">     842</span> <span class="tlaGNC">         968 :         valid = .true.    !all are in the set, so it is OK</span></span>
+<span id="L843"><span class="lineNum">     843</span>              :     end if</span>
+<span id="L844"><span class="lineNum">     844</span>              : </span>
+<span id="L845"><span class="lineNum">     845</span> <span class="tlaGNC">        2206 :     end function valid_json_hex</span></span>
+<span id="L846"><span class="lineNum">     846</span>              : !*****************************************************************************************</span>
+<span id="L847"><span class="lineNum">     847</span>              : </span>
+<span id="L848"><span class="lineNum">     848</span>              : !*****************************************************************************************</span>
+<span id="L849"><span class="lineNum">     849</span>              : !&gt; author: Izaak Beekman</span>
+<span id="L850"><span class="lineNum">     850</span>              : !</span>
+<span id="L851"><span class="lineNum">     851</span>              : !  Convert string to unicode (CDK to CK).</span>
+<span id="L852"><span class="lineNum">     852</span>              : </span>
+<span id="L853"><span class="lineNum">     853</span> <span class="tlaGNC">      901922 :     pure function to_uni(str)</span></span>
+<span id="L854"><span class="lineNum">     854</span>              : </span>
+<span id="L855"><span class="lineNum">     855</span>              :     implicit none</span>
+<span id="L856"><span class="lineNum">     856</span>              : </span>
+<span id="L857"><span class="lineNum">     857</span>              :     character(kind=CDK,len=*), intent(in) :: str</span>
+<span id="L858"><span class="lineNum">     858</span>              :     character(kind=CK,len=len(str))       :: to_uni</span>
+<span id="L859"><span class="lineNum">     859</span>              : </span>
+<span id="L860"><span class="lineNum">     860</span> <span class="tlaGNC">      901922 :     to_uni = str</span></span>
+<span id="L861"><span class="lineNum">     861</span>              : </span>
+<span id="L862"><span class="lineNum">     862</span> <span class="tlaGNC">      901922 :     end function to_uni</span></span>
+<span id="L863"><span class="lineNum">     863</span>              : !*****************************************************************************************</span>
+<span id="L864"><span class="lineNum">     864</span>              : </span>
+<span id="L865"><span class="lineNum">     865</span>              : !*****************************************************************************************</span>
+<span id="L866"><span class="lineNum">     866</span>              : !&gt; author: Izaak Beekman</span>
+<span id="L867"><span class="lineNum">     867</span>              : !</span>
+<span id="L868"><span class="lineNum">     868</span>              : !  Convert array of strings to unicode (CDK to CK).</span>
+<span id="L869"><span class="lineNum">     869</span>              : !</span>
+<span id="L870"><span class="lineNum">     870</span>              : !@note JW: may be able to remove this by making [[to_uni]] PURE ELEMENTAL ?</span>
+<span id="L871"><span class="lineNum">     871</span>              : </span>
+<span id="L872"><span class="lineNum">     872</span> <span class="tlaGNC">          20 :     pure function to_uni_vec(str)</span></span>
+<span id="L873"><span class="lineNum">     873</span>              : </span>
+<span id="L874"><span class="lineNum">     874</span>              :     implicit none</span>
+<span id="L875"><span class="lineNum">     875</span>              : </span>
+<span id="L876"><span class="lineNum">     876</span>              :     character(kind=CDK,len=*), dimension(:), intent(in)   :: str</span>
+<span id="L877"><span class="lineNum">     877</span> <span class="tlaGNC">          10 :     character(kind=CK,len=len(str)), dimension(size(str)) :: to_uni_vec</span></span>
+<span id="L878"><span class="lineNum">     878</span>              : </span>
+<span id="L879"><span class="lineNum">     879</span> <span class="tlaGNC">          36 :     to_uni_vec = str</span></span>
+<span id="L880"><span class="lineNum">     880</span>              : </span>
+<span id="L881"><span class="lineNum">     881</span>              :     end function to_uni_vec</span>
+<span id="L882"><span class="lineNum">     882</span>              : !*****************************************************************************************</span>
+<span id="L883"><span class="lineNum">     883</span>              : </span>
+<span id="L884"><span class="lineNum">     884</span>              : !*****************************************************************************************</span>
+<span id="L885"><span class="lineNum">     885</span>              : !&gt; author: Izaak Beekman</span>
+<span id="L886"><span class="lineNum">     886</span>              : !</span>
+<span id="L887"><span class="lineNum">     887</span>              : !  `CK`//`CDK` operator.</span>
+<span id="L888"><span class="lineNum">     888</span>              : </span>
+<span id="L889"><span class="lineNum">     889</span> <span class="tlaGNC">      804825 :     pure function ucs4_join_default(ucs4_str,def_str) result(res)</span></span>
+<span id="L890"><span class="lineNum">     890</span>              : </span>
+<span id="L891"><span class="lineNum">     891</span>              :     implicit none</span>
+<span id="L892"><span class="lineNum">     892</span>              : </span>
+<span id="L893"><span class="lineNum">     893</span>              :     character(kind=CK, len=*), intent(in) :: ucs4_str</span>
+<span id="L894"><span class="lineNum">     894</span>              :     character(kind=CDK,len=*), intent(in) :: def_str</span>
+<span id="L895"><span class="lineNum">     895</span>              :     character(kind=CK,len=(len(ucs4_str)+len(def_str))) :: res</span>
+<span id="L896"><span class="lineNum">     896</span>              : </span>
+<span id="L897"><span class="lineNum">     897</span> <span class="tlaGNC">      804825 :     res = ucs4_str//to_unicode(def_str)</span></span>
+<span id="L898"><span class="lineNum">     898</span>              : </span>
+<span id="L899"><span class="lineNum">     899</span> <span class="tlaGNC">      804825 :     end function ucs4_join_default</span></span>
+<span id="L900"><span class="lineNum">     900</span>              : !*****************************************************************************************</span>
+<span id="L901"><span class="lineNum">     901</span>              : </span>
+<span id="L902"><span class="lineNum">     902</span>              : !*****************************************************************************************</span>
+<span id="L903"><span class="lineNum">     903</span>              : !&gt; author: Izaak Beekman</span>
+<span id="L904"><span class="lineNum">     904</span>              : !</span>
+<span id="L905"><span class="lineNum">     905</span>              : !  `CDK`//`CK` operator.</span>
+<span id="L906"><span class="lineNum">     906</span>              : </span>
+<span id="L907"><span class="lineNum">     907</span> <span class="tlaGNC">         776 :     pure function default_join_ucs4(def_str,ucs4_str) result(res)</span></span>
+<span id="L908"><span class="lineNum">     908</span>              : </span>
+<span id="L909"><span class="lineNum">     909</span>              :     implicit none</span>
+<span id="L910"><span class="lineNum">     910</span>              : </span>
+<span id="L911"><span class="lineNum">     911</span>              :     character(kind=CDK,len=*), intent(in) :: def_str</span>
+<span id="L912"><span class="lineNum">     912</span>              :     character(kind=CK, len=*), intent(in) :: ucs4_str</span>
+<span id="L913"><span class="lineNum">     913</span>              :     character(kind=CK,len=(len(def_str)+len(ucs4_str))) :: res</span>
+<span id="L914"><span class="lineNum">     914</span>              : </span>
+<span id="L915"><span class="lineNum">     915</span> <span class="tlaGNC">         776 :     res = to_unicode(def_str)//ucs4_str</span></span>
+<span id="L916"><span class="lineNum">     916</span>              : </span>
+<span id="L917"><span class="lineNum">     917</span> <span class="tlaGNC">         776 :     end function default_join_ucs4</span></span>
+<span id="L918"><span class="lineNum">     918</span>              : !*****************************************************************************************</span>
+<span id="L919"><span class="lineNum">     919</span>              : </span>
+<span id="L920"><span class="lineNum">     920</span>              : !*****************************************************************************************</span>
+<span id="L921"><span class="lineNum">     921</span>              : !&gt; author: Izaak Beekman</span>
+<span id="L922"><span class="lineNum">     922</span>              : !</span>
+<span id="L923"><span class="lineNum">     923</span>              : !  `CK`==`CDK` operator.</span>
+<span id="L924"><span class="lineNum">     924</span>              : </span>
+<span id="L925"><span class="lineNum">     925</span> <span class="tlaGNC">       85009 :     pure elemental function ucs4_comp_default(ucs4_str,def_str) result(res)</span></span>
+<span id="L926"><span class="lineNum">     926</span>              : </span>
+<span id="L927"><span class="lineNum">     927</span>              :     implicit none</span>
+<span id="L928"><span class="lineNum">     928</span>              : </span>
+<span id="L929"><span class="lineNum">     929</span>              :     character(kind=CK, len=*), intent(in) :: ucs4_str</span>
+<span id="L930"><span class="lineNum">     930</span>              :     character(kind=CDK,len=*), intent(in) :: def_str</span>
+<span id="L931"><span class="lineNum">     931</span>              :     logical(LK) :: res</span>
+<span id="L932"><span class="lineNum">     932</span>              : </span>
+<span id="L933"><span class="lineNum">     933</span> <span class="tlaGNC">      170018 :     res = ( ucs4_str == to_unicode(def_str) )</span></span>
+<span id="L934"><span class="lineNum">     934</span>              : </span>
+<span id="L935"><span class="lineNum">     935</span> <span class="tlaGNC">       85009 :     end function ucs4_comp_default</span></span>
+<span id="L936"><span class="lineNum">     936</span>              : !*****************************************************************************************</span>
+<span id="L937"><span class="lineNum">     937</span>              : </span>
+<span id="L938"><span class="lineNum">     938</span>              : !*****************************************************************************************</span>
+<span id="L939"><span class="lineNum">     939</span>              : !&gt; author: Izaak Beekman</span>
+<span id="L940"><span class="lineNum">     940</span>              : !</span>
+<span id="L941"><span class="lineNum">     941</span>              : !  `CDK`==`CK` operator.</span>
+<span id="L942"><span class="lineNum">     942</span>              : </span>
+<span id="L943"><span class="lineNum">     943</span> <span class="tlaGNC">       10233 :     pure elemental function default_comp_ucs4(def_str,ucs4_str) result(res)</span></span>
+<span id="L944"><span class="lineNum">     944</span>              : </span>
+<span id="L945"><span class="lineNum">     945</span>              :     implicit none</span>
+<span id="L946"><span class="lineNum">     946</span>              : </span>
+<span id="L947"><span class="lineNum">     947</span>              :     character(kind=CDK,len=*), intent(in) :: def_str</span>
+<span id="L948"><span class="lineNum">     948</span>              :     character(kind=CK, len=*), intent(in) :: ucs4_str</span>
+<span id="L949"><span class="lineNum">     949</span>              :     logical(LK) :: res</span>
+<span id="L950"><span class="lineNum">     950</span>              : </span>
+<span id="L951"><span class="lineNum">     951</span> <span class="tlaGNC">       20466 :     res = (to_unicode(def_str) == ucs4_str)</span></span>
+<span id="L952"><span class="lineNum">     952</span>              : </span>
+<span id="L953"><span class="lineNum">     953</span> <span class="tlaGNC">       10233 :     end function default_comp_ucs4</span></span>
+<span id="L954"><span class="lineNum">     954</span>              : !*****************************************************************************************</span>
+<span id="L955"><span class="lineNum">     955</span>              : </span>
+<span id="L956"><span class="lineNum">     956</span>              : !*****************************************************************************************</span>
+<span id="L957"><span class="lineNum">     957</span>              : !&gt; author: Jacob Williams</span>
+<span id="L958"><span class="lineNum">     958</span>              : !</span>
+<span id="L959"><span class="lineNum">     959</span>              : !  `CK`/=`CDK` operator.</span>
+<span id="L960"><span class="lineNum">     960</span>              : </span>
+<span id="L961"><span class="lineNum">     961</span> <span class="tlaGNC">           3 :     pure elemental function ucs4_neq_default(ucs4_str,def_str) result(res)</span></span>
+<span id="L962"><span class="lineNum">     962</span>              : </span>
+<span id="L963"><span class="lineNum">     963</span>              :     implicit none</span>
+<span id="L964"><span class="lineNum">     964</span>              : </span>
+<span id="L965"><span class="lineNum">     965</span>              :     character(kind=CK, len=*), intent(in) :: ucs4_str</span>
+<span id="L966"><span class="lineNum">     966</span>              :     character(kind=CDK,len=*), intent(in) :: def_str</span>
+<span id="L967"><span class="lineNum">     967</span>              :     logical(LK) :: res</span>
+<span id="L968"><span class="lineNum">     968</span>              : </span>
+<span id="L969"><span class="lineNum">     969</span> <span class="tlaGNC">           6 :     res = ( ucs4_str /= to_unicode(def_str) )</span></span>
+<span id="L970"><span class="lineNum">     970</span>              : </span>
+<span id="L971"><span class="lineNum">     971</span> <span class="tlaGNC">           3 :     end function ucs4_neq_default</span></span>
+<span id="L972"><span class="lineNum">     972</span>              : !*****************************************************************************************</span>
+<span id="L973"><span class="lineNum">     973</span>              : </span>
+<span id="L974"><span class="lineNum">     974</span>              : !*****************************************************************************************</span>
+<span id="L975"><span class="lineNum">     975</span>              : !&gt; author: Jacob Williams</span>
+<span id="L976"><span class="lineNum">     976</span>              : !</span>
+<span id="L977"><span class="lineNum">     977</span>              : !  `CDK`/=`CK` operator.</span>
+<span id="L978"><span class="lineNum">     978</span>              : </span>
+<span id="L979"><span class="lineNum">     979</span> <span class="tlaGNC">           1 :     pure elemental function default_neq_ucs4(def_str,ucs4_str) result(res)</span></span>
+<span id="L980"><span class="lineNum">     980</span>              : </span>
+<span id="L981"><span class="lineNum">     981</span>              :     implicit none</span>
+<span id="L982"><span class="lineNum">     982</span>              : </span>
+<span id="L983"><span class="lineNum">     983</span>              :     character(kind=CDK,len=*), intent(in) :: def_str</span>
+<span id="L984"><span class="lineNum">     984</span>              :     character(kind=CK, len=*), intent(in) :: ucs4_str</span>
+<span id="L985"><span class="lineNum">     985</span>              :     logical(LK) :: res</span>
+<span id="L986"><span class="lineNum">     986</span>              : </span>
+<span id="L987"><span class="lineNum">     987</span> <span class="tlaGNC">           2 :     res = (to_unicode(def_str) /= ucs4_str)</span></span>
+<span id="L988"><span class="lineNum">     988</span>              : </span>
+<span id="L989"><span class="lineNum">     989</span> <span class="tlaGNC">           1 :     end function default_neq_ucs4</span></span>
+<span id="L990"><span class="lineNum">     990</span>              : !*****************************************************************************************</span>
+<span id="L991"><span class="lineNum">     991</span>              : </span>
+<span id="L992"><span class="lineNum">     992</span>              : !*****************************************************************************************</span>
+<span id="L993"><span class="lineNum">     993</span>              : !&gt; author: Jacob Williams</span>
+<span id="L994"><span class="lineNum">     994</span>              : !</span>
+<span id="L995"><span class="lineNum">     995</span>              : !  Returns lowercase version of the `CK` string.</span>
+<span id="L996"><span class="lineNum">     996</span>              : </span>
+<span id="L997"><span class="lineNum">     997</span> <span class="tlaGNC">       46250 :     pure function lowercase_string(str) result(s_lower)</span></span>
+<span id="L998"><span class="lineNum">     998</span>              : </span>
+<span id="L999"><span class="lineNum">     999</span>              :     implicit none</span>
+<span id="L1000"><span class="lineNum">    1000</span>              : </span>
+<span id="L1001"><span class="lineNum">    1001</span>              :     character(kind=CK,len=*),intent(in) :: str      !! input string</span>
+<span id="L1002"><span class="lineNum">    1002</span>              :     character(kind=CK,len=(len(str)))   :: s_lower  !! lowercase version of the string</span>
+<span id="L1003"><span class="lineNum">    1003</span>              : </span>
+<span id="L1004"><span class="lineNum">    1004</span>              :     integer :: i  !! counter</span>
+<span id="L1005"><span class="lineNum">    1005</span>              :     integer :: j  !! index of uppercase character</span>
+<span id="L1006"><span class="lineNum">    1006</span>              : </span>
+<span id="L1007"><span class="lineNum">    1007</span> <span class="tlaGNC">       46250 :     s_lower = str</span></span>
+<span id="L1008"><span class="lineNum">    1008</span>              : </span>
+<span id="L1009"><span class="lineNum">    1009</span> <span class="tlaGNC">      179356 :     do i = 1, len_trim(str)</span></span>
+<span id="L1010"><span class="lineNum">    1010</span> <span class="tlaGNC">      133106 :         j = index(upper,s_lower(i:i))</span></span>
+<span id="L1011"><span class="lineNum">    1011</span> <span class="tlaGNC">      133106 :         if (j&gt;0) s_lower(i:i) = lower(j:j)</span></span>
+<span id="L1012"><span class="lineNum">    1012</span>              :     end do</span>
+<span id="L1013"><span class="lineNum">    1013</span>              : </span>
+<span id="L1014"><span class="lineNum">    1014</span> <span class="tlaGNC">       46250 :     end function lowercase_string</span></span>
+<span id="L1015"><span class="lineNum">    1015</span>              : !*****************************************************************************************</span>
+<span id="L1016"><span class="lineNum">    1016</span>              : </span>
+<span id="L1017"><span class="lineNum">    1017</span>              : !*****************************************************************************************</span>
+<span id="L1018"><span class="lineNum">    1018</span>              : !&gt;</span>
+<span id="L1019"><span class="lineNum">    1019</span>              : !  Replace all occurrences of `s1` in `str` with `s2`.</span>
+<span id="L1020"><span class="lineNum">    1020</span>              : !</span>
+<span id="L1021"><span class="lineNum">    1021</span>              : !  A case-sensitive match is used.</span>
+<span id="L1022"><span class="lineNum">    1022</span>              : !</span>
+<span id="L1023"><span class="lineNum">    1023</span>              : !@note `str` must be allocated.</span>
+<span id="L1024"><span class="lineNum">    1024</span>              : </span>
+<span id="L1025"><span class="lineNum">    1025</span> <span class="tlaUNC">           0 :     pure subroutine replace_string(str,s1,s2)</span></span>
+<span id="L1026"><span class="lineNum">    1026</span>              : </span>
+<span id="L1027"><span class="lineNum">    1027</span>              :     implicit none</span>
+<span id="L1028"><span class="lineNum">    1028</span>              : </span>
+<span id="L1029"><span class="lineNum">    1029</span>              :     character(kind=CK,len=:),allocatable,intent(inout) :: str</span>
+<span id="L1030"><span class="lineNum">    1030</span>              :     character(kind=CK,len=*),intent(in) :: s1</span>
+<span id="L1031"><span class="lineNum">    1031</span>              :     character(kind=CK,len=*),intent(in) :: s2</span>
+<span id="L1032"><span class="lineNum">    1032</span>              : </span>
+<span id="L1033"><span class="lineNum">    1033</span> <span class="tlaGNC">         624 :     character(kind=CK,len=:),allocatable :: tmp  !! temporary string for accumulating result</span></span>
+<span id="L1034"><span class="lineNum">    1034</span>              :     integer(IK) :: i      !! counter</span>
+<span id="L1035"><span class="lineNum">    1035</span>              :     integer(IK) :: n      !! for accumulating the string</span>
+<span id="L1036"><span class="lineNum">    1036</span>              :     integer(IK) :: ilen   !! length of `str` string</span>
+<span id="L1037"><span class="lineNum">    1037</span>              :     integer(IK) :: ilen1  !! length of `s1` string</span>
+<span id="L1038"><span class="lineNum">    1038</span>              : </span>
+<span id="L1039"><span class="lineNum">    1039</span> <span class="tlaGNC">         624 :     if (len(str)&gt;0) then</span></span>
+<span id="L1040"><span class="lineNum">    1040</span>              : </span>
+<span id="L1041"><span class="lineNum">    1041</span> <span class="tlaGNC">         484 :         tmp = CK_''  ! initialize</span></span>
+<span id="L1042"><span class="lineNum">    1042</span> <span class="tlaGNC">         484 :         ilen1 = len(s1)</span></span>
+<span id="L1043"><span class="lineNum">    1043</span>              : </span>
+<span id="L1044"><span class="lineNum">    1044</span>              :         !     .</span>
+<span id="L1045"><span class="lineNum">    1045</span>              :         ! '123ab789'</span>
+<span id="L1046"><span class="lineNum">    1046</span>              : </span>
+<span id="L1047"><span class="lineNum">    1047</span> <span class="tlaGNC">          24 :         do</span></span>
+<span id="L1048"><span class="lineNum">    1048</span> <span class="tlaGNC">         508 :             ilen = len(str)</span></span>
+<span id="L1049"><span class="lineNum">    1049</span> <span class="tlaGNC">         508 :             i = index(str,s1)</span></span>
+<span id="L1050"><span class="lineNum">    1050</span> <span class="tlaGNC">         508 :             if (i&gt;0) then</span></span>
+<span id="L1051"><span class="lineNum">    1051</span> <span class="tlaGNC">          48 :                 if (i&gt;1) tmp = tmp//str(1:i-1)</span></span>
+<span id="L1052"><span class="lineNum">    1052</span> <span class="tlaGNC">          24 :                 tmp = tmp//s2 ! replace s1 with s2 in new string</span></span>
+<span id="L1053"><span class="lineNum">    1053</span> <span class="tlaGNC">          24 :                 n = i+ilen1   ! start of remainder of str to keep</span></span>
+<span id="L1054"><span class="lineNum">    1054</span> <span class="tlaGNC">          24 :                 if (n&lt;=ilen) then</span></span>
+<span id="L1055"><span class="lineNum">    1055</span> <span class="tlaGNC">          24 :                     str = str(n:ilen)</span></span>
+<span id="L1056"><span class="lineNum">    1056</span>              :                 else</span>
+<span id="L1057"><span class="lineNum">    1057</span>              :                     ! done</span>
+<span id="L1058"><span class="lineNum">    1058</span> <span class="tlaUNC">           0 :                     exit</span></span>
+<span id="L1059"><span class="lineNum">    1059</span>              :                 end if</span>
+<span id="L1060"><span class="lineNum">    1060</span>              :             else</span>
+<span id="L1061"><span class="lineNum">    1061</span>              :                 ! done: get remainder of string</span>
+<span id="L1062"><span class="lineNum">    1062</span> <span class="tlaGNC">         484 :                 tmp = tmp//str</span></span>
+<span id="L1063"><span class="lineNum">    1063</span> <span class="tlaGNC">         484 :                 exit</span></span>
+<span id="L1064"><span class="lineNum">    1064</span>              :             end if</span>
+<span id="L1065"><span class="lineNum">    1065</span>              :         end do</span>
+<span id="L1066"><span class="lineNum">    1066</span>              : </span>
+<span id="L1067"><span class="lineNum">    1067</span> <span class="tlaGNC">         484 :         str = tmp</span></span>
+<span id="L1068"><span class="lineNum">    1068</span>              : </span>
+<span id="L1069"><span class="lineNum">    1069</span>              :     end if</span>
+<span id="L1070"><span class="lineNum">    1070</span>              : </span>
+<span id="L1071"><span class="lineNum">    1071</span> <span class="tlaGNC">        1108 :     end subroutine replace_string</span></span>
+<span id="L1072"><span class="lineNum">    1072</span>              : !*****************************************************************************************</span>
+<span id="L1073"><span class="lineNum">    1073</span>              : </span>
+<span id="L1074"><span class="lineNum">    1074</span>              : !*****************************************************************************************</span>
+<span id="L1075"><span class="lineNum">    1075</span>              : !&gt;</span>
+<span id="L1076"><span class="lineNum">    1076</span>              : !  Decode a string from the &quot;JSON Pointer&quot; RFC 6901 format.</span>
+<span id="L1077"><span class="lineNum">    1077</span>              : !</span>
+<span id="L1078"><span class="lineNum">    1078</span>              : !  It replaces `~1` with `/` and `~0` with `~`.</span>
+<span id="L1079"><span class="lineNum">    1079</span>              : </span>
+<span id="L1080"><span class="lineNum">    1080</span> <span class="tlaGNC">         208 :     pure function decode_rfc6901(str) result(str_out)</span></span>
+<span id="L1081"><span class="lineNum">    1081</span>              : </span>
+<span id="L1082"><span class="lineNum">    1082</span>              :     implicit none</span>
+<span id="L1083"><span class="lineNum">    1083</span>              : </span>
+<span id="L1084"><span class="lineNum">    1084</span>              :     character(kind=CK,len=*),intent(in) :: str</span>
+<span id="L1085"><span class="lineNum">    1085</span>              :     character(kind=CK,len=:),allocatable :: str_out</span>
+<span id="L1086"><span class="lineNum">    1086</span>              : </span>
+<span id="L1087"><span class="lineNum">    1087</span> <span class="tlaGNC">         208 :     str_out = str</span></span>
+<span id="L1088"><span class="lineNum">    1088</span>              : </span>
+<span id="L1089"><span class="lineNum">    1089</span> <span class="tlaGNC">         208 :     call replace_string(str_out,tilde//CK_'1',slash)</span></span>
+<span id="L1090"><span class="lineNum">    1090</span> <span class="tlaGNC">         208 :     call replace_string(str_out,tilde//CK_'0',tilde)</span></span>
+<span id="L1091"><span class="lineNum">    1091</span>              : </span>
+<span id="L1092"><span class="lineNum">    1092</span> <span class="tlaGNC">         208 :     end function decode_rfc6901</span></span>
+<span id="L1093"><span class="lineNum">    1093</span>              : !*****************************************************************************************</span>
+<span id="L1094"><span class="lineNum">    1094</span>              : </span>
+<span id="L1095"><span class="lineNum">    1095</span>              : !*****************************************************************************************</span>
+<span id="L1096"><span class="lineNum">    1096</span>              : !&gt;</span>
+<span id="L1097"><span class="lineNum">    1097</span>              : !  Encode a string into the &quot;JSON Pointer&quot; RFC 6901 format.</span>
+<span id="L1098"><span class="lineNum">    1098</span>              : !</span>
+<span id="L1099"><span class="lineNum">    1099</span>              : !  It replaces `~` with `~0` and `/` with `~1`.</span>
+<span id="L1100"><span class="lineNum">    1100</span>              : </span>
+<span id="L1101"><span class="lineNum">    1101</span> <span class="tlaGNC">         104 :     pure function encode_rfc6901(str) result(str_out)</span></span>
+<span id="L1102"><span class="lineNum">    1102</span>              : </span>
+<span id="L1103"><span class="lineNum">    1103</span>              :     implicit none</span>
+<span id="L1104"><span class="lineNum">    1104</span>              : </span>
+<span id="L1105"><span class="lineNum">    1105</span>              :     character(kind=CK,len=*),intent(in) :: str</span>
+<span id="L1106"><span class="lineNum">    1106</span>              :     character(kind=CK,len=:),allocatable :: str_out</span>
+<span id="L1107"><span class="lineNum">    1107</span>              : </span>
+<span id="L1108"><span class="lineNum">    1108</span> <span class="tlaGNC">         104 :     str_out = str</span></span>
+<span id="L1109"><span class="lineNum">    1109</span>              : </span>
+<span id="L1110"><span class="lineNum">    1110</span> <span class="tlaGNC">         104 :     call replace_string(str_out,tilde,tilde//CK_'0')</span></span>
+<span id="L1111"><span class="lineNum">    1111</span> <span class="tlaGNC">         104 :     call replace_string(str_out,slash,tilde//CK_'1')</span></span>
+<span id="L1112"><span class="lineNum">    1112</span>              : </span>
+<span id="L1113"><span class="lineNum">    1113</span> <span class="tlaGNC">         104 :     end function encode_rfc6901</span></span>
+<span id="L1114"><span class="lineNum">    1114</span>              : !*****************************************************************************************</span>
+<span id="L1115"><span class="lineNum">    1115</span>              : </span>
+<span id="L1116"><span class="lineNum">    1116</span> <span class="tlaGNC">        8472 :     end module json_string_utilities</span></span>
+<span id="L1117"><span class="lineNum">    1117</span>              : !*****************************************************************************************</span>
+        </pre>
+              </td>
+            </tr>
+          </table>
+          <br>
+
+          <table width="100%" border=0 cellspacing=0 cellpadding=0>
+            <tr><td class="ruler"><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+            <tr><td class="versionInfo">Generated by: <a href="https://github.com/linux-test-project/lcov" target="_parent">LCOV version 2.5-0</a></td></tr>
+          </table>
+          <br>
+
+</body>
+</html>

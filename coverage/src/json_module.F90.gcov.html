@@ -1,0 +1,181 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html lang="en">
+
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <title>LCOV - json-fortran - src/json_module.F90</title>
+  <link rel="stylesheet" type="text/css" href="../gcov.css">
+</head>
+
+<body>
+
+          <table width="100%" border=0 cellspacing=0 cellpadding=0>
+            <tr><td class="title">LCOV - code coverage report</td></tr>
+            <tr><td class="ruler"><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+
+            <tr>
+              <td width="100%">
+                <table cellpadding=1 border=0 width="100%">
+          <tr>
+            <td width="10%" class="headerItem">Current view:</td>
+            <td width="10%" class="headerValue"><a href="../index.html" title="Click to go to top-level">top level</a> - <a href="index.html" title="Click to go to directory src">src</a> - json_module.F90<span style="font-size: 80%;"> (source / <a href="json_module.F90.func-c.html" title="Click to go to function table">functions</a>)</span></td>
+            <td width="5%"></td>
+            <td width="5%"></td>
+            <td width="5%" class="headerCovTableHead">Coverage</td>
+            <td width="5%" class="headerCovTableHead" title="Covered + Uncovered code">Total</td>
+            <td width="5%" class="headerCovTableHead" title="Exercised code only">Hit</td>
+          </tr>
+          <tr>
+            <td class="headerItem">Test:</td>
+            <td class="headerValue">json-fortran</td>
+            <td></td>
+            <td class="headerItem">Lines:</td>
+            <td class="headerCovTableEntryHi">100.0&nbsp;%</td>
+            <td class="headerCovTableEntry">6</td>
+            <td class="headerCovTableEntry">6</td>
+          </tr>
+          <tr>
+            <td class="headerItem">Test Date:</td>
+            <td class="headerValue">2026-12-15 01:47:34</td>
+            <td></td>
+            <td class="headerItem">Functions:</td>
+            <td class="headerCovTableEntryHi">100.0&nbsp;%</td>
+            <td class="headerCovTableEntry">1</td>
+            <td class="headerCovTableEntry">1</td>
+          </tr>
+                  <tr><td><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+                </table>
+              </td>
+            </tr>
+
+            <tr><td class="ruler"><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+          </table>
+
+          <table cellpadding=0 cellspacing=0 border=0>
+            <tr>
+              <td><br></td>
+            </tr>
+            <tr>
+              <td>
+<pre class="sourceHeading">            Line data    Source code</pre>
+<pre class="source">
+<span id="L1"><span class="lineNum">       1</span>              : !*****************************************************************************************</span>
+<span id="L2"><span class="lineNum">       2</span>              : !&gt; author: Jacob Williams</span>
+<span id="L3"><span class="lineNum">       3</span>              : !  license: BSD</span>
+<span id="L4"><span class="lineNum">       4</span>              : !</span>
+<span id="L5"><span class="lineNum">       5</span>              : !  A Modern Fortran JSON (JavaScript Object Notation) API.</span>
+<span id="L6"><span class="lineNum">       6</span>              : !</span>
+<span id="L7"><span class="lineNum">       7</span>              : !  This module provides access to [[json_value_module]] and</span>
+<span id="L8"><span class="lineNum">       8</span>              : !  [[json_file_module]]. For normal JSON-Fortran use, using this module</span>
+<span id="L9"><span class="lineNum">       9</span>              : !  is all that is necessary.</span>
+<span id="L10"><span class="lineNum">      10</span>              : !</span>
+<span id="L11"><span class="lineNum">      11</span>              : !  Note that this module renames the kind definition variables from [[json_kinds]]</span>
+<span id="L12"><span class="lineNum">      12</span>              : !  from [`RK`, `IK`, `LK`, `CK`, and `CDK`] to [`json_RK`, `json_IK`, `json_LK`,</span>
+<span id="L13"><span class="lineNum">      13</span>              : !  `json_CK`, and `json_CDK`] so as to avoid namespace pollution with short</span>
+<span id="L14"><span class="lineNum">      14</span>              : !  variable names.</span>
+<span id="L15"><span class="lineNum">      15</span>              : !</span>
+<span id="L16"><span class="lineNum">      16</span>              : #ifdef USE_UCS4</span>
+<span id="L17"><span class="lineNum">      17</span>              : #pragma push_macro(&quot;USE_UCS4&quot;)</span>
+<span id="L18"><span class="lineNum">      18</span>              : #undef USE_UCS4</span>
+<span id="L19"><span class="lineNum">      19</span>              : !  Since ```USE_UCS4``` **is** defined, this module also exports the</span>
+<span id="L20"><span class="lineNum">      20</span>              : !  operators `==`, `/=`, and `//` from [[json_string_utilities]] for</span>
+<span id="L21"><span class="lineNum">      21</span>              : !  `CK` and `CDK` operations.</span>
+<span id="L22"><span class="lineNum">      22</span>              : #pragma pop_macro(&quot;USE_UCS4&quot;)</span>
+<span id="L23"><span class="lineNum">      23</span>              : #endif</span>
+<span id="L24"><span class="lineNum">      24</span>              : !</span>
+<span id="L25"><span class="lineNum">      25</span>              : !### License</span>
+<span id="L26"><span class="lineNum">      26</span>              : !  * JSON-Fortran is released under a BSD-style license.</span>
+<span id="L27"><span class="lineNum">      27</span>              : !    See the [LICENSE](https://github.com/jacobwilliams/json-fortran/blob/master/LICENSE)</span>
+<span id="L28"><span class="lineNum">      28</span>              : !    file for details.</span>
+<span id="L29"><span class="lineNum">      29</span>              : !</span>
+<span id="L30"><span class="lineNum">      30</span>              : !### History</span>
+<span id="L31"><span class="lineNum">      31</span>              : !  * Joseph A. Levin : March 2012 : Original [FSON](https://github.com/josephalevin/fson)</span>
+<span id="L32"><span class="lineNum">      32</span>              : !    code [retrieved on 12/2/2013].</span>
+<span id="L33"><span class="lineNum">      33</span>              : !  * Jacob Williams : 2/8/2014 : Extensive modifications to the original FSON code.</span>
+<span id="L34"><span class="lineNum">      34</span>              : !    The original F95 code was split into four files:</span>
+<span id="L35"><span class="lineNum">      35</span>              : !    fson_path_m.f95, fson_string_m.f95, fson_value_m.f95, and fson.f95.</span>
+<span id="L36"><span class="lineNum">      36</span>              : !    The new code has been extensively updated, refactored and combined into this</span>
+<span id="L37"><span class="lineNum">      37</span>              : !    one module (json_module.f90).</span>
+<span id="L38"><span class="lineNum">      38</span>              : !    Various Fortran 2003/2008 features are now used</span>
+<span id="L39"><span class="lineNum">      39</span>              : !    (e.g., allocatable strings, newunit, generic, class, and abstract interface).</span>
+<span id="L40"><span class="lineNum">      40</span>              : !  * Development continues at: [Github](https://github.com/jacobwilliams/json-fortran)</span>
+<span id="L41"><span class="lineNum">      41</span>              : !</span>
+<span id="L42"><span class="lineNum">      42</span>              : !### See also</span>
+<span id="L43"><span class="lineNum">      43</span>              : !  * [json-fortran development site](https://github.com/jacobwilliams/json-fortran)</span>
+<span id="L44"><span class="lineNum">      44</span>              : !  * [json-fortran online documentation](https://jacobwilliams.github.io/json-fortran)</span>
+<span id="L45"><span class="lineNum">      45</span>              : !  * [JSON website](http://www.json.org/)</span>
+<span id="L46"><span class="lineNum">      46</span>              : !  * [JSON validator](http://jsonlint.com/)</span>
+<span id="L47"><span class="lineNum">      47</span>              : !</span>
+<span id="L48"><span class="lineNum">      48</span>              : !@note Originally JSON-Fortran was entirely contained within this module.</span>
+<span id="L49"><span class="lineNum">      49</span>              : </span>
+<span id="L50"><span class="lineNum">      50</span>              :     module json_module</span>
+<span id="L51"><span class="lineNum">      51</span>              : </span>
+<span id="L52"><span class="lineNum">      52</span>              :     use json_kinds, only: json_RK  =&gt; RK, &amp;</span>
+<span id="L53"><span class="lineNum">      53</span>              :                           json_IK  =&gt; IK, &amp;</span>
+<span id="L54"><span class="lineNum">      54</span>              :                           json_LK  =&gt; LK, &amp;</span>
+<span id="L55"><span class="lineNum">      55</span>              :                           json_CK  =&gt; CK, &amp;</span>
+<span id="L56"><span class="lineNum">      56</span>              :                           json_CDK =&gt; CDK</span>
+<span id="L57"><span class="lineNum">      57</span>              : #ifdef USE_UCS4</span>
+<span id="L58"><span class="lineNum">      58</span>              :     use json_string_utilities, only: operator(==),&amp;</span>
+<span id="L59"><span class="lineNum">      59</span>              :                                      operator(//),&amp;</span>
+<span id="L60"><span class="lineNum">      60</span>              :                                      operator(/=)</span>
+<span id="L61"><span class="lineNum">      61</span>              : #endif</span>
+<span id="L62"><span class="lineNum">      62</span>              :     use json_parameters, only: json_unknown,&amp;</span>
+<span id="L63"><span class="lineNum">      63</span>              :                                json_null,   &amp;</span>
+<span id="L64"><span class="lineNum">      64</span>              :                                json_object, &amp;</span>
+<span id="L65"><span class="lineNum">      65</span>              :                                json_array,  &amp;</span>
+<span id="L66"><span class="lineNum">      66</span>              :                                json_logical,&amp;</span>
+<span id="L67"><span class="lineNum">      67</span>              :                                json_integer,&amp;</span>
+<span id="L68"><span class="lineNum">      68</span>              :                                json_real,   &amp;</span>
+<span id="L69"><span class="lineNum">      69</span>              :                                json_double, &amp;</span>
+<span id="L70"><span class="lineNum">      70</span>              :                                json_string</span>
+<span id="L71"><span class="lineNum">      71</span>              :     use json_value_module</span>
+<span id="L72"><span class="lineNum">      72</span>              :     use json_file_module</span>
+<span id="L73"><span class="lineNum">      73</span>              :     use json_hash_module</span>
+<span id="L74"><span class="lineNum">      74</span>              : </span>
+<span id="L75"><span class="lineNum">      75</span>              :     implicit none</span>
+<span id="L76"><span class="lineNum">      76</span>              : </span>
+<span id="L77"><span class="lineNum">      77</span>              :     character(kind=json_CK,len=*),parameter,private :: version = '10.2.0'</span>
+<span id="L78"><span class="lineNum">      78</span>              :         !! JSON-Fortran version.</span>
+<span id="L79"><span class="lineNum">      79</span>              :         !!</span>
+<span id="L80"><span class="lineNum">      80</span>              :         !!@note This string should match the one in the `.VERSION` file (which is used</span>
+<span id="L81"><span class="lineNum">      81</span>              :         !!      for the documentation generation.)</span>
+<span id="L82"><span class="lineNum">      82</span>              : </span>
+<span id="L83"><span class="lineNum">      83</span>              :     public</span>
+<span id="L84"><span class="lineNum">      84</span>              : </span>
+<span id="L85"><span class="lineNum">      85</span>              :     contains</span>
+<span id="L86"><span class="lineNum">      86</span>              : !*****************************************************************************************</span>
+<span id="L87"><span class="lineNum">      87</span>              : </span>
+<span id="L88"><span class="lineNum">      88</span>              : !*****************************************************************************************</span>
+<span id="L89"><span class="lineNum">      89</span>              : !&gt;</span>
+<span id="L90"><span class="lineNum">      90</span>              : !  Returns the JSON-Fortran version string.</span>
+<span id="L91"><span class="lineNum">      91</span>              : </span>
+<span id="L92"><span class="lineNum">      92</span> <span class="tlaGNC">           1 :     function json_fortran_version() result(ver)</span></span>
+<span id="L93"><span class="lineNum">      93</span> <span class="tlaGNC">           1 : </span></span>
+<span id="L94"><span class="lineNum">      94</span>              :     implicit none</span>
+<span id="L95"><span class="lineNum">      95</span>              : </span>
+<span id="L96"><span class="lineNum">      96</span>              :     character(len=:),allocatable :: ver  !! JSON-Fortran version string</span>
+<span id="L97"><span class="lineNum">      97</span>              : </span>
+<span id="L98"><span class="lineNum">      98</span> <span class="tlaGNC">           1 :     ver = version</span></span>
+<span id="L99"><span class="lineNum">      99</span> <span class="tlaGNC">           1 : </span></span>
+<span id="L100"><span class="lineNum">     100</span> <span class="tlaGNC">           1 :     end function json_fortran_version</span></span>
+<span id="L101"><span class="lineNum">     101</span> <span class="tlaGNC">           1 : !*****************************************************************************************</span></span>
+<span id="L102"><span class="lineNum">     102</span>              : </span>
+<span id="L103"><span class="lineNum">     103</span>              : !*****************************************************************************************</span>
+<span id="L104"><span class="lineNum">     104</span>              :     end module json_module</span>
+<span id="L105"><span class="lineNum">     105</span>              : !*****************************************************************************************</span>
+        </pre>
+              </td>
+            </tr>
+          </table>
+          <br>
+
+          <table width="100%" border=0 cellspacing=0 cellpadding=0>
+            <tr><td class="ruler"><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+            <tr><td class="versionInfo">Generated by: <a href="https://github.com/linux-test-project/lcov" target="_parent">LCOV version 2.5-0</a></td></tr>
+          </table>
+          <br>
+
+</body>
+</html>
