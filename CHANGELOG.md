@@ -4,6 +4,7 @@
 
 - [Change Log](#change-log)
     - [Unreleased](#unreleased)
+    - [10.2.0 (2026-12-14)](#1020-2026-12-14)
     - [10.1.0 (2026-12-13)](#1010-2026-12-13)
     - [10.0.0 (2026-12-13)](#1000-2026-12-13)
     - [9.3.1 (2026-04-09)](#931-2026-04-09)
@@ -62,7 +63,16 @@
 
 ### [Unreleased](https://github.com/jacobwilliams/json-fortran/tree/HEAD)
 
-[Complete Changeset](https://github.com/jacobwilliams/json-fortran/compare/10.1.0...HEAD)
+[Complete Changeset](https://github.com/jacobwilliams/json-fortran/compare/10.2.0...HEAD)
+
+### [10.2.0](https://github.com/jacobwilliams/json-fortran/tree/10.2.0) (2026-12-14)
+
+[Complete Changeset](https://github.com/jacobwilliams/json-fortran/compare/10.1.0...10.2.0)
+or [Download v10.2.0](https://github.com/jacobwilliams/json-fortran/releases/tag/10.2.0)
+
+**Enhancements:**
+
+* Added fpm features for the integer and real kinds (`int16`, `int32`, `int64`, `real32`, `real64`, `real128`), so that a package using JSON-Fortran as an fpm dependency can select them with, e.g., `features = ["int64"]`. Features require fpm 0.14 or later. [#656](https://github.com/jacobwilliams/json-fortran/issues/656) [#658](https://github.com/jacobwilliams/json-fortran/pull/658) ([jacobwilliams](https://github.com/jacobwilliams))
 
 ### [10.1.0](https://github.com/jacobwilliams/json-fortran/tree/10.1.0) (2026-12-13)
 
